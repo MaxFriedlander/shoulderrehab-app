@@ -1,0 +1,4807 @@
+{
+  "meta": {
+    "title": "Comeback Plan",
+    "subtitle": "Jul 2026 → Feb 2027",
+    "startDate": "2026-07-20",
+    "sessionsFloor": 3,
+    "sessionsTarget": 4,
+    "focusAreas": [
+      "Cardio base",
+      "Patella tendon & knee",
+      "Overall mobility & posture",
+      "Core strength",
+      "Muscle strength & power",
+      "Fat loss / diet"
+    ],
+    "principles": [
+      "Clearance overrides the plan.",
+      "Recomp, not miracle — protein high, deficit moderate, strength held/built, fat off slowly.",
+      "Recover first, then cut — no deficit for ~4 weeks post-appendix.",
+      "Tendon 24-hour rule.",
+      "Order matters: control & range → capacity → strength → power.",
+      "Mobility is a strength problem.",
+      "Pain rules: sharp joint/abdominal pain = stop; muscle fatigue = fine.",
+      "Consistency beats intensity."
+    ]
+  },
+  "phases": [
+    {
+      "id": 0,
+      "name": "Reconstruct & Base",
+      "weeks": "1–2",
+      "dates": "Jul 20 – Aug 2",
+      "color": "#BFE3F0",
+      "summary": "Cardio base, knee isometrics, shoulder rehab, mobility, core reconnect. No heavy lifting / no deficit."
+    },
+    {
+      "id": 1,
+      "name": "Rehab → Strength Bridge",
+      "weeks": "3–6",
+      "dates": "Aug 3 – Aug 30",
+      "color": "#BFE9D6",
+      "summary": "Resistance begins (machines/light). Knee → heavy-slow-resistance. Abdomen clears ~10 Aug. Eat to recover."
+    },
+    {
+      "id": 2,
+      "name": "Foundation Strength & Hypertrophy",
+      "weeks": "7–14",
+      "dates": "Aug 31 – Oct 25",
+      "color": "#FBE3A6",
+      "summary": "Main muscle-building block. Progressive overload. Moderate fat-loss deficit begins. Overhead introduced carefully."
+    },
+    {
+      "id": 3,
+      "name": "Strength Development",
+      "weeks": "15–22",
+      "dates": "Oct 26 – Dec 20",
+      "color": "#F7C9A0",
+      "summary": "Heavier compounds (5–8 reps). Knee energy-storage intro. Deficit continues; diet break over Christmas."
+    },
+    {
+      "id": 4,
+      "name": "Power Intro & Pre-Holiday Peak",
+      "weeks": "23–28",
+      "dates": "Dec 21 – Jan 31",
+      "color": "#D9C7EE",
+      "summary": "Power/plyometrics — gated by tendon. Non-contact boxing conditioning. Sharpen for the holiday."
+    }
+  ],
+  "weeks": [
+    {
+      "week": 1,
+      "dates": "20 Jul – 26 Jul",
+      "phase": 0,
+      "focus": "Turn up. Cardio + knee isometrics + rehab + mobility. No lifting, no deficit.",
+      "deload": false,
+      "christmas": false,
+      "sessions": [
+        {
+          "label": "S1 · Engine + Knee + Shoulder",
+          "exercises": [
+            {
+              "name": "Stairmaster / incline walk",
+              "prescription": "20–30 min",
+              "tempo": "Zone 2"
+            },
+            {
+              "name": "Knee isometrics (Spanish squat / wall sit)",
+              "prescription": "5 × 30–45s",
+              "tempo": "70% effort"
+            },
+            {
+              "name": "Shoulder rehab circuit (Stage 1)",
+              "prescription": "1 round",
+              "tempo": "light"
+            },
+            {
+              "name": "Hip + ankle + T-spine mobility",
+              "prescription": "8–10 min",
+              "tempo": "—"
+            }
+          ]
+        },
+        {
+          "label": "S2 · Engine + Core + Glutes",
+          "exercises": [
+            {
+              "name": "Cardio (bike / walk / stairs)",
+              "prescription": "25–30 min",
+              "tempo": "Zone 2"
+            },
+            {
+              "name": "Glute bridge",
+              "prescription": "3 × 12",
+              "tempo": "1s squeeze"
+            },
+            {
+              "name": "Banded clamshell + lateral walk",
+              "prescription": "2 × 15",
+              "tempo": "controlled"
+            },
+            {
+              "name": "Dead bug + bird dog",
+              "prescription": "3 × 8/side",
+              "tempo": "slow"
+            }
+          ]
+        },
+        {
+          "label": "S3 · Mobility + Rehab",
+          "exercises": [
+            {
+              "name": "Knee isometrics",
+              "prescription": "5 × 30s",
+              "tempo": "70%"
+            },
+            {
+              "name": "Full mobility flow",
+              "prescription": "12–15 min",
+              "tempo": "—"
+            },
+            {
+              "name": "Shoulder rehab circuit",
+              "prescription": "1 round",
+              "tempo": "light"
+            },
+            {
+              "name": "Easy walk",
+              "prescription": "20 min",
+              "tempo": "easy"
+            }
+          ]
+        },
+        {
+          "label": "S4 · (optional 4th) Cardio or Mobility",
+          "exercises": [
+            {
+              "name": "Zone-2 cardio OR mobility flow",
+              "prescription": "20–30 min",
+              "tempo": "easy"
+            }
+          ]
+        }
+      ],
+      "cardio": []
+    },
+    {
+      "week": 2,
+      "dates": "27 Jul – 02 Aug",
+      "phase": 0,
+      "focus": "Build cardio duration. Daily mobility. Groove isometrics + rehab.",
+      "deload": false,
+      "christmas": false,
+      "sessions": [
+        {
+          "label": "S1 · Engine + Knee + Shoulder",
+          "exercises": [
+            {
+              "name": "Stairmaster / incline walk",
+              "prescription": "20–30 min",
+              "tempo": "Zone 2"
+            },
+            {
+              "name": "Knee isometrics (Spanish squat / wall sit)",
+              "prescription": "5 × 30–45s",
+              "tempo": "70% effort"
+            },
+            {
+              "name": "Shoulder rehab circuit (Stage 1)",
+              "prescription": "1 round",
+              "tempo": "light"
+            },
+            {
+              "name": "Hip + ankle + T-spine mobility",
+              "prescription": "8–10 min",
+              "tempo": "—"
+            }
+          ]
+        },
+        {
+          "label": "S2 · Engine + Core + Glutes",
+          "exercises": [
+            {
+              "name": "Cardio (bike / walk / stairs)",
+              "prescription": "25–30 min",
+              "tempo": "Zone 2"
+            },
+            {
+              "name": "Glute bridge",
+              "prescription": "3 × 12",
+              "tempo": "1s squeeze"
+            },
+            {
+              "name": "Banded clamshell + lateral walk",
+              "prescription": "2 × 15",
+              "tempo": "controlled"
+            },
+            {
+              "name": "Dead bug + bird dog",
+              "prescription": "3 × 8/side",
+              "tempo": "slow"
+            }
+          ]
+        },
+        {
+          "label": "S3 · Mobility + Rehab",
+          "exercises": [
+            {
+              "name": "Knee isometrics",
+              "prescription": "5 × 30s",
+              "tempo": "70%"
+            },
+            {
+              "name": "Full mobility flow",
+              "prescription": "12–15 min",
+              "tempo": "—"
+            },
+            {
+              "name": "Shoulder rehab circuit",
+              "prescription": "1 round",
+              "tempo": "light"
+            },
+            {
+              "name": "Easy walk",
+              "prescription": "20 min",
+              "tempo": "easy"
+            }
+          ]
+        },
+        {
+          "label": "S4 · (optional 4th) Cardio or Mobility",
+          "exercises": [
+            {
+              "name": "Zone-2 cardio OR mobility flow",
+              "prescription": "20–30 min",
+              "tempo": "easy"
+            }
+          ]
+        }
+      ],
+      "cardio": []
+    },
+    {
+      "week": 3,
+      "dates": "03 Aug – 09 Aug",
+      "phase": 1,
+      "focus": "Resistance begins — machines/light + tempo. Knee → heavy-slow-resistance.",
+      "deload": false,
+      "christmas": false,
+      "sessions": [
+        {
+          "label": "S1 · Lower A — knee HSR + glutes",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Leg press OR goblet squat",
+              "prescription": "3 × 8–10",
+              "tempo": "3s↓ / 3s↑"
+            },
+            {
+              "name": "DB Romanian deadlift",
+              "prescription": "3 × 10",
+              "tempo": "3s↓ (W3: keep light, skip if abdomen sore)"
+            },
+            {
+              "name": "Seated leg curl",
+              "prescription": "3 × 12",
+              "tempo": "3s"
+            },
+            {
+              "name": "Hip thrust",
+              "prescription": "3 × 12",
+              "tempo": "1s squeeze"
+            },
+            {
+              "name": "Calf raise (full range)",
+              "prescription": "3 × 15",
+              "tempo": "2s stretch"
+            },
+            {
+              "name": "Pallof press",
+              "prescription": "3 × 10/side",
+              "tempo": "slow"
+            }
+          ]
+        },
+        {
+          "label": "S2 · Upper A — shoulder-cautious",
+          "exercises": [
+            {
+              "name": "Shoulder rehab (Stage 2) + face pull",
+              "prescription": "3 × 12–15",
+              "tempo": "controlled"
+            },
+            {
+              "name": "Chest-supported row",
+              "prescription": "3 × 10–12",
+              "tempo": "2s"
+            },
+            {
+              "name": "Lat pulldown (neutral/close)",
+              "prescription": "3 × 10–12",
+              "tempo": "2s"
+            },
+            {
+              "name": "Machine chest press / neutral DB press",
+              "prescription": "3 × 10",
+              "tempo": "2s · light"
+            },
+            {
+              "name": "Chin tuck + wall slide",
+              "prescription": "2 × 10",
+              "tempo": "slow"
+            },
+            {
+              "name": "Biceps / triceps",
+              "prescription": "2 × 12",
+              "tempo": "—"
+            }
+          ]
+        },
+        {
+          "label": "S3 · Lower / Full B",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Spanish squat hold",
+              "prescription": "3 × 45s",
+              "tempo": "70%"
+            },
+            {
+              "name": "Goblet OR split squat",
+              "prescription": "3 × 10",
+              "tempo": "3s"
+            },
+            {
+              "name": "DB RDL",
+              "prescription": "3 × 10",
+              "tempo": "3s"
+            },
+            {
+              "name": "Chest-supported row",
+              "prescription": "3 × 12",
+              "tempo": "2s"
+            },
+            {
+              "name": "Dead bug / side plank",
+              "prescription": "3 × 10",
+              "tempo": "slow"
+            }
+          ]
+        },
+        {
+          "label": "S4 · (optional 4th) Upper B",
+          "exercises": [
+            {
+              "name": "Incline DB press (neutral)",
+              "prescription": "3 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Barbell / chest-supported row",
+              "prescription": "3 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Rear-delt fly + face pull",
+              "prescription": "3 × 15",
+              "tempo": "—"
+            },
+            {
+              "name": "Farmer's carry",
+              "prescription": "3 × 30 m",
+              "tempo": "heavy-ish"
+            }
+          ]
+        }
+      ],
+      "cardio": [
+        {
+          "name": "Zone 2 (stairs/walk/bike)",
+          "prescription": "30–40 min",
+          "tempo": "easy"
+        },
+        {
+          "name": "Zone 2 (+ light intervals W5–6)",
+          "prescription": "30–40 min",
+          "tempo": "easy→interval"
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "dates": "10 Aug – 16 Aug",
+      "phase": 1,
+      "focus": "★ Abdomen cleared (~10 Aug). Add loaded hinge/squat + real core.",
+      "deload": false,
+      "christmas": false,
+      "sessions": [
+        {
+          "label": "S1 · Lower A — knee HSR + glutes",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Leg press OR goblet squat",
+              "prescription": "3 × 8–10",
+              "tempo": "3s↓ / 3s↑"
+            },
+            {
+              "name": "DB Romanian deadlift",
+              "prescription": "3 × 10",
+              "tempo": "3s↓"
+            },
+            {
+              "name": "Seated leg curl",
+              "prescription": "3 × 12",
+              "tempo": "3s"
+            },
+            {
+              "name": "Hip thrust",
+              "prescription": "3 × 12",
+              "tempo": "1s squeeze"
+            },
+            {
+              "name": "Calf raise (full range)",
+              "prescription": "3 × 15",
+              "tempo": "2s stretch"
+            },
+            {
+              "name": "Pallof press",
+              "prescription": "3 × 10/side",
+              "tempo": "slow"
+            }
+          ]
+        },
+        {
+          "label": "S2 · Upper A — shoulder-cautious",
+          "exercises": [
+            {
+              "name": "Shoulder rehab (Stage 2) + face pull",
+              "prescription": "3 × 12–15",
+              "tempo": "controlled"
+            },
+            {
+              "name": "Chest-supported row",
+              "prescription": "3 × 10–12",
+              "tempo": "2s"
+            },
+            {
+              "name": "Lat pulldown (neutral/close)",
+              "prescription": "3 × 10–12",
+              "tempo": "2s"
+            },
+            {
+              "name": "Machine chest press / neutral DB press",
+              "prescription": "3 × 10",
+              "tempo": "2s · light"
+            },
+            {
+              "name": "Chin tuck + wall slide",
+              "prescription": "2 × 10",
+              "tempo": "slow"
+            },
+            {
+              "name": "Biceps / triceps",
+              "prescription": "2 × 12",
+              "tempo": "—"
+            }
+          ]
+        },
+        {
+          "label": "S3 · Lower / Full B",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Spanish squat hold",
+              "prescription": "3 × 45s",
+              "tempo": "70%"
+            },
+            {
+              "name": "Goblet OR split squat",
+              "prescription": "3 × 10",
+              "tempo": "3s"
+            },
+            {
+              "name": "DB RDL",
+              "prescription": "3 × 10",
+              "tempo": "3s"
+            },
+            {
+              "name": "Chest-supported row",
+              "prescription": "3 × 12",
+              "tempo": "2s"
+            },
+            {
+              "name": "Dead bug / side plank",
+              "prescription": "3 × 10",
+              "tempo": "slow"
+            }
+          ]
+        },
+        {
+          "label": "S4 · (optional 4th) Upper B",
+          "exercises": [
+            {
+              "name": "Incline DB press (neutral)",
+              "prescription": "3 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Barbell / chest-supported row",
+              "prescription": "3 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Rear-delt fly + face pull",
+              "prescription": "3 × 15",
+              "tempo": "—"
+            },
+            {
+              "name": "Farmer's carry",
+              "prescription": "3 × 30 m",
+              "tempo": "heavy-ish"
+            }
+          ]
+        }
+      ],
+      "cardio": [
+        {
+          "name": "Zone 2 (stairs/walk/bike)",
+          "prescription": "30–40 min",
+          "tempo": "easy"
+        },
+        {
+          "name": "Zone 2 (+ light intervals W5–6)",
+          "prescription": "30–40 min",
+          "tempo": "easy→interval"
+        }
+      ]
+    },
+    {
+      "week": 5,
+      "dates": "17 Aug – 23 Aug",
+      "phase": 1,
+      "focus": "Consolidate Upper/Lower. Add light cardio intervals. Glute/ham focus.",
+      "deload": false,
+      "christmas": false,
+      "sessions": [
+        {
+          "label": "S1 · Lower A — knee HSR + glutes",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Leg press OR goblet squat",
+              "prescription": "3 × 8–10",
+              "tempo": "3s↓ / 3s↑"
+            },
+            {
+              "name": "DB Romanian deadlift",
+              "prescription": "3 × 10",
+              "tempo": "3s↓"
+            },
+            {
+              "name": "Seated leg curl",
+              "prescription": "3 × 12",
+              "tempo": "3s"
+            },
+            {
+              "name": "Hip thrust",
+              "prescription": "3 × 12",
+              "tempo": "1s squeeze"
+            },
+            {
+              "name": "Calf raise (full range)",
+              "prescription": "3 × 15",
+              "tempo": "2s stretch"
+            },
+            {
+              "name": "Pallof press",
+              "prescription": "3 × 10/side",
+              "tempo": "slow"
+            }
+          ]
+        },
+        {
+          "label": "S2 · Upper A — shoulder-cautious",
+          "exercises": [
+            {
+              "name": "Shoulder rehab (Stage 2) + face pull",
+              "prescription": "3 × 12–15",
+              "tempo": "controlled"
+            },
+            {
+              "name": "Chest-supported row",
+              "prescription": "3 × 10–12",
+              "tempo": "2s"
+            },
+            {
+              "name": "Lat pulldown (neutral/close)",
+              "prescription": "3 × 10–12",
+              "tempo": "2s"
+            },
+            {
+              "name": "Machine chest press / neutral DB press",
+              "prescription": "3 × 10",
+              "tempo": "2s · light"
+            },
+            {
+              "name": "Chin tuck + wall slide",
+              "prescription": "2 × 10",
+              "tempo": "slow"
+            },
+            {
+              "name": "Biceps / triceps",
+              "prescription": "2 × 12",
+              "tempo": "—"
+            }
+          ]
+        },
+        {
+          "label": "S3 · Lower / Full B",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Spanish squat hold",
+              "prescription": "3 × 45s",
+              "tempo": "70%"
+            },
+            {
+              "name": "Goblet OR split squat",
+              "prescription": "3 × 10",
+              "tempo": "3s"
+            },
+            {
+              "name": "DB RDL",
+              "prescription": "3 × 10",
+              "tempo": "3s"
+            },
+            {
+              "name": "Chest-supported row",
+              "prescription": "3 × 12",
+              "tempo": "2s"
+            },
+            {
+              "name": "Dead bug / side plank",
+              "prescription": "3 × 10",
+              "tempo": "slow"
+            }
+          ]
+        },
+        {
+          "label": "S4 · (optional 4th) Upper B",
+          "exercises": [
+            {
+              "name": "Incline DB press (neutral)",
+              "prescription": "3 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Barbell / chest-supported row",
+              "prescription": "3 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Rear-delt fly + face pull",
+              "prescription": "3 × 15",
+              "tempo": "—"
+            },
+            {
+              "name": "Farmer's carry",
+              "prescription": "3 × 30 m",
+              "tempo": "heavy-ish"
+            }
+          ]
+        }
+      ],
+      "cardio": [
+        {
+          "name": "Zone 2 (stairs/walk/bike)",
+          "prescription": "30–40 min",
+          "tempo": "easy"
+        },
+        {
+          "name": "Zone 2 (+ light intervals W5–6)",
+          "prescription": "30–40 min",
+          "tempo": "easy→interval"
+        }
+      ]
+    },
+    {
+      "week": 6,
+      "dates": "24 Aug – 30 Aug",
+      "phase": 1,
+      "focus": "Last bridge week. Own the patterns before loading up.",
+      "deload": false,
+      "christmas": false,
+      "sessions": [
+        {
+          "label": "S1 · Lower A — knee HSR + glutes",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Leg press OR goblet squat",
+              "prescription": "3 × 8–10",
+              "tempo": "3s↓ / 3s↑"
+            },
+            {
+              "name": "DB Romanian deadlift",
+              "prescription": "3 × 10",
+              "tempo": "3s↓"
+            },
+            {
+              "name": "Seated leg curl",
+              "prescription": "3 × 12",
+              "tempo": "3s"
+            },
+            {
+              "name": "Hip thrust",
+              "prescription": "3 × 12",
+              "tempo": "1s squeeze"
+            },
+            {
+              "name": "Calf raise (full range)",
+              "prescription": "3 × 15",
+              "tempo": "2s stretch"
+            },
+            {
+              "name": "Pallof press",
+              "prescription": "3 × 10/side",
+              "tempo": "slow"
+            }
+          ]
+        },
+        {
+          "label": "S2 · Upper A — shoulder-cautious",
+          "exercises": [
+            {
+              "name": "Shoulder rehab (Stage 2) + face pull",
+              "prescription": "3 × 12–15",
+              "tempo": "controlled"
+            },
+            {
+              "name": "Chest-supported row",
+              "prescription": "3 × 10–12",
+              "tempo": "2s"
+            },
+            {
+              "name": "Lat pulldown (neutral/close)",
+              "prescription": "3 × 10–12",
+              "tempo": "2s"
+            },
+            {
+              "name": "Machine chest press / neutral DB press",
+              "prescription": "3 × 10",
+              "tempo": "2s · light"
+            },
+            {
+              "name": "Chin tuck + wall slide",
+              "prescription": "2 × 10",
+              "tempo": "slow"
+            },
+            {
+              "name": "Biceps / triceps",
+              "prescription": "2 × 12",
+              "tempo": "—"
+            }
+          ]
+        },
+        {
+          "label": "S3 · Lower / Full B",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Spanish squat hold",
+              "prescription": "3 × 45s",
+              "tempo": "70%"
+            },
+            {
+              "name": "Goblet OR split squat",
+              "prescription": "3 × 10",
+              "tempo": "3s"
+            },
+            {
+              "name": "DB RDL",
+              "prescription": "3 × 10",
+              "tempo": "3s"
+            },
+            {
+              "name": "Chest-supported row",
+              "prescription": "3 × 12",
+              "tempo": "2s"
+            },
+            {
+              "name": "Dead bug / side plank",
+              "prescription": "3 × 10",
+              "tempo": "slow"
+            }
+          ]
+        },
+        {
+          "label": "S4 · (optional 4th) Upper B",
+          "exercises": [
+            {
+              "name": "Incline DB press (neutral)",
+              "prescription": "3 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Barbell / chest-supported row",
+              "prescription": "3 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Rear-delt fly + face pull",
+              "prescription": "3 × 15",
+              "tempo": "—"
+            },
+            {
+              "name": "Farmer's carry",
+              "prescription": "3 × 30 m",
+              "tempo": "heavy-ish"
+            }
+          ]
+        }
+      ],
+      "cardio": [
+        {
+          "name": "Zone 2 (stairs/walk/bike)",
+          "prescription": "30–40 min",
+          "tempo": "easy"
+        },
+        {
+          "name": "Zone 2 (+ light intervals W5–6)",
+          "prescription": "30–40 min",
+          "tempo": "easy→interval"
+        }
+      ]
+    },
+    {
+      "week": 7,
+      "dates": "31 Aug – 06 Sep",
+      "phase": 2,
+      "focus": "Foundation starts + MODERATE deficit begins. Progressive overload; protein HIGH.",
+      "deload": false,
+      "christmas": false,
+      "sessions": [
+        {
+          "label": "S1 · Lower A — strength + knee",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Knee isometric primer",
+              "prescription": "2 × 30s",
+              "tempo": "70%"
+            },
+            {
+              "name": "Back / front / goblet squat",
+              "prescription": "4 × 8",
+              "tempo": "3s↓ / 2 min"
+            },
+            {
+              "name": "Romanian deadlift",
+              "prescription": "3 × 8–10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Bulgarian split squat",
+              "prescription": "3 × 10/leg",
+              "tempo": "controlled"
+            },
+            {
+              "name": "Seated leg curl",
+              "prescription": "3 × 12",
+              "tempo": "2s"
+            },
+            {
+              "name": "Standing calf raise",
+              "prescription": "4 × 12",
+              "tempo": "2s stretch"
+            },
+            {
+              "name": "Hanging knee raise / cable crunch",
+              "prescription": "3 × 12",
+              "tempo": "controlled"
+            }
+          ]
+        },
+        {
+          "label": "S2 · Upper A — push emphasis",
+          "exercises": [
+            {
+              "name": "Shoulder rehab + face pull",
+              "prescription": "3 × 15",
+              "tempo": "—"
+            },
+            {
+              "name": "DB bench (neutral → flat)",
+              "prescription": "4 × 8–10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Landmine press",
+              "prescription": "— (starts W9)",
+              "tempo": "2s · W9+"
+            },
+            {
+              "name": "Chest-supported row",
+              "prescription": "4 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Lat pulldown → assisted chin-up",
+              "prescription": "3 × 8–10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Lateral raise (light) + triceps",
+              "prescription": "3 × 12",
+              "tempo": "light"
+            }
+          ]
+        },
+        {
+          "label": "S3 · Lower B — glutes + hams + ankles",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Spanish squat hold",
+              "prescription": "3 × 45s",
+              "tempo": "70%"
+            },
+            {
+              "name": "Front squat OR hack squat",
+              "prescription": "4 × 8",
+              "tempo": "3s"
+            },
+            {
+              "name": "Hip thrust",
+              "prescription": "3 × 10",
+              "tempo": "1s squeeze"
+            },
+            {
+              "name": "Walking lunge",
+              "prescription": "3 × 10/leg",
+              "tempo": "controlled"
+            },
+            {
+              "name": "Nordic / eccentric hamstring",
+              "prescription": "3 × 6",
+              "tempo": "slow lower"
+            },
+            {
+              "name": "Calf raise + tibialis raise",
+              "prescription": "3 × 15",
+              "tempo": "full range"
+            },
+            {
+              "name": "Pallof + side plank",
+              "prescription": "3 × 10",
+              "tempo": "slow"
+            }
+          ]
+        },
+        {
+          "label": "S4 · (optional 4th) Upper B — pull emphasis",
+          "exercises": [
+            {
+              "name": "Incline DB press (neutral)",
+              "prescription": "4 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Barbell / chest-supported row",
+              "prescription": "4 × 8",
+              "tempo": "2s"
+            },
+            {
+              "name": "Wide-ish lat pulldown",
+              "prescription": "3 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Rear-delt fly + face pull",
+              "prescription": "3 × 15",
+              "tempo": "—"
+            },
+            {
+              "name": "Farmer's carry",
+              "prescription": "3 × 30 m",
+              "tempo": "heavy"
+            }
+          ]
+        }
+      ],
+      "cardio": [
+        {
+          "name": "Zone 2",
+          "prescription": "35–45 min",
+          "tempo": "easy"
+        },
+        {
+          "name": "Intervals (bike/stairmaster)",
+          "prescription": "20 min",
+          "tempo": "8×1:1"
+        }
+      ]
+    },
+    {
+      "week": 8,
+      "dates": "07 Sep – 13 Sep",
+      "phase": 2,
+      "focus": "Add small load/rep vs last week where it felt strong.",
+      "deload": false,
+      "christmas": false,
+      "sessions": [
+        {
+          "label": "S1 · Lower A — strength + knee",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Knee isometric primer",
+              "prescription": "2 × 30s",
+              "tempo": "70%"
+            },
+            {
+              "name": "Back / front / goblet squat",
+              "prescription": "4 × 8",
+              "tempo": "3s↓ / 2 min"
+            },
+            {
+              "name": "Romanian deadlift",
+              "prescription": "3 × 8–10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Bulgarian split squat",
+              "prescription": "3 × 10/leg",
+              "tempo": "controlled"
+            },
+            {
+              "name": "Seated leg curl",
+              "prescription": "3 × 12",
+              "tempo": "2s"
+            },
+            {
+              "name": "Standing calf raise",
+              "prescription": "4 × 12",
+              "tempo": "2s stretch"
+            },
+            {
+              "name": "Hanging knee raise / cable crunch",
+              "prescription": "3 × 12",
+              "tempo": "controlled"
+            }
+          ]
+        },
+        {
+          "label": "S2 · Upper A — push emphasis",
+          "exercises": [
+            {
+              "name": "Shoulder rehab + face pull",
+              "prescription": "3 × 15",
+              "tempo": "—"
+            },
+            {
+              "name": "DB bench (neutral → flat)",
+              "prescription": "4 × 8–10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Landmine press",
+              "prescription": "— (starts W9)",
+              "tempo": "2s · W9+"
+            },
+            {
+              "name": "Chest-supported row",
+              "prescription": "4 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Lat pulldown → assisted chin-up",
+              "prescription": "3 × 8–10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Lateral raise (light) + triceps",
+              "prescription": "3 × 12",
+              "tempo": "light"
+            }
+          ]
+        },
+        {
+          "label": "S3 · Lower B — glutes + hams + ankles",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Spanish squat hold",
+              "prescription": "3 × 45s",
+              "tempo": "70%"
+            },
+            {
+              "name": "Front squat OR hack squat",
+              "prescription": "4 × 8",
+              "tempo": "3s"
+            },
+            {
+              "name": "Hip thrust",
+              "prescription": "3 × 10",
+              "tempo": "1s squeeze"
+            },
+            {
+              "name": "Walking lunge",
+              "prescription": "3 × 10/leg",
+              "tempo": "controlled"
+            },
+            {
+              "name": "Nordic / eccentric hamstring",
+              "prescription": "3 × 6",
+              "tempo": "slow lower"
+            },
+            {
+              "name": "Calf raise + tibialis raise",
+              "prescription": "3 × 15",
+              "tempo": "full range"
+            },
+            {
+              "name": "Pallof + side plank",
+              "prescription": "3 × 10",
+              "tempo": "slow"
+            }
+          ]
+        },
+        {
+          "label": "S4 · (optional 4th) Upper B — pull emphasis",
+          "exercises": [
+            {
+              "name": "Incline DB press (neutral)",
+              "prescription": "4 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Barbell / chest-supported row",
+              "prescription": "4 × 8",
+              "tempo": "2s"
+            },
+            {
+              "name": "Wide-ish lat pulldown",
+              "prescription": "3 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Rear-delt fly + face pull",
+              "prescription": "3 × 15",
+              "tempo": "—"
+            },
+            {
+              "name": "Farmer's carry",
+              "prescription": "3 × 30 m",
+              "tempo": "heavy"
+            }
+          ]
+        }
+      ],
+      "cardio": [
+        {
+          "name": "Zone 2",
+          "prescription": "35–45 min",
+          "tempo": "easy"
+        },
+        {
+          "name": "Intervals (bike/stairmaster)",
+          "prescription": "20 min",
+          "tempo": "8×1:1"
+        }
+      ]
+    },
+    {
+      "week": 9,
+      "dates": "14 Sep – 20 Sep",
+      "phase": 2,
+      "focus": "Landmine press comes in. Core loaded now abdomen's healed.",
+      "deload": false,
+      "christmas": false,
+      "sessions": [
+        {
+          "label": "S1 · Lower A — strength + knee",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Knee isometric primer",
+              "prescription": "2 × 30s",
+              "tempo": "70%"
+            },
+            {
+              "name": "Back / front / goblet squat",
+              "prescription": "4 × 8",
+              "tempo": "3s↓ / 2 min"
+            },
+            {
+              "name": "Romanian deadlift",
+              "prescription": "3 × 8–10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Bulgarian split squat",
+              "prescription": "3 × 10/leg",
+              "tempo": "controlled"
+            },
+            {
+              "name": "Seated leg curl",
+              "prescription": "3 × 12",
+              "tempo": "2s"
+            },
+            {
+              "name": "Standing calf raise",
+              "prescription": "4 × 12",
+              "tempo": "2s stretch"
+            },
+            {
+              "name": "Hanging knee raise / cable crunch",
+              "prescription": "3 × 12",
+              "tempo": "controlled"
+            }
+          ]
+        },
+        {
+          "label": "S2 · Upper A — push emphasis",
+          "exercises": [
+            {
+              "name": "Shoulder rehab + face pull",
+              "prescription": "3 × 15",
+              "tempo": "—"
+            },
+            {
+              "name": "DB bench (neutral → flat)",
+              "prescription": "4 × 8–10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Landmine press",
+              "prescription": "3 × 10",
+              "tempo": "2s · W9+"
+            },
+            {
+              "name": "Chest-supported row",
+              "prescription": "4 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Lat pulldown → assisted chin-up",
+              "prescription": "3 × 8–10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Lateral raise (light) + triceps",
+              "prescription": "3 × 12",
+              "tempo": "light"
+            }
+          ]
+        },
+        {
+          "label": "S3 · Lower B — glutes + hams + ankles",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Spanish squat hold",
+              "prescription": "3 × 45s",
+              "tempo": "70%"
+            },
+            {
+              "name": "Front squat OR hack squat",
+              "prescription": "4 × 8",
+              "tempo": "3s"
+            },
+            {
+              "name": "Hip thrust",
+              "prescription": "3 × 10",
+              "tempo": "1s squeeze"
+            },
+            {
+              "name": "Walking lunge",
+              "prescription": "3 × 10/leg",
+              "tempo": "controlled"
+            },
+            {
+              "name": "Nordic / eccentric hamstring",
+              "prescription": "3 × 6",
+              "tempo": "slow lower"
+            },
+            {
+              "name": "Calf raise + tibialis raise",
+              "prescription": "3 × 15",
+              "tempo": "full range"
+            },
+            {
+              "name": "Pallof + side plank",
+              "prescription": "3 × 10",
+              "tempo": "slow"
+            }
+          ]
+        },
+        {
+          "label": "S4 · (optional 4th) Upper B — pull emphasis",
+          "exercises": [
+            {
+              "name": "Incline DB press (neutral)",
+              "prescription": "4 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Barbell / chest-supported row",
+              "prescription": "4 × 8",
+              "tempo": "2s"
+            },
+            {
+              "name": "Wide-ish lat pulldown",
+              "prescription": "3 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Rear-delt fly + face pull",
+              "prescription": "3 × 15",
+              "tempo": "—"
+            },
+            {
+              "name": "Farmer's carry",
+              "prescription": "3 × 30 m",
+              "tempo": "heavy"
+            }
+          ]
+        }
+      ],
+      "cardio": [
+        {
+          "name": "Zone 2",
+          "prescription": "35–45 min",
+          "tempo": "easy"
+        },
+        {
+          "name": "Intervals (bike/stairmaster)",
+          "prescription": "20 min",
+          "tempo": "8×1:1"
+        }
+      ]
+    },
+    {
+      "week": 10,
+      "dates": "21 Sep – 27 Sep",
+      "phase": 2,
+      "focus": "Chin-up progression. Log lifts + bodyweight + waist this week.",
+      "deload": false,
+      "christmas": false,
+      "sessions": [
+        {
+          "label": "S1 · Lower A — strength + knee",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Knee isometric primer",
+              "prescription": "2 × 30s",
+              "tempo": "70%"
+            },
+            {
+              "name": "Back / front / goblet squat",
+              "prescription": "4 × 8",
+              "tempo": "3s↓ / 2 min"
+            },
+            {
+              "name": "Romanian deadlift",
+              "prescription": "3 × 8–10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Bulgarian split squat",
+              "prescription": "3 × 10/leg",
+              "tempo": "controlled"
+            },
+            {
+              "name": "Seated leg curl",
+              "prescription": "3 × 12",
+              "tempo": "2s"
+            },
+            {
+              "name": "Standing calf raise",
+              "prescription": "4 × 12",
+              "tempo": "2s stretch"
+            },
+            {
+              "name": "Hanging knee raise / cable crunch",
+              "prescription": "3 × 12",
+              "tempo": "controlled"
+            }
+          ]
+        },
+        {
+          "label": "S2 · Upper A — push emphasis",
+          "exercises": [
+            {
+              "name": "Shoulder rehab + face pull",
+              "prescription": "3 × 15",
+              "tempo": "—"
+            },
+            {
+              "name": "DB bench (neutral → flat)",
+              "prescription": "4 × 8–10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Landmine press",
+              "prescription": "3 × 10",
+              "tempo": "2s · W9+"
+            },
+            {
+              "name": "Chest-supported row",
+              "prescription": "4 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Lat pulldown → assisted chin-up",
+              "prescription": "3 × 8–10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Lateral raise (light) + triceps",
+              "prescription": "3 × 12",
+              "tempo": "light"
+            }
+          ]
+        },
+        {
+          "label": "S3 · Lower B — glutes + hams + ankles",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Spanish squat hold",
+              "prescription": "3 × 45s",
+              "tempo": "70%"
+            },
+            {
+              "name": "Front squat OR hack squat",
+              "prescription": "4 × 8",
+              "tempo": "3s"
+            },
+            {
+              "name": "Hip thrust",
+              "prescription": "3 × 10",
+              "tempo": "1s squeeze"
+            },
+            {
+              "name": "Walking lunge",
+              "prescription": "3 × 10/leg",
+              "tempo": "controlled"
+            },
+            {
+              "name": "Nordic / eccentric hamstring",
+              "prescription": "3 × 6",
+              "tempo": "slow lower"
+            },
+            {
+              "name": "Calf raise + tibialis raise",
+              "prescription": "3 × 15",
+              "tempo": "full range"
+            },
+            {
+              "name": "Pallof + side plank",
+              "prescription": "3 × 10",
+              "tempo": "slow"
+            }
+          ]
+        },
+        {
+          "label": "S4 · (optional 4th) Upper B — pull emphasis",
+          "exercises": [
+            {
+              "name": "Incline DB press (neutral)",
+              "prescription": "4 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Barbell / chest-supported row",
+              "prescription": "4 × 8",
+              "tempo": "2s"
+            },
+            {
+              "name": "Wide-ish lat pulldown",
+              "prescription": "3 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Rear-delt fly + face pull",
+              "prescription": "3 × 15",
+              "tempo": "—"
+            },
+            {
+              "name": "Farmer's carry",
+              "prescription": "3 × 30 m",
+              "tempo": "heavy"
+            }
+          ]
+        }
+      ],
+      "cardio": [
+        {
+          "name": "Zone 2",
+          "prescription": "35–45 min",
+          "tempo": "easy"
+        },
+        {
+          "name": "Intervals (bike/stairmaster)",
+          "prescription": "20 min",
+          "tempo": "8×1:1"
+        }
+      ]
+    },
+    {
+      "week": 11,
+      "dates": "28 Sep – 04 Oct",
+      "phase": 2,
+      "focus": "Keep nudging load/reps up. Cardio: 1 Zone2 + 1 interval.",
+      "deload": false,
+      "christmas": false,
+      "sessions": [
+        {
+          "label": "S1 · Lower A — strength + knee",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Knee isometric primer",
+              "prescription": "2 × 30s",
+              "tempo": "70%"
+            },
+            {
+              "name": "Back / front / goblet squat",
+              "prescription": "4 × 8",
+              "tempo": "3s↓ / 2 min"
+            },
+            {
+              "name": "Romanian deadlift",
+              "prescription": "3 × 8–10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Bulgarian split squat",
+              "prescription": "3 × 10/leg",
+              "tempo": "controlled"
+            },
+            {
+              "name": "Seated leg curl",
+              "prescription": "3 × 12",
+              "tempo": "2s"
+            },
+            {
+              "name": "Standing calf raise",
+              "prescription": "4 × 12",
+              "tempo": "2s stretch"
+            },
+            {
+              "name": "Hanging knee raise / cable crunch",
+              "prescription": "3 × 12",
+              "tempo": "controlled"
+            }
+          ]
+        },
+        {
+          "label": "S2 · Upper A — push emphasis",
+          "exercises": [
+            {
+              "name": "Shoulder rehab + face pull",
+              "prescription": "3 × 15",
+              "tempo": "—"
+            },
+            {
+              "name": "DB bench (neutral → flat)",
+              "prescription": "4 × 8–10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Landmine press",
+              "prescription": "3 × 10",
+              "tempo": "2s · W9+"
+            },
+            {
+              "name": "Chest-supported row",
+              "prescription": "4 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Lat pulldown → assisted chin-up",
+              "prescription": "3 × 8–10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Lateral raise (light) + triceps",
+              "prescription": "3 × 12",
+              "tempo": "light"
+            }
+          ]
+        },
+        {
+          "label": "S3 · Lower B — glutes + hams + ankles",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Spanish squat hold",
+              "prescription": "3 × 45s",
+              "tempo": "70%"
+            },
+            {
+              "name": "Front squat OR hack squat",
+              "prescription": "4 × 8",
+              "tempo": "3s"
+            },
+            {
+              "name": "Hip thrust",
+              "prescription": "3 × 10",
+              "tempo": "1s squeeze"
+            },
+            {
+              "name": "Walking lunge",
+              "prescription": "3 × 10/leg",
+              "tempo": "controlled"
+            },
+            {
+              "name": "Nordic / eccentric hamstring",
+              "prescription": "3 × 6",
+              "tempo": "slow lower"
+            },
+            {
+              "name": "Calf raise + tibialis raise",
+              "prescription": "3 × 15",
+              "tempo": "full range"
+            },
+            {
+              "name": "Pallof + side plank",
+              "prescription": "3 × 10",
+              "tempo": "slow"
+            }
+          ]
+        },
+        {
+          "label": "S4 · (optional 4th) Upper B — pull emphasis",
+          "exercises": [
+            {
+              "name": "Incline DB press (neutral)",
+              "prescription": "4 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Barbell / chest-supported row",
+              "prescription": "4 × 8",
+              "tempo": "2s"
+            },
+            {
+              "name": "Wide-ish lat pulldown",
+              "prescription": "3 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Rear-delt fly + face pull",
+              "prescription": "3 × 15",
+              "tempo": "—"
+            },
+            {
+              "name": "Farmer's carry",
+              "prescription": "3 × 30 m",
+              "tempo": "heavy"
+            }
+          ]
+        }
+      ],
+      "cardio": [
+        {
+          "name": "Zone 2",
+          "prescription": "35–45 min",
+          "tempo": "easy"
+        },
+        {
+          "name": "Intervals (bike/stairmaster)",
+          "prescription": "20 min",
+          "tempo": "8×1:1"
+        }
+      ]
+    },
+    {
+      "week": 12,
+      "dates": "05 Oct – 11 Oct",
+      "phase": 2,
+      "focus": "Strong week — push compounds. Check fat-loss trend, adjust food.",
+      "deload": false,
+      "christmas": false,
+      "sessions": [
+        {
+          "label": "S1 · Lower A — strength + knee",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Knee isometric primer",
+              "prescription": "2 × 30s",
+              "tempo": "70%"
+            },
+            {
+              "name": "Back / front / goblet squat",
+              "prescription": "4 × 8",
+              "tempo": "3s↓ / 2 min"
+            },
+            {
+              "name": "Romanian deadlift",
+              "prescription": "3 × 8–10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Bulgarian split squat",
+              "prescription": "3 × 10/leg",
+              "tempo": "controlled"
+            },
+            {
+              "name": "Seated leg curl",
+              "prescription": "3 × 12",
+              "tempo": "2s"
+            },
+            {
+              "name": "Standing calf raise",
+              "prescription": "4 × 12",
+              "tempo": "2s stretch"
+            },
+            {
+              "name": "Hanging knee raise / cable crunch",
+              "prescription": "3 × 12",
+              "tempo": "controlled"
+            }
+          ]
+        },
+        {
+          "label": "S2 · Upper A — push emphasis",
+          "exercises": [
+            {
+              "name": "Shoulder rehab + face pull",
+              "prescription": "3 × 15",
+              "tempo": "—"
+            },
+            {
+              "name": "DB bench (neutral → flat)",
+              "prescription": "4 × 8–10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Landmine press",
+              "prescription": "3 × 10",
+              "tempo": "2s · W9+"
+            },
+            {
+              "name": "Chest-supported row",
+              "prescription": "4 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Lat pulldown → assisted chin-up",
+              "prescription": "3 × 8–10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Lateral raise (light) + triceps",
+              "prescription": "3 × 12",
+              "tempo": "light"
+            }
+          ]
+        },
+        {
+          "label": "S3 · Lower B — glutes + hams + ankles",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Spanish squat hold",
+              "prescription": "3 × 45s",
+              "tempo": "70%"
+            },
+            {
+              "name": "Front squat OR hack squat",
+              "prescription": "4 × 8",
+              "tempo": "3s"
+            },
+            {
+              "name": "Hip thrust",
+              "prescription": "3 × 10",
+              "tempo": "1s squeeze"
+            },
+            {
+              "name": "Walking lunge",
+              "prescription": "3 × 10/leg",
+              "tempo": "controlled"
+            },
+            {
+              "name": "Nordic / eccentric hamstring",
+              "prescription": "3 × 6",
+              "tempo": "slow lower"
+            },
+            {
+              "name": "Calf raise + tibialis raise",
+              "prescription": "3 × 15",
+              "tempo": "full range"
+            },
+            {
+              "name": "Pallof + side plank",
+              "prescription": "3 × 10",
+              "tempo": "slow"
+            }
+          ]
+        },
+        {
+          "label": "S4 · (optional 4th) Upper B — pull emphasis",
+          "exercises": [
+            {
+              "name": "Incline DB press (neutral)",
+              "prescription": "4 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Barbell / chest-supported row",
+              "prescription": "4 × 8",
+              "tempo": "2s"
+            },
+            {
+              "name": "Wide-ish lat pulldown",
+              "prescription": "3 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Rear-delt fly + face pull",
+              "prescription": "3 × 15",
+              "tempo": "—"
+            },
+            {
+              "name": "Farmer's carry",
+              "prescription": "3 × 30 m",
+              "tempo": "heavy"
+            }
+          ]
+        }
+      ],
+      "cardio": [
+        {
+          "name": "Zone 2",
+          "prescription": "35–45 min",
+          "tempo": "easy"
+        },
+        {
+          "name": "Intervals (bike/stairmaster)",
+          "prescription": "20 min",
+          "tempo": "8×1:1"
+        }
+      ]
+    },
+    {
+      "week": 13,
+      "dates": "12 Oct – 18 Oct",
+      "phase": 2,
+      "focus": "DELOAD + brief diet break (eat at maintenance). ~60% volume, move easy.",
+      "deload": true,
+      "christmas": false,
+      "sessions": [
+        {
+          "label": "S1 · Lower A — strength + knee · DELOAD: 2 sets, ~60%, leave 3+ in the tank",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Knee isometric primer",
+              "prescription": "2 × 30s",
+              "tempo": "70%"
+            },
+            {
+              "name": "Back / front / goblet squat",
+              "prescription": "4 × 8",
+              "tempo": "3s↓ / 2 min"
+            },
+            {
+              "name": "Romanian deadlift",
+              "prescription": "3 × 8–10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Bulgarian split squat",
+              "prescription": "3 × 10/leg",
+              "tempo": "controlled"
+            },
+            {
+              "name": "Seated leg curl",
+              "prescription": "3 × 12",
+              "tempo": "2s"
+            },
+            {
+              "name": "Standing calf raise",
+              "prescription": "4 × 12",
+              "tempo": "2s stretch"
+            },
+            {
+              "name": "Hanging knee raise / cable crunch",
+              "prescription": "3 × 12",
+              "tempo": "controlled"
+            }
+          ]
+        },
+        {
+          "label": "S2 · Upper A — push emphasis · DELOAD: 2 sets, ~60%, leave 3+ in the tank",
+          "exercises": [
+            {
+              "name": "Shoulder rehab + face pull",
+              "prescription": "3 × 15",
+              "tempo": "—"
+            },
+            {
+              "name": "DB bench (neutral → flat)",
+              "prescription": "4 × 8–10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Landmine press",
+              "prescription": "3 × 10",
+              "tempo": "2s · W9+"
+            },
+            {
+              "name": "Chest-supported row",
+              "prescription": "4 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Lat pulldown → assisted chin-up",
+              "prescription": "3 × 8–10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Lateral raise (light) + triceps",
+              "prescription": "3 × 12",
+              "tempo": "light"
+            }
+          ]
+        },
+        {
+          "label": "S3 · Lower B — glutes + hams + ankles · DELOAD: 2 sets, ~60%, leave 3+ in the tank",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Spanish squat hold",
+              "prescription": "3 × 45s",
+              "tempo": "70%"
+            },
+            {
+              "name": "Front squat OR hack squat",
+              "prescription": "4 × 8",
+              "tempo": "3s"
+            },
+            {
+              "name": "Hip thrust",
+              "prescription": "3 × 10",
+              "tempo": "1s squeeze"
+            },
+            {
+              "name": "Walking lunge",
+              "prescription": "3 × 10/leg",
+              "tempo": "controlled"
+            },
+            {
+              "name": "Nordic / eccentric hamstring",
+              "prescription": "3 × 6",
+              "tempo": "slow lower"
+            },
+            {
+              "name": "Calf raise + tibialis raise",
+              "prescription": "3 × 15",
+              "tempo": "full range"
+            },
+            {
+              "name": "Pallof + side plank",
+              "prescription": "3 × 10",
+              "tempo": "slow"
+            }
+          ]
+        },
+        {
+          "label": "S4 · (optional 4th) Upper B — pull emphasis · DELOAD: 2 sets, ~60%, leave 3+ in the tank",
+          "exercises": [
+            {
+              "name": "Incline DB press (neutral)",
+              "prescription": "4 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Barbell / chest-supported row",
+              "prescription": "4 × 8",
+              "tempo": "2s"
+            },
+            {
+              "name": "Wide-ish lat pulldown",
+              "prescription": "3 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Rear-delt fly + face pull",
+              "prescription": "3 × 15",
+              "tempo": "—"
+            },
+            {
+              "name": "Farmer's carry",
+              "prescription": "3 × 30 m",
+              "tempo": "heavy"
+            }
+          ]
+        }
+      ],
+      "cardio": [
+        {
+          "name": "Zone 2",
+          "prescription": "35–45 min",
+          "tempo": "easy"
+        },
+        {
+          "name": "Intervals (bike/stairmaster)",
+          "prescription": "20 min",
+          "tempo": "8×1:1"
+        }
+      ]
+    },
+    {
+      "week": 14,
+      "dates": "19 Oct – 25 Oct",
+      "phase": 2,
+      "focus": "Rebuild to new top loads. Reassess shoulder for pressing.",
+      "deload": false,
+      "christmas": false,
+      "sessions": [
+        {
+          "label": "S1 · Lower A — strength + knee",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Knee isometric primer",
+              "prescription": "2 × 30s",
+              "tempo": "70%"
+            },
+            {
+              "name": "Back / front / goblet squat",
+              "prescription": "4 × 8",
+              "tempo": "3s↓ / 2 min"
+            },
+            {
+              "name": "Romanian deadlift",
+              "prescription": "3 × 8–10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Bulgarian split squat",
+              "prescription": "3 × 10/leg",
+              "tempo": "controlled"
+            },
+            {
+              "name": "Seated leg curl",
+              "prescription": "3 × 12",
+              "tempo": "2s"
+            },
+            {
+              "name": "Standing calf raise",
+              "prescription": "4 × 12",
+              "tempo": "2s stretch"
+            },
+            {
+              "name": "Hanging knee raise / cable crunch",
+              "prescription": "3 × 12",
+              "tempo": "controlled"
+            }
+          ]
+        },
+        {
+          "label": "S2 · Upper A — push emphasis",
+          "exercises": [
+            {
+              "name": "Shoulder rehab + face pull",
+              "prescription": "3 × 15",
+              "tempo": "—"
+            },
+            {
+              "name": "DB bench (neutral → flat)",
+              "prescription": "4 × 8–10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Landmine press",
+              "prescription": "3 × 10",
+              "tempo": "2s · W9+"
+            },
+            {
+              "name": "Chest-supported row",
+              "prescription": "4 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Lat pulldown → assisted chin-up",
+              "prescription": "3 × 8–10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Lateral raise (light) + triceps",
+              "prescription": "3 × 12",
+              "tempo": "light"
+            }
+          ]
+        },
+        {
+          "label": "S3 · Lower B — glutes + hams + ankles",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Spanish squat hold",
+              "prescription": "3 × 45s",
+              "tempo": "70%"
+            },
+            {
+              "name": "Front squat OR hack squat",
+              "prescription": "4 × 8",
+              "tempo": "3s"
+            },
+            {
+              "name": "Hip thrust",
+              "prescription": "3 × 10",
+              "tempo": "1s squeeze"
+            },
+            {
+              "name": "Walking lunge",
+              "prescription": "3 × 10/leg",
+              "tempo": "controlled"
+            },
+            {
+              "name": "Nordic / eccentric hamstring",
+              "prescription": "3 × 6",
+              "tempo": "slow lower"
+            },
+            {
+              "name": "Calf raise + tibialis raise",
+              "prescription": "3 × 15",
+              "tempo": "full range"
+            },
+            {
+              "name": "Pallof + side plank",
+              "prescription": "3 × 10",
+              "tempo": "slow"
+            }
+          ]
+        },
+        {
+          "label": "S4 · (optional 4th) Upper B — pull emphasis",
+          "exercises": [
+            {
+              "name": "Incline DB press (neutral)",
+              "prescription": "4 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Barbell / chest-supported row",
+              "prescription": "4 × 8",
+              "tempo": "2s"
+            },
+            {
+              "name": "Wide-ish lat pulldown",
+              "prescription": "3 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Rear-delt fly + face pull",
+              "prescription": "3 × 15",
+              "tempo": "—"
+            },
+            {
+              "name": "Farmer's carry",
+              "prescription": "3 × 30 m",
+              "tempo": "heavy"
+            }
+          ]
+        }
+      ],
+      "cardio": [
+        {
+          "name": "Zone 2",
+          "prescription": "35–45 min",
+          "tempo": "easy"
+        },
+        {
+          "name": "Intervals (bike/stairmaster)",
+          "prescription": "20 min",
+          "tempo": "8×1:1"
+        }
+      ]
+    },
+    {
+      "week": 15,
+      "dates": "26 Oct – 01 Nov",
+      "phase": 3,
+      "focus": "Strength block. Compounds 5–8 reps. Knee → energy-storage (step-downs).",
+      "deload": false,
+      "christmas": false,
+      "sessions": [
+        {
+          "label": "S1 · Lower A (strength)",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Knee isometric primer",
+              "prescription": "2 × 30s",
+              "tempo": "70%"
+            },
+            {
+              "name": "Back squat",
+              "prescription": "4 × 5",
+              "tempo": "2s / 3 min"
+            },
+            {
+              "name": "Romanian deadlift",
+              "prescription": "4 × 6",
+              "tempo": "2s / 2–3 min"
+            },
+            {
+              "name": "Step-down (eccentric)",
+              "prescription": "3 × 8/leg",
+              "tempo": "3s lower"
+            },
+            {
+              "name": "Leg curl",
+              "prescription": "3 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Weighted calf raise",
+              "prescription": "4 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Farmer's carry",
+              "prescription": "3 × 30 m",
+              "tempo": "heavy"
+            }
+          ]
+        },
+        {
+          "label": "S2 · Upper A (strength)",
+          "exercises": [
+            {
+              "name": "Shoulder rehab + face pull",
+              "prescription": "3 × 15",
+              "tempo": "—"
+            },
+            {
+              "name": "Flat DB / barbell bench",
+              "prescription": "4 × 5",
+              "tempo": "2s / 3 min"
+            },
+            {
+              "name": "Neutral-grip DB shoulder press",
+              "prescription": "— (starts W17)",
+              "tempo": "2s · W17+"
+            },
+            {
+              "name": "Weighted chin-up OR heavy row",
+              "prescription": "4 × 6",
+              "tempo": "2s / 2–3 min"
+            },
+            {
+              "name": "Single-arm DB row",
+              "prescription": "3 × 8/side",
+              "tempo": "2s"
+            },
+            {
+              "name": "Rear delt + arms",
+              "prescription": "3 × 12",
+              "tempo": "—"
+            }
+          ]
+        },
+        {
+          "label": "S3 · Lower B",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Front squat",
+              "prescription": "4 × 6",
+              "tempo": "3s"
+            },
+            {
+              "name": "Hip thrust",
+              "prescription": "3 × 8",
+              "tempo": "1s squeeze"
+            },
+            {
+              "name": "Walking lunge",
+              "prescription": "3 × 8/leg",
+              "tempo": "controlled"
+            },
+            {
+              "name": "Nordic curl",
+              "prescription": "3 × 6",
+              "tempo": "slow lower"
+            },
+            {
+              "name": "Pogo / ankle hops",
+              "prescription": "3 × 10",
+              "tempo": "short contact"
+            },
+            {
+              "name": "Core (Pallof / carry)",
+              "prescription": "3 × 10",
+              "tempo": "—"
+            }
+          ]
+        },
+        {
+          "label": "S4 · (optional 4th) Upper B",
+          "exercises": [
+            {
+              "name": "Incline press",
+              "prescription": "4 × 6",
+              "tempo": "2s"
+            },
+            {
+              "name": "Pull-up / row",
+              "prescription": "4 × 6",
+              "tempo": "2s"
+            },
+            {
+              "name": "Landmine press",
+              "prescription": "3 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Rear delt + carry",
+              "prescription": "3 × 12",
+              "tempo": "—"
+            }
+          ]
+        }
+      ],
+      "cardio": [
+        {
+          "name": "Zone 2",
+          "prescription": "35–45 min",
+          "tempo": "easy"
+        },
+        {
+          "name": "Intervals",
+          "prescription": "20 min",
+          "tempo": "hard/easy"
+        }
+      ]
+    },
+    {
+      "week": 16,
+      "dates": "02 Nov – 08 Nov",
+      "phase": 3,
+      "focus": "Add load squat/hinge. Face-pulls + glute work every session.",
+      "deload": false,
+      "christmas": false,
+      "sessions": [
+        {
+          "label": "S1 · Lower A (strength)",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Knee isometric primer",
+              "prescription": "2 × 30s",
+              "tempo": "70%"
+            },
+            {
+              "name": "Back squat",
+              "prescription": "4 × 5",
+              "tempo": "2s / 3 min"
+            },
+            {
+              "name": "Romanian deadlift",
+              "prescription": "4 × 6",
+              "tempo": "2s / 2–3 min"
+            },
+            {
+              "name": "Step-down (eccentric)",
+              "prescription": "3 × 8/leg",
+              "tempo": "3s lower"
+            },
+            {
+              "name": "Leg curl",
+              "prescription": "3 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Weighted calf raise",
+              "prescription": "4 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Farmer's carry",
+              "prescription": "3 × 30 m",
+              "tempo": "heavy"
+            }
+          ]
+        },
+        {
+          "label": "S2 · Upper A (strength)",
+          "exercises": [
+            {
+              "name": "Shoulder rehab + face pull",
+              "prescription": "3 × 15",
+              "tempo": "—"
+            },
+            {
+              "name": "Flat DB / barbell bench",
+              "prescription": "4 × 5",
+              "tempo": "2s / 3 min"
+            },
+            {
+              "name": "Neutral-grip DB shoulder press",
+              "prescription": "— (starts W17)",
+              "tempo": "2s · W17+"
+            },
+            {
+              "name": "Weighted chin-up OR heavy row",
+              "prescription": "4 × 6",
+              "tempo": "2s / 2–3 min"
+            },
+            {
+              "name": "Single-arm DB row",
+              "prescription": "3 × 8/side",
+              "tempo": "2s"
+            },
+            {
+              "name": "Rear delt + arms",
+              "prescription": "3 × 12",
+              "tempo": "—"
+            }
+          ]
+        },
+        {
+          "label": "S3 · Lower B",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Front squat",
+              "prescription": "4 × 6",
+              "tempo": "3s"
+            },
+            {
+              "name": "Hip thrust",
+              "prescription": "3 × 8",
+              "tempo": "1s squeeze"
+            },
+            {
+              "name": "Walking lunge",
+              "prescription": "3 × 8/leg",
+              "tempo": "controlled"
+            },
+            {
+              "name": "Nordic curl",
+              "prescription": "3 × 6",
+              "tempo": "slow lower"
+            },
+            {
+              "name": "Pogo / ankle hops",
+              "prescription": "3 × 10",
+              "tempo": "short contact"
+            },
+            {
+              "name": "Core (Pallof / carry)",
+              "prescription": "3 × 10",
+              "tempo": "—"
+            }
+          ]
+        },
+        {
+          "label": "S4 · (optional 4th) Upper B",
+          "exercises": [
+            {
+              "name": "Incline press",
+              "prescription": "4 × 6",
+              "tempo": "2s"
+            },
+            {
+              "name": "Pull-up / row",
+              "prescription": "4 × 6",
+              "tempo": "2s"
+            },
+            {
+              "name": "Landmine press",
+              "prescription": "3 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Rear delt + carry",
+              "prescription": "3 × 12",
+              "tempo": "—"
+            }
+          ]
+        }
+      ],
+      "cardio": [
+        {
+          "name": "Zone 2",
+          "prescription": "35–45 min",
+          "tempo": "easy"
+        },
+        {
+          "name": "Intervals",
+          "prescription": "20 min",
+          "tempo": "hard/easy"
+        }
+      ]
+    },
+    {
+      "week": 17,
+      "dates": "09 Nov – 15 Nov",
+      "phase": 3,
+      "focus": "Overhead (neutral DB) comes in IF shoulder signed off.",
+      "deload": false,
+      "christmas": false,
+      "sessions": [
+        {
+          "label": "S1 · Lower A (strength)",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Knee isometric primer",
+              "prescription": "2 × 30s",
+              "tempo": "70%"
+            },
+            {
+              "name": "Back squat",
+              "prescription": "4 × 5",
+              "tempo": "2s / 3 min"
+            },
+            {
+              "name": "Romanian deadlift",
+              "prescription": "4 × 6",
+              "tempo": "2s / 2–3 min"
+            },
+            {
+              "name": "Step-down (eccentric)",
+              "prescription": "3 × 8/leg",
+              "tempo": "3s lower"
+            },
+            {
+              "name": "Leg curl",
+              "prescription": "3 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Weighted calf raise",
+              "prescription": "4 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Farmer's carry",
+              "prescription": "3 × 30 m",
+              "tempo": "heavy"
+            }
+          ]
+        },
+        {
+          "label": "S2 · Upper A (strength)",
+          "exercises": [
+            {
+              "name": "Shoulder rehab + face pull",
+              "prescription": "3 × 15",
+              "tempo": "—"
+            },
+            {
+              "name": "Flat DB / barbell bench",
+              "prescription": "4 × 5",
+              "tempo": "2s / 3 min"
+            },
+            {
+              "name": "Neutral-grip DB shoulder press",
+              "prescription": "3 × 8",
+              "tempo": "2s · W17+"
+            },
+            {
+              "name": "Weighted chin-up OR heavy row",
+              "prescription": "4 × 6",
+              "tempo": "2s / 2–3 min"
+            },
+            {
+              "name": "Single-arm DB row",
+              "prescription": "3 × 8/side",
+              "tempo": "2s"
+            },
+            {
+              "name": "Rear delt + arms",
+              "prescription": "3 × 12",
+              "tempo": "—"
+            }
+          ]
+        },
+        {
+          "label": "S3 · Lower B",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Front squat",
+              "prescription": "4 × 6",
+              "tempo": "3s"
+            },
+            {
+              "name": "Hip thrust",
+              "prescription": "3 × 8",
+              "tempo": "1s squeeze"
+            },
+            {
+              "name": "Walking lunge",
+              "prescription": "3 × 8/leg",
+              "tempo": "controlled"
+            },
+            {
+              "name": "Nordic curl",
+              "prescription": "3 × 6",
+              "tempo": "slow lower"
+            },
+            {
+              "name": "Pogo / ankle hops",
+              "prescription": "3 × 10",
+              "tempo": "short contact"
+            },
+            {
+              "name": "Core (Pallof / carry)",
+              "prescription": "3 × 10",
+              "tempo": "—"
+            }
+          ]
+        },
+        {
+          "label": "S4 · (optional 4th) Upper B",
+          "exercises": [
+            {
+              "name": "Incline press",
+              "prescription": "4 × 6",
+              "tempo": "2s"
+            },
+            {
+              "name": "Pull-up / row",
+              "prescription": "4 × 6",
+              "tempo": "2s"
+            },
+            {
+              "name": "Landmine press",
+              "prescription": "3 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Rear delt + carry",
+              "prescription": "3 × 12",
+              "tempo": "—"
+            }
+          ]
+        }
+      ],
+      "cardio": [
+        {
+          "name": "Zone 2",
+          "prescription": "35–45 min",
+          "tempo": "easy"
+        },
+        {
+          "name": "Intervals",
+          "prescription": "20 min",
+          "tempo": "hard/easy"
+        }
+      ]
+    },
+    {
+      "week": 18,
+      "dates": "16 Nov – 22 Nov",
+      "phase": 3,
+      "focus": "Weighted chins/rows. Hops for tendon spring (24h rule).",
+      "deload": false,
+      "christmas": false,
+      "sessions": [
+        {
+          "label": "S1 · Lower A (strength)",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Knee isometric primer",
+              "prescription": "2 × 30s",
+              "tempo": "70%"
+            },
+            {
+              "name": "Back squat",
+              "prescription": "4 × 5",
+              "tempo": "2s / 3 min"
+            },
+            {
+              "name": "Romanian deadlift",
+              "prescription": "4 × 6",
+              "tempo": "2s / 2–3 min"
+            },
+            {
+              "name": "Step-down (eccentric)",
+              "prescription": "3 × 8/leg",
+              "tempo": "3s lower"
+            },
+            {
+              "name": "Leg curl",
+              "prescription": "3 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Weighted calf raise",
+              "prescription": "4 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Farmer's carry",
+              "prescription": "3 × 30 m",
+              "tempo": "heavy"
+            }
+          ]
+        },
+        {
+          "label": "S2 · Upper A (strength)",
+          "exercises": [
+            {
+              "name": "Shoulder rehab + face pull",
+              "prescription": "3 × 15",
+              "tempo": "—"
+            },
+            {
+              "name": "Flat DB / barbell bench",
+              "prescription": "4 × 5",
+              "tempo": "2s / 3 min"
+            },
+            {
+              "name": "Neutral-grip DB shoulder press",
+              "prescription": "3 × 8",
+              "tempo": "2s · W17+"
+            },
+            {
+              "name": "Weighted chin-up OR heavy row",
+              "prescription": "4 × 6",
+              "tempo": "2s / 2–3 min"
+            },
+            {
+              "name": "Single-arm DB row",
+              "prescription": "3 × 8/side",
+              "tempo": "2s"
+            },
+            {
+              "name": "Rear delt + arms",
+              "prescription": "3 × 12",
+              "tempo": "—"
+            }
+          ]
+        },
+        {
+          "label": "S3 · Lower B",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Front squat",
+              "prescription": "4 × 6",
+              "tempo": "3s"
+            },
+            {
+              "name": "Hip thrust",
+              "prescription": "3 × 8",
+              "tempo": "1s squeeze"
+            },
+            {
+              "name": "Walking lunge",
+              "prescription": "3 × 8/leg",
+              "tempo": "controlled"
+            },
+            {
+              "name": "Nordic curl",
+              "prescription": "3 × 6",
+              "tempo": "slow lower"
+            },
+            {
+              "name": "Pogo / ankle hops",
+              "prescription": "3 × 10",
+              "tempo": "short contact"
+            },
+            {
+              "name": "Core (Pallof / carry)",
+              "prescription": "3 × 10",
+              "tempo": "—"
+            }
+          ]
+        },
+        {
+          "label": "S4 · (optional 4th) Upper B",
+          "exercises": [
+            {
+              "name": "Incline press",
+              "prescription": "4 × 6",
+              "tempo": "2s"
+            },
+            {
+              "name": "Pull-up / row",
+              "prescription": "4 × 6",
+              "tempo": "2s"
+            },
+            {
+              "name": "Landmine press",
+              "prescription": "3 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Rear delt + carry",
+              "prescription": "3 × 12",
+              "tempo": "—"
+            }
+          ]
+        }
+      ],
+      "cardio": [
+        {
+          "name": "Zone 2",
+          "prescription": "35–45 min",
+          "tempo": "easy"
+        },
+        {
+          "name": "Intervals",
+          "prescription": "20 min",
+          "tempo": "hard/easy"
+        }
+      ]
+    },
+    {
+      "week": 19,
+      "dates": "23 Nov – 29 Nov",
+      "phase": 3,
+      "focus": "Push top sets. Sleep + protein are the multiplier in a deficit.",
+      "deload": false,
+      "christmas": false,
+      "sessions": [
+        {
+          "label": "S1 · Lower A (strength)",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Knee isometric primer",
+              "prescription": "2 × 30s",
+              "tempo": "70%"
+            },
+            {
+              "name": "Back squat",
+              "prescription": "4 × 5",
+              "tempo": "2s / 3 min"
+            },
+            {
+              "name": "Romanian deadlift",
+              "prescription": "4 × 6",
+              "tempo": "2s / 2–3 min"
+            },
+            {
+              "name": "Step-down (eccentric)",
+              "prescription": "3 × 8/leg",
+              "tempo": "3s lower"
+            },
+            {
+              "name": "Leg curl",
+              "prescription": "3 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Weighted calf raise",
+              "prescription": "4 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Farmer's carry",
+              "prescription": "3 × 30 m",
+              "tempo": "heavy"
+            }
+          ]
+        },
+        {
+          "label": "S2 · Upper A (strength)",
+          "exercises": [
+            {
+              "name": "Shoulder rehab + face pull",
+              "prescription": "3 × 15",
+              "tempo": "—"
+            },
+            {
+              "name": "Flat DB / barbell bench",
+              "prescription": "4 × 5",
+              "tempo": "2s / 3 min"
+            },
+            {
+              "name": "Neutral-grip DB shoulder press",
+              "prescription": "3 × 8",
+              "tempo": "2s · W17+"
+            },
+            {
+              "name": "Weighted chin-up OR heavy row",
+              "prescription": "4 × 6",
+              "tempo": "2s / 2–3 min"
+            },
+            {
+              "name": "Single-arm DB row",
+              "prescription": "3 × 8/side",
+              "tempo": "2s"
+            },
+            {
+              "name": "Rear delt + arms",
+              "prescription": "3 × 12",
+              "tempo": "—"
+            }
+          ]
+        },
+        {
+          "label": "S3 · Lower B",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Front squat",
+              "prescription": "4 × 6",
+              "tempo": "3s"
+            },
+            {
+              "name": "Hip thrust",
+              "prescription": "3 × 8",
+              "tempo": "1s squeeze"
+            },
+            {
+              "name": "Walking lunge",
+              "prescription": "3 × 8/leg",
+              "tempo": "controlled"
+            },
+            {
+              "name": "Nordic curl",
+              "prescription": "3 × 6",
+              "tempo": "slow lower"
+            },
+            {
+              "name": "Pogo / ankle hops",
+              "prescription": "3 × 10",
+              "tempo": "short contact"
+            },
+            {
+              "name": "Core (Pallof / carry)",
+              "prescription": "3 × 10",
+              "tempo": "—"
+            }
+          ]
+        },
+        {
+          "label": "S4 · (optional 4th) Upper B",
+          "exercises": [
+            {
+              "name": "Incline press",
+              "prescription": "4 × 6",
+              "tempo": "2s"
+            },
+            {
+              "name": "Pull-up / row",
+              "prescription": "4 × 6",
+              "tempo": "2s"
+            },
+            {
+              "name": "Landmine press",
+              "prescription": "3 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Rear delt + carry",
+              "prescription": "3 × 12",
+              "tempo": "—"
+            }
+          ]
+        }
+      ],
+      "cardio": [
+        {
+          "name": "Zone 2",
+          "prescription": "35–45 min",
+          "tempo": "easy"
+        },
+        {
+          "name": "Intervals",
+          "prescription": "20 min",
+          "tempo": "hard/easy"
+        }
+      ]
+    },
+    {
+      "week": 20,
+      "dates": "30 Nov – 06 Dec",
+      "phase": 3,
+      "focus": "Strong. Log lifts vs Week 10 + bodyweight trend.",
+      "deload": false,
+      "christmas": false,
+      "sessions": [
+        {
+          "label": "S1 · Lower A (strength)",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Knee isometric primer",
+              "prescription": "2 × 30s",
+              "tempo": "70%"
+            },
+            {
+              "name": "Back squat",
+              "prescription": "4 × 5",
+              "tempo": "2s / 3 min"
+            },
+            {
+              "name": "Romanian deadlift",
+              "prescription": "4 × 6",
+              "tempo": "2s / 2–3 min"
+            },
+            {
+              "name": "Step-down (eccentric)",
+              "prescription": "3 × 8/leg",
+              "tempo": "3s lower"
+            },
+            {
+              "name": "Leg curl",
+              "prescription": "3 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Weighted calf raise",
+              "prescription": "4 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Farmer's carry",
+              "prescription": "3 × 30 m",
+              "tempo": "heavy"
+            }
+          ]
+        },
+        {
+          "label": "S2 · Upper A (strength)",
+          "exercises": [
+            {
+              "name": "Shoulder rehab + face pull",
+              "prescription": "3 × 15",
+              "tempo": "—"
+            },
+            {
+              "name": "Flat DB / barbell bench",
+              "prescription": "4 × 5",
+              "tempo": "2s / 3 min"
+            },
+            {
+              "name": "Neutral-grip DB shoulder press",
+              "prescription": "3 × 8",
+              "tempo": "2s · W17+"
+            },
+            {
+              "name": "Weighted chin-up OR heavy row",
+              "prescription": "4 × 6",
+              "tempo": "2s / 2–3 min"
+            },
+            {
+              "name": "Single-arm DB row",
+              "prescription": "3 × 8/side",
+              "tempo": "2s"
+            },
+            {
+              "name": "Rear delt + arms",
+              "prescription": "3 × 12",
+              "tempo": "—"
+            }
+          ]
+        },
+        {
+          "label": "S3 · Lower B",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Front squat",
+              "prescription": "4 × 6",
+              "tempo": "3s"
+            },
+            {
+              "name": "Hip thrust",
+              "prescription": "3 × 8",
+              "tempo": "1s squeeze"
+            },
+            {
+              "name": "Walking lunge",
+              "prescription": "3 × 8/leg",
+              "tempo": "controlled"
+            },
+            {
+              "name": "Nordic curl",
+              "prescription": "3 × 6",
+              "tempo": "slow lower"
+            },
+            {
+              "name": "Pogo / ankle hops",
+              "prescription": "3 × 10",
+              "tempo": "short contact"
+            },
+            {
+              "name": "Core (Pallof / carry)",
+              "prescription": "3 × 10",
+              "tempo": "—"
+            }
+          ]
+        },
+        {
+          "label": "S4 · (optional 4th) Upper B",
+          "exercises": [
+            {
+              "name": "Incline press",
+              "prescription": "4 × 6",
+              "tempo": "2s"
+            },
+            {
+              "name": "Pull-up / row",
+              "prescription": "4 × 6",
+              "tempo": "2s"
+            },
+            {
+              "name": "Landmine press",
+              "prescription": "3 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Rear delt + carry",
+              "prescription": "3 × 12",
+              "tempo": "—"
+            }
+          ]
+        }
+      ],
+      "cardio": [
+        {
+          "name": "Zone 2",
+          "prescription": "35–45 min",
+          "tempo": "easy"
+        },
+        {
+          "name": "Intervals",
+          "prescription": "20 min",
+          "tempo": "hard/easy"
+        }
+      ]
+    },
+    {
+      "week": 21,
+      "dates": "07 Dec – 13 Dec",
+      "phase": 3,
+      "focus": "Final heavy week before the break.",
+      "deload": false,
+      "christmas": false,
+      "sessions": [
+        {
+          "label": "S1 · Lower A (strength)",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Knee isometric primer",
+              "prescription": "2 × 30s",
+              "tempo": "70%"
+            },
+            {
+              "name": "Back squat",
+              "prescription": "4 × 5",
+              "tempo": "2s / 3 min"
+            },
+            {
+              "name": "Romanian deadlift",
+              "prescription": "4 × 6",
+              "tempo": "2s / 2–3 min"
+            },
+            {
+              "name": "Step-down (eccentric)",
+              "prescription": "3 × 8/leg",
+              "tempo": "3s lower"
+            },
+            {
+              "name": "Leg curl",
+              "prescription": "3 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Weighted calf raise",
+              "prescription": "4 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Farmer's carry",
+              "prescription": "3 × 30 m",
+              "tempo": "heavy"
+            }
+          ]
+        },
+        {
+          "label": "S2 · Upper A (strength)",
+          "exercises": [
+            {
+              "name": "Shoulder rehab + face pull",
+              "prescription": "3 × 15",
+              "tempo": "—"
+            },
+            {
+              "name": "Flat DB / barbell bench",
+              "prescription": "4 × 5",
+              "tempo": "2s / 3 min"
+            },
+            {
+              "name": "Neutral-grip DB shoulder press",
+              "prescription": "3 × 8",
+              "tempo": "2s · W17+"
+            },
+            {
+              "name": "Weighted chin-up OR heavy row",
+              "prescription": "4 × 6",
+              "tempo": "2s / 2–3 min"
+            },
+            {
+              "name": "Single-arm DB row",
+              "prescription": "3 × 8/side",
+              "tempo": "2s"
+            },
+            {
+              "name": "Rear delt + arms",
+              "prescription": "3 × 12",
+              "tempo": "—"
+            }
+          ]
+        },
+        {
+          "label": "S3 · Lower B",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Front squat",
+              "prescription": "4 × 6",
+              "tempo": "3s"
+            },
+            {
+              "name": "Hip thrust",
+              "prescription": "3 × 8",
+              "tempo": "1s squeeze"
+            },
+            {
+              "name": "Walking lunge",
+              "prescription": "3 × 8/leg",
+              "tempo": "controlled"
+            },
+            {
+              "name": "Nordic curl",
+              "prescription": "3 × 6",
+              "tempo": "slow lower"
+            },
+            {
+              "name": "Pogo / ankle hops",
+              "prescription": "3 × 10",
+              "tempo": "short contact"
+            },
+            {
+              "name": "Core (Pallof / carry)",
+              "prescription": "3 × 10",
+              "tempo": "—"
+            }
+          ]
+        },
+        {
+          "label": "S4 · (optional 4th) Upper B",
+          "exercises": [
+            {
+              "name": "Incline press",
+              "prescription": "4 × 6",
+              "tempo": "2s"
+            },
+            {
+              "name": "Pull-up / row",
+              "prescription": "4 × 6",
+              "tempo": "2s"
+            },
+            {
+              "name": "Landmine press",
+              "prescription": "3 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Rear delt + carry",
+              "prescription": "3 × 12",
+              "tempo": "—"
+            }
+          ]
+        }
+      ],
+      "cardio": [
+        {
+          "name": "Zone 2",
+          "prescription": "35–45 min",
+          "tempo": "easy"
+        },
+        {
+          "name": "Intervals",
+          "prescription": "20 min",
+          "tempo": "hard/easy"
+        }
+      ]
+    },
+    {
+      "week": 22,
+      "dates": "14 Dec – 20 Dec",
+      "phase": 3,
+      "focus": "DELOAD pre-Christmas. ~60% volume, movement quality.",
+      "deload": true,
+      "christmas": false,
+      "sessions": [
+        {
+          "label": "S1 · Lower A (strength) · DELOAD: 2 sets, ~60%, leave 3+ in the tank",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Knee isometric primer",
+              "prescription": "2 × 30s",
+              "tempo": "70%"
+            },
+            {
+              "name": "Back squat",
+              "prescription": "4 × 5",
+              "tempo": "2s / 3 min"
+            },
+            {
+              "name": "Romanian deadlift",
+              "prescription": "4 × 6",
+              "tempo": "2s / 2–3 min"
+            },
+            {
+              "name": "Step-down (eccentric)",
+              "prescription": "3 × 8/leg",
+              "tempo": "3s lower"
+            },
+            {
+              "name": "Leg curl",
+              "prescription": "3 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Weighted calf raise",
+              "prescription": "4 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Farmer's carry",
+              "prescription": "3 × 30 m",
+              "tempo": "heavy"
+            }
+          ]
+        },
+        {
+          "label": "S2 · Upper A (strength) · DELOAD: 2 sets, ~60%, leave 3+ in the tank",
+          "exercises": [
+            {
+              "name": "Shoulder rehab + face pull",
+              "prescription": "3 × 15",
+              "tempo": "—"
+            },
+            {
+              "name": "Flat DB / barbell bench",
+              "prescription": "4 × 5",
+              "tempo": "2s / 3 min"
+            },
+            {
+              "name": "Neutral-grip DB shoulder press",
+              "prescription": "3 × 8",
+              "tempo": "2s · W17+"
+            },
+            {
+              "name": "Weighted chin-up OR heavy row",
+              "prescription": "4 × 6",
+              "tempo": "2s / 2–3 min"
+            },
+            {
+              "name": "Single-arm DB row",
+              "prescription": "3 × 8/side",
+              "tempo": "2s"
+            },
+            {
+              "name": "Rear delt + arms",
+              "prescription": "3 × 12",
+              "tempo": "—"
+            }
+          ]
+        },
+        {
+          "label": "S3 · Lower B · DELOAD: 2 sets, ~60%, leave 3+ in the tank",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Front squat",
+              "prescription": "4 × 6",
+              "tempo": "3s"
+            },
+            {
+              "name": "Hip thrust",
+              "prescription": "3 × 8",
+              "tempo": "1s squeeze"
+            },
+            {
+              "name": "Walking lunge",
+              "prescription": "3 × 8/leg",
+              "tempo": "controlled"
+            },
+            {
+              "name": "Nordic curl",
+              "prescription": "3 × 6",
+              "tempo": "slow lower"
+            },
+            {
+              "name": "Pogo / ankle hops",
+              "prescription": "3 × 10",
+              "tempo": "short contact"
+            },
+            {
+              "name": "Core (Pallof / carry)",
+              "prescription": "3 × 10",
+              "tempo": "—"
+            }
+          ]
+        },
+        {
+          "label": "S4 · (optional 4th) Upper B · DELOAD: 2 sets, ~60%, leave 3+ in the tank",
+          "exercises": [
+            {
+              "name": "Incline press",
+              "prescription": "4 × 6",
+              "tempo": "2s"
+            },
+            {
+              "name": "Pull-up / row",
+              "prescription": "4 × 6",
+              "tempo": "2s"
+            },
+            {
+              "name": "Landmine press",
+              "prescription": "3 × 10",
+              "tempo": "2s"
+            },
+            {
+              "name": "Rear delt + carry",
+              "prescription": "3 × 12",
+              "tempo": "—"
+            }
+          ]
+        }
+      ],
+      "cardio": [
+        {
+          "name": "Zone 2",
+          "prescription": "35–45 min",
+          "tempo": "easy"
+        },
+        {
+          "name": "Intervals",
+          "prescription": "20 min",
+          "tempo": "hard/easy"
+        }
+      ]
+    },
+    {
+      "week": 23,
+      "dates": "21 Dec – 27 Dec",
+      "phase": 4,
+      "focus": "Christmas — flexible + DIET BREAK (maintenance). Just keep moving.",
+      "deload": false,
+      "christmas": true,
+      "sessions": [
+        {
+          "label": "S1 · Easy full body (keep moving)",
+          "exercises": [
+            {
+              "name": "Goblet squat",
+              "prescription": "2 × 12",
+              "tempo": "easy"
+            },
+            {
+              "name": "DB RDL",
+              "prescription": "2 × 12",
+              "tempo": "easy"
+            },
+            {
+              "name": "Push-up / DB press (light)",
+              "prescription": "2 × 12",
+              "tempo": "easy"
+            },
+            {
+              "name": "Row",
+              "prescription": "2 × 12",
+              "tempo": "easy"
+            },
+            {
+              "name": "Core + knee iso",
+              "prescription": "2 × 10",
+              "tempo": "—"
+            }
+          ]
+        },
+        {
+          "label": "S2 · Cardio + mobility",
+          "exercises": [
+            {
+              "name": "Zone-2 cardio",
+              "prescription": "30–40 min",
+              "tempo": "easy"
+            },
+            {
+              "name": "Full mobility flow",
+              "prescription": "10–15 min",
+              "tempo": "—"
+            }
+          ]
+        },
+        {
+          "label": "S3 · Walk / hike + rehab",
+          "exercises": [
+            {
+              "name": "Walk or hike",
+              "prescription": "45–60 min",
+              "tempo": "easy"
+            },
+            {
+              "name": "Shoulder rehab + knee isometrics",
+              "prescription": "1 round",
+              "tempo": "light"
+            }
+          ]
+        }
+      ],
+      "cardio": []
+    },
+    {
+      "week": 24,
+      "dates": "28 Dec – 03 Jan",
+      "phase": 4,
+      "focus": "Power intro: KB swings + hops. Box jumps ONLY if tendon's happy.",
+      "deload": false,
+      "christmas": false,
+      "sessions": [
+        {
+          "label": "S1 · Power + Lower (tendon-gated)",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Ankle hops / pogos",
+              "prescription": "3 × 10",
+              "tempo": "short contact"
+            },
+            {
+              "name": "Box jump (IF tendon happy)",
+              "prescription": "4 × 3",
+              "tempo": "land soft, step down"
+            },
+            {
+              "name": "Kettlebell swing",
+              "prescription": "4 × 10",
+              "tempo": "explosive hip"
+            },
+            {
+              "name": "Back squat (maintain)",
+              "prescription": "3 × 5",
+              "tempo": "moderate"
+            },
+            {
+              "name": "RDL + calf",
+              "prescription": "3 × 8",
+              "tempo": "—"
+            }
+          ]
+        },
+        {
+          "label": "S2 · Upper + Boxing Fitness",
+          "exercises": [
+            {
+              "name": "Med-ball chest/rotational throw",
+              "prescription": "— (starts W25)",
+              "tempo": "explosive · W25+"
+            },
+            {
+              "name": "Bench / incline press (maintain)",
+              "prescription": "3 × 6",
+              "tempo": "moderate"
+            },
+            {
+              "name": "Row / pull-up (maintain)",
+              "prescription": "4 × 6",
+              "tempo": "—"
+            },
+            {
+              "name": "Face pull + external rotation",
+              "prescription": "3 × 15",
+              "tempo": "—"
+            },
+            {
+              "name": "Shadow boxing (light)",
+              "prescription": "3 × 2 min",
+              "tempo": "technique"
+            }
+          ]
+        },
+        {
+          "label": "S3 · Conditioning / Boxing Base",
+          "exercises": [
+            {
+              "name": "Skipping",
+              "prescription": "5 × 2 min",
+              "tempo": "—"
+            },
+            {
+              "name": "Footwork ladder / drills",
+              "prescription": "10 min",
+              "tempo": "—"
+            },
+            {
+              "name": "Circuit: KB swing / step-up / carry / bike",
+              "prescription": "3–4 rounds",
+              "tempo": "—"
+            }
+          ]
+        },
+        {
+          "label": "S4 · (optional 4th) Zone-2 cardio",
+          "exercises": [
+            {
+              "name": "Easy bike / walk / stairs",
+              "prescription": "30–40 min",
+              "tempo": "Zone 2"
+            }
+          ]
+        }
+      ],
+      "cardio": []
+    },
+    {
+      "week": 25,
+      "dates": "04 Jan – 10 Jan",
+      "phase": 4,
+      "focus": "Med-ball throws IF shoulder signed off. Progress jumps by 24h rule.",
+      "deload": false,
+      "christmas": false,
+      "sessions": [
+        {
+          "label": "S1 · Power + Lower (tendon-gated)",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Ankle hops / pogos",
+              "prescription": "3 × 10",
+              "tempo": "short contact"
+            },
+            {
+              "name": "Box jump (IF tendon happy)",
+              "prescription": "4 × 3",
+              "tempo": "land soft, step down"
+            },
+            {
+              "name": "Kettlebell swing",
+              "prescription": "4 × 10",
+              "tempo": "explosive hip"
+            },
+            {
+              "name": "Back squat (maintain)",
+              "prescription": "3 × 5",
+              "tempo": "moderate"
+            },
+            {
+              "name": "RDL + calf",
+              "prescription": "3 × 8",
+              "tempo": "—"
+            }
+          ]
+        },
+        {
+          "label": "S2 · Upper + Boxing Fitness",
+          "exercises": [
+            {
+              "name": "Med-ball chest/rotational throw",
+              "prescription": "4 × 5",
+              "tempo": "explosive · W25+"
+            },
+            {
+              "name": "Bench / incline press (maintain)",
+              "prescription": "3 × 6",
+              "tempo": "moderate"
+            },
+            {
+              "name": "Row / pull-up (maintain)",
+              "prescription": "4 × 6",
+              "tempo": "—"
+            },
+            {
+              "name": "Face pull + external rotation",
+              "prescription": "3 × 15",
+              "tempo": "—"
+            },
+            {
+              "name": "Shadow boxing (light)",
+              "prescription": "3 × 2 min",
+              "tempo": "technique"
+            }
+          ]
+        },
+        {
+          "label": "S3 · Conditioning / Boxing Base",
+          "exercises": [
+            {
+              "name": "Skipping",
+              "prescription": "5 × 2 min",
+              "tempo": "—"
+            },
+            {
+              "name": "Footwork ladder / drills",
+              "prescription": "10 min",
+              "tempo": "—"
+            },
+            {
+              "name": "Circuit: KB swing / step-up / carry / bike",
+              "prescription": "3–4 rounds",
+              "tempo": "—"
+            }
+          ]
+        },
+        {
+          "label": "S4 · (optional 4th) Zone-2 cardio",
+          "exercises": [
+            {
+              "name": "Easy bike / walk / stairs",
+              "prescription": "30–40 min",
+              "tempo": "Zone 2"
+            }
+          ]
+        }
+      ],
+      "cardio": []
+    },
+    {
+      "week": 26,
+      "dates": "11 Jan – 17 Jan",
+      "phase": 4,
+      "focus": "Boxing conditioning: skip, footwork, shadow (no bag).",
+      "deload": false,
+      "christmas": false,
+      "sessions": [
+        {
+          "label": "S1 · Power + Lower (tendon-gated)",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Ankle hops / pogos",
+              "prescription": "3 × 10",
+              "tempo": "short contact"
+            },
+            {
+              "name": "Box jump (IF tendon happy)",
+              "prescription": "4 × 3",
+              "tempo": "land soft, step down"
+            },
+            {
+              "name": "Kettlebell swing",
+              "prescription": "4 × 10",
+              "tempo": "explosive hip"
+            },
+            {
+              "name": "Back squat (maintain)",
+              "prescription": "3 × 5",
+              "tempo": "moderate"
+            },
+            {
+              "name": "RDL + calf",
+              "prescription": "3 × 8",
+              "tempo": "—"
+            }
+          ]
+        },
+        {
+          "label": "S2 · Upper + Boxing Fitness",
+          "exercises": [
+            {
+              "name": "Med-ball chest/rotational throw",
+              "prescription": "4 × 5",
+              "tempo": "explosive · W25+"
+            },
+            {
+              "name": "Bench / incline press (maintain)",
+              "prescription": "3 × 6",
+              "tempo": "moderate"
+            },
+            {
+              "name": "Row / pull-up (maintain)",
+              "prescription": "4 × 6",
+              "tempo": "—"
+            },
+            {
+              "name": "Face pull + external rotation",
+              "prescription": "3 × 15",
+              "tempo": "—"
+            },
+            {
+              "name": "Shadow boxing (light)",
+              "prescription": "3 × 2 min",
+              "tempo": "technique"
+            }
+          ]
+        },
+        {
+          "label": "S3 · Conditioning / Boxing Base",
+          "exercises": [
+            {
+              "name": "Skipping",
+              "prescription": "5 × 2 min",
+              "tempo": "—"
+            },
+            {
+              "name": "Footwork ladder / drills",
+              "prescription": "10 min",
+              "tempo": "—"
+            },
+            {
+              "name": "Circuit: KB swing / step-up / carry / bike",
+              "prescription": "3–4 rounds",
+              "tempo": "—"
+            }
+          ]
+        },
+        {
+          "label": "S4 · (optional 4th) Zone-2 cardio",
+          "exercises": [
+            {
+              "name": "Easy bike / walk / stairs",
+              "prescription": "30–40 min",
+              "tempo": "Zone 2"
+            }
+          ]
+        }
+      ],
+      "cardio": []
+    },
+    {
+      "week": 27,
+      "dates": "18 Jan – 24 Jan",
+      "phase": 4,
+      "focus": "Blend strength + power + boxing fitness. Sharp, not fried.",
+      "deload": false,
+      "christmas": false,
+      "sessions": [
+        {
+          "label": "S1 · Power + Lower (tendon-gated)",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Ankle hops / pogos",
+              "prescription": "3 × 10",
+              "tempo": "short contact"
+            },
+            {
+              "name": "Box jump (IF tendon happy)",
+              "prescription": "4 × 3",
+              "tempo": "land soft, step down"
+            },
+            {
+              "name": "Kettlebell swing",
+              "prescription": "4 × 10",
+              "tempo": "explosive hip"
+            },
+            {
+              "name": "Back squat (maintain)",
+              "prescription": "3 × 5",
+              "tempo": "moderate"
+            },
+            {
+              "name": "RDL + calf",
+              "prescription": "3 × 8",
+              "tempo": "—"
+            }
+          ]
+        },
+        {
+          "label": "S2 · Upper + Boxing Fitness",
+          "exercises": [
+            {
+              "name": "Med-ball chest/rotational throw",
+              "prescription": "4 × 5",
+              "tempo": "explosive · W25+"
+            },
+            {
+              "name": "Bench / incline press (maintain)",
+              "prescription": "3 × 6",
+              "tempo": "moderate"
+            },
+            {
+              "name": "Row / pull-up (maintain)",
+              "prescription": "4 × 6",
+              "tempo": "—"
+            },
+            {
+              "name": "Face pull + external rotation",
+              "prescription": "3 × 15",
+              "tempo": "—"
+            },
+            {
+              "name": "Shadow boxing (light)",
+              "prescription": "3 × 2 min",
+              "tempo": "technique"
+            }
+          ]
+        },
+        {
+          "label": "S3 · Conditioning / Boxing Base",
+          "exercises": [
+            {
+              "name": "Skipping",
+              "prescription": "5 × 2 min",
+              "tempo": "—"
+            },
+            {
+              "name": "Footwork ladder / drills",
+              "prescription": "10 min",
+              "tempo": "—"
+            },
+            {
+              "name": "Circuit: KB swing / step-up / carry / bike",
+              "prescription": "3–4 rounds",
+              "tempo": "—"
+            }
+          ]
+        },
+        {
+          "label": "S4 · (optional 4th) Zone-2 cardio",
+          "exercises": [
+            {
+              "name": "Easy bike / walk / stairs",
+              "prescription": "30–40 min",
+              "tempo": "Zone 2"
+            }
+          ]
+        }
+      ],
+      "cardio": []
+    },
+    {
+      "week": 28,
+      "dates": "25 Jan – 31 Jan",
+      "phase": 4,
+      "focus": "Taper slightly. Arrive at the holiday fit, leaner, pain-free.",
+      "deload": false,
+      "christmas": false,
+      "sessions": [
+        {
+          "label": "S1 · Power + Lower (tendon-gated)",
+          "exercises": [
+            {
+              "name": "Pre-session primer",
+              "prescription": "6–8 min",
+              "tempo": "Mobility tab"
+            },
+            {
+              "name": "Ankle hops / pogos",
+              "prescription": "3 × 10",
+              "tempo": "short contact"
+            },
+            {
+              "name": "Box jump (IF tendon happy)",
+              "prescription": "4 × 3",
+              "tempo": "land soft, step down"
+            },
+            {
+              "name": "Kettlebell swing",
+              "prescription": "4 × 10",
+              "tempo": "explosive hip"
+            },
+            {
+              "name": "Back squat (maintain)",
+              "prescription": "3 × 5",
+              "tempo": "moderate"
+            },
+            {
+              "name": "RDL + calf",
+              "prescription": "3 × 8",
+              "tempo": "—"
+            }
+          ]
+        },
+        {
+          "label": "S2 · Upper + Boxing Fitness",
+          "exercises": [
+            {
+              "name": "Med-ball chest/rotational throw",
+              "prescription": "4 × 5",
+              "tempo": "explosive · W25+"
+            },
+            {
+              "name": "Bench / incline press (maintain)",
+              "prescription": "3 × 6",
+              "tempo": "moderate"
+            },
+            {
+              "name": "Row / pull-up (maintain)",
+              "prescription": "4 × 6",
+              "tempo": "—"
+            },
+            {
+              "name": "Face pull + external rotation",
+              "prescription": "3 × 15",
+              "tempo": "—"
+            },
+            {
+              "name": "Shadow boxing (light)",
+              "prescription": "3 × 2 min",
+              "tempo": "technique"
+            }
+          ]
+        },
+        {
+          "label": "S3 · Conditioning / Boxing Base",
+          "exercises": [
+            {
+              "name": "Skipping",
+              "prescription": "5 × 2 min",
+              "tempo": "—"
+            },
+            {
+              "name": "Footwork ladder / drills",
+              "prescription": "10 min",
+              "tempo": "—"
+            },
+            {
+              "name": "Circuit: KB swing / step-up / carry / bike",
+              "prescription": "3–4 rounds",
+              "tempo": "—"
+            }
+          ]
+        },
+        {
+          "label": "S4 · (optional 4th) Zone-2 cardio",
+          "exercises": [
+            {
+              "name": "Easy bike / walk / stairs",
+              "prescription": "30–40 min",
+              "tempo": "Zone 2"
+            }
+          ]
+        },
+        {
+          "label": "End of program → holiday. Re-cut with me for post-holiday boxing + next block.",
+          "exercises": []
+        }
+      ],
+      "cardio": []
+    }
+  ],
+  "kneeProtocol": {
+    "rules": [
+      "24-HOUR RULE: pain ≤3/10 during loading is fine IF it settles to baseline by next morning. Worse next-day = regress a stage.",
+      "Build capacity before speed: isometrics → heavy-slow-resistance → energy storage → plyometrics. Never skip a stage.",
+      "Don't fully rest a grumpy tendon — isometrics keep loading it while calming pain.",
+      "Offload the tendon with strong glutes, good ankle dorsiflexion and hamstring balance.",
+      "Train both knees equally; tendinopathy is usually bilateral.",
+      "Slow tempo (3s down / 3s up) is the medicine."
+    ],
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Isometrics (calm + load)",
+        "phase": "0–1 · any flare",
+        "items": [
+          [
+            "Spanish squat hold",
+            "5 × 30–45s",
+            "hold @70%"
+          ],
+          [
+            "Wall sit",
+            "5 × 30–45s",
+            "hold"
+          ],
+          [
+            "Leg-extension iso hold",
+            "5 × 30s",
+            "hold @70%"
+          ]
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Heavy Slow Resistance",
+        "phase": "1–3 · 3×/wk ~48h apart",
+        "items": [
+          [
+            "Leg press",
+            "3–4 × 6–8",
+            "3s / 3s"
+          ],
+          [
+            "Squat (goblet→barbell)",
+            "3 × 6–8",
+            "3s down"
+          ],
+          [
+            "Bulgarian split squat",
+            "3 × 8/leg",
+            "3s"
+          ],
+          [
+            "Leg extension",
+            "3 × 8",
+            "3s"
+          ]
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Energy Storage",
+        "phase": "3 · when Stage 2 pain-free",
+        "items": [
+          [
+            "Step-down (eccentric)",
+            "3 × 8/leg",
+            "3s lower"
+          ],
+          [
+            "Pogo / ankle hops",
+            "3 × 10",
+            "short contact"
+          ],
+          [
+            "Skipping",
+            "5 × 1–2 min",
+            "light"
+          ],
+          [
+            "Faster-tempo squats",
+            "3 × 6",
+            "controlled up"
+          ]
+        ]
+      },
+      {
+        "stage": 4,
+        "name": "Plyometric (release)",
+        "phase": "4 · gated by 24h rule",
+        "items": [
+          [
+            "Box jump",
+            "4 × 3",
+            "explosive"
+          ],
+          [
+            "Broad jump (submax)",
+            "4 × 3",
+            "explosive"
+          ],
+          [
+            "Bounding / low hurdle hops",
+            "3 × 6",
+            "reactive"
+          ]
+        ]
+      }
+    ]
+  },
+  "shoulderProtocol": {
+    "rules": [
+      "Surgeon/physio restrictions always override this.",
+      "Early on avoid: heavy/behind-neck overhead press, wide-grip bench, deep dips, upright rows, heavy end-range ER, ballistic work.",
+      "Progress the pattern before the load: range → light band → light DB → moderate.",
+      "Do the circuit as your upper-body warm-up every training day.",
+      "Good = cuff/upper-back fatigue. Bad = sharp, pinchy, clicking-with-pain, or pain next day."
+    ],
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Activate & Control",
+        "phase": "0 · W1–2",
+        "items": [
+          [
+            "Pendulum swings",
+            "2 × 20",
+            "relaxed"
+          ],
+          [
+            "Scapular setting",
+            "3 × 10",
+            "hold"
+          ],
+          [
+            "Band external rotation",
+            "3 × 12",
+            "slow"
+          ],
+          [
+            "Band internal rotation",
+            "3 × 12",
+            "slow"
+          ],
+          [
+            "Serratus wall slide",
+            "3 × 10",
+            "slow"
+          ],
+          [
+            "Prone Y/T/W",
+            "2 × 8 ea",
+            "slow"
+          ]
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Load the Cuff",
+        "phase": "1 · W3–6",
+        "items": [
+          [
+            "Band/cable ER & IR",
+            "3 × 12",
+            "controlled"
+          ],
+          [
+            "Face pull",
+            "3 × 15",
+            "1s hold"
+          ],
+          [
+            "Prone Y/T/W",
+            "3 × 10",
+            "slow"
+          ],
+          [
+            "Scaption raise",
+            "3 × 12",
+            "slow"
+          ],
+          [
+            "Serratus push-up plus",
+            "3 × 10",
+            "controlled"
+          ]
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Integrate",
+        "phase": "2 · W7–14",
+        "items": [
+          [
+            "Face pull + ER combo",
+            "3 × 15",
+            "controlled"
+          ],
+          [
+            "Landmine press",
+            "3 × 10",
+            "2s"
+          ],
+          [
+            "Cuff work (ER/IR)",
+            "2 × 15",
+            "controlled"
+          ],
+          [
+            "Rear-delt fly",
+            "3 × 15",
+            "slow"
+          ]
+        ]
+      },
+      {
+        "stage": 4,
+        "name": "Overhead & Power",
+        "phase": "3–4 · W15+",
+        "items": [
+          [
+            "Neutral-grip DB shoulder press",
+            "3 × 8",
+            "2s (W17+)"
+          ],
+          [
+            "Full-can raise",
+            "3 × 12",
+            "slow"
+          ],
+          [
+            "Med-ball throws",
+            "4 × 5",
+            "explosive (W25+)"
+          ],
+          [
+            "Maintain cuff + face pulls",
+            "2 × 15",
+            "—"
+          ]
+        ]
+      }
+    ]
+  },
+  "mobility": [
+    {
+      "section": "A · Daily Movement Snack",
+      "when": "most days · 5–8 min",
+      "items": [
+        [
+          "90/90 hip switch",
+          "2 × 8/side",
+          "Best single hip-mobility drill. Sit tall, rotate knees side to side."
+        ],
+        [
+          "Couch stretch",
+          "45s/side",
+          "Opens hip flexors shortened by desk sitting."
+        ],
+        [
+          "Ankle knee-to-wall",
+          "10/side",
+          "Dorsiflexion — deeper squat + less patellar-tendon load."
+        ],
+        [
+          "Open book",
+          "8/side",
+          "Thoracic rotation — undoes the desk hunch."
+        ],
+        [
+          "Cat-cow",
+          "8 slow",
+          "Spine articulation, wakes the core."
+        ],
+        [
+          "Glute bridge",
+          "15",
+          "Glute switch-on — your posture engine."
+        ]
+      ]
+    },
+    {
+      "section": "B · Pre-Session Primer",
+      "when": "before every lift · 6–8 min",
+      "items": [
+        [
+          "Bike or easy row",
+          "3–5 min",
+          "Raise temperature (row only once shoulder cleared)."
+        ],
+        [
+          "Ankle knee-to-wall",
+          "10/side",
+          "Preps dorsiflexion for squatting."
+        ],
+        [
+          "Leg swings + world's greatest stretch",
+          "8/side",
+          "Dynamic hip opener."
+        ],
+        [
+          "Banded clamshell + lateral walk",
+          "15 + 10/side",
+          "Glute activation."
+        ],
+        [
+          "Glute bridge",
+          "15",
+          "Reinforce glute switch-on."
+        ],
+        [
+          "Dead bug + bird dog",
+          "8/side",
+          "Core activation — brace before you load."
+        ],
+        [
+          "Knee isometric (wall sit / Spanish)",
+          "2 × 30s",
+          "Primes + calms the patellar tendon."
+        ],
+        [
+          "Shoulder rehab circuit (upper days)",
+          "1 round",
+          "Cuff + scap prep."
+        ]
+      ]
+    },
+    {
+      "section": "C · Posture (anti-desk)",
+      "when": "daily-ish",
+      "items": [
+        [
+          "Chin tucks",
+          "2 × 10",
+          "Counters forward-head posture."
+        ],
+        [
+          "Wall slides / angels",
+          "2 × 10",
+          "Thoracic + scapular control."
+        ],
+        [
+          "Thoracic extension over roller",
+          "10",
+          "Extends the mid-back the desk rounds."
+        ],
+        [
+          "Doorway pec stretch",
+          "30s",
+          "Opens tight chest pulling shoulders forward."
+        ]
+      ]
+    },
+    {
+      "section": "D · Targeted Tightness (the strength fix)",
+      "when": "—",
+      "items": [
+        [
+          "Hips",
+          "couch, 90/90, pigeon + hinge strength",
+          "Opening drills + loaded hip work; strength holds the range."
+        ],
+        [
+          "Glutes",
+          "bridges, thrusts, abduction, banded walks",
+          "'Tight hips' is usually weak glutes. Strengthen > stretch."
+        ],
+        [
+          "Hamstrings",
+          "RDL, Nordic, leg curl, 90/90 hinge",
+          "Eccentric strength lengthens them for real."
+        ],
+        [
+          "Ankles",
+          "knee-to-wall, full-range calf raise, tib raise",
+          "Mobility + calf strength; improves squat, offloads knee."
+        ]
+      ]
+    }
+  ],
+  "exerciseCues": {
+    "Spanish squat hold": [
+      "Band behind knees, sit back, shins vertical, hold. Best patellar-tendon pain-reliever.",
+      "Wall sit"
+    ],
+    "Wall sit": [
+      "Back on wall, thighs toward parallel, hold.",
+      "Shorter holds"
+    ],
+    "Leg press": [
+      "3s down / 3s up, heavy, full pain-free range. Builds tendon capacity.",
+      "Goblet squat tempo"
+    ],
+    "Leg extension": [
+      "Slow, controlled, isolate the quad/tendon. Build load gradually.",
+      "Spanish squat"
+    ],
+    "Step-down (eccentric)": [
+      "Off a low box, lower slowly under control. Bridge to jumping.",
+      "Shallower box"
+    ],
+    "Box jump": [
+      "Land soft, absorb, STEP down. Top of the tendon ladder — gated by 24h rule.",
+      "Pogos / broad jump"
+    ],
+    "Hip thrust": [
+      "Upper back on bench, chin tucked, full lockout, squeeze 1s. Offloads the knee.",
+      "Glute bridge"
+    ],
+    "Glute bridge": [
+      "Drive through heels, ribs down, squeeze. Daily glute switch-on.",
+      "—"
+    ],
+    "Bulgarian split squat": [
+      "Rear foot up, drop straight down, front shin vertical.",
+      "Split squat, feet down"
+    ],
+    "Romanian deadlift": [
+      "Soft knees, hips BACK, bar close, flat back, feel the hamstrings.",
+      "DB RDL / hinge to bench"
+    ],
+    "DB Romanian deadlift": [
+      "Soft knees, hips back, DBs close, flat back.",
+      "Hinge to bench"
+    ],
+    "Nordic curl": [
+      "Kneel, lower slowly fighting gravity. Elite hamstring eccentric.",
+      "Band-assisted / leg curl"
+    ],
+    "Calf raise (full range)": [
+      "Deep stretch at bottom, pause at top. Ankle/tendon capacity.",
+      "Step + bodyweight"
+    ],
+    "Back squat": [
+      "Brace before you descend, honest depth, drive mid-foot.",
+      "Goblet / hack squat"
+    ],
+    "Front squat OR hack squat": [
+      "More upright, quad emphasis, kinder to the back.",
+      "Goblet squat"
+    ],
+    "Neutral-grip DB press": [
+      "Palms facing, elbows ~45° (not behind you). Kindest press early.",
+      "Machine chest press"
+    ],
+    "DB bench (neutral → flat)": [
+      "Control the DBs; don't drop elbows below torso line early.",
+      "Neutral-grip version"
+    ],
+    "Landmine press": [
+      "Bar in corner, press up & forward on an arc. Safest overhead for a labral repair.",
+      "Stay here till confident"
+    ],
+    "Neutral-grip DB shoulder press": [
+      "True overhead — W17+, if signed off. Light, no pinching.",
+      "Landmine press"
+    ],
+    "Chest-supported row": [
+      "Chest on incline = zero low-back/abdomen load. Squeeze blades.",
+      "Seated cable row"
+    ],
+    "Lat pulldown (neutral/close)": [
+      "Neutral/close grip early, elbows to ribs.",
+      "Assisted pull-up machine"
+    ],
+    "Lat pulldown → assisted chin-up": [
+      "Begin the chin-up progression.",
+      "Lat pulldown"
+    ],
+    "Face pull": [
+      "Rope to eyes, thumbs back, external-rotate. Shoulder + posture insurance.",
+      "Band pull-apart"
+    ],
+    "Shoulder rehab + face pull": [
+      "Cuff + scap prep. Non-negotiable on upper days.",
+      "Band work"
+    ],
+    "Pallof press": [
+      "Anti-rotation — resist the sideways pull. Low strain = ideal early.",
+      "Band version"
+    ],
+    "Dead bug + bird dog": [
+      "Low back flat / long spine, slow, exhale on extend. No wound bulging.",
+      "Legs only first"
+    ],
+    "Farmer's carry": [
+      "Tall posture, brace, walk. Core + traps + grip.",
+      "Suitcase carry"
+    ],
+    "Kettlebell swing": [
+      "Snap the hips, arms are ropes. Hip power, knee & shoulder friendly.",
+      "Hip thrust"
+    ],
+    "Ankle hops / pogos": [
+      "Stiff ankles, quiet fast contacts. Re-teaches spring.",
+      "Skipping"
+    ],
+    "Med-ball chest/rotational throw": [
+      "Ballistic — only once shoulder signed off. Start light.",
+      "Skip if not cleared"
+    ],
+    "Shadow boxing (light)": [
+      "Footwork + form, NOT power. Eases the shoulder in.",
+      "Footwork only"
+    ],
+    "Skipping": [
+      "Footwork + engine + light plyo for the knee.",
+      "Fast feet drills"
+    ]
+  },
+  "nutrition": {
+    "note": "Fat loss is sequenced. Recovery calories for ~4 weeks post-appendix, then a moderate high-protein deficit. Muscle-preserving, not a crash.",
+    "coefficients": {
+      "maintenance": [
+        31,
+        34
+      ],
+      "recoveryHold": [
+        31,
+        34
+      ],
+      "fatLossDeficit": [
+        26,
+        29
+      ],
+      "proteinBuild": [
+        1.8,
+        2.2
+      ],
+      "proteinDeficit": [
+        2.0,
+        2.4
+      ],
+      "lossRatePerWeek": [
+        0.005,
+        0.0075
+      ],
+      "waterL": [
+        0.033,
+        0.04
+      ]
+    },
+    "sequence": [
+      "Phase 0–1: eat at maintenance, protein high. No deficit while healing.",
+      "Phase 2 onward: moderate deficit (~15–20%). Training + high protein = recomp.",
+      "Aim ~0.5–0.75% bodyweight/week.",
+      "Christmas (W23): diet break at maintenance ~1–2 weeks.",
+      "Phase 4: resume moderate deficit if you want to arrive leaner."
+    ],
+    "guidance": [
+      "Protein at every meal (30–50g, ~4 feeds). Most filling macro + preserves muscle.",
+      "Build meals around protein + veg/fruit for volume and fibre.",
+      "Carbs mostly around training.",
+      "Judge fat loss by weekly trend + waist + photos + whether lifts hold, not the daily scale.",
+      "Alcohol = calories + blunted recovery; keep modest in a cut.",
+      "Sleep 7–9h — a fat-loss variable, not a luxury.",
+      "Supplements (run past GP): creatine 5g/day, whey, vitamin D (Melbourne winter)."
+    ]
+  }
+}
