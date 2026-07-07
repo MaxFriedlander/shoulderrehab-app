@@ -48,8 +48,24 @@ async function boot() {
 
 boot();
 
+// Auto-update: once a newly-deployed service worker takes over, reload once
+// so you always land on the current version instead of needing to know to
+// manually reload twice. Skipped on a first-ever install (nothing stale to
+// fix yet), and debounced so it can only ever fire a single reload.
 if ('serviceWorker' in navigator) {
+  let refreshing = false;
+  const hadController = !!navigator.serviceWorker.controller;
+
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || refreshing) return;
+    refreshing = true;
+    window.location.reload();
+  });
+
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch((err) => console.error('SW registration failed', err));
+    navigator.serviceWorker
+      .register('sw.js')
+      .then((reg) => reg.update().catch(() => {}))
+      .catch((err) => console.error('SW registration failed', err));
   });
 }

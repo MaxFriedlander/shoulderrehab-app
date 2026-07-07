@@ -1,7 +1,7 @@
 // App-shell service worker. Only caches static program files —
 // it never touches localStorage, so user logs are never affected
 // by an app update or cache eviction.
-const CACHE_NAME = 'rft-cache-v2';
+const CACHE_NAME = 'rft-cache-v3';
 
 const PRECACHE_URLS = [
   './',
@@ -27,8 +27,12 @@ const PRECACHE_URLS = [
 ];
 
 self.addEventListener('install', (event) => {
+  // `cache: 'reload'` bypasses the browser's own HTTP cache for the
+  // precache fetch, so a plain dev server without cache-control headers
+  // can't cause us to precache an already-stale copy of a file.
+  const requests = PRECACHE_URLS.map((url) => new Request(url, { cache: 'reload' }));
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(requests)).then(() => self.skipWaiting())
   );
 });
 
@@ -50,7 +54,7 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: 'no-store' })
       .then((networkResponse) => {
         if (networkResponse && networkResponse.ok) {
           const clone = networkResponse.clone();
