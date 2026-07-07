@@ -95,10 +95,14 @@ export function render(container, params) {
     });
   });
 
+  const mobilityCountEl = container.querySelector('#mobility-count');
   container.querySelectorAll('[data-mobility-key]').forEach((el) => {
     el.addEventListener('change', () => {
       const [sec, item] = el.getAttribute('data-mobility-key').split('_');
       setMobilityTick(week, Number(sec), Number(item), el.checked);
+      if (mobilityCountEl) {
+        mobilityCountEl.textContent = container.querySelectorAll('[data-mobility-key]:checked').length;
+      }
     });
   });
 
@@ -162,7 +166,7 @@ function mobilitySection(week) {
   return `
     <section class="mobility-section">
       <button class="section-title-toggle" id="mobility-toggle">
-        <span>Mobility this week (${doneItems}/${totalItems})</span>
+        <span>Mobility this week (<span id="mobility-count">${doneItems}</span>/${totalItems})</span>
         <span class="toggle-caret">▾</span>
       </button>
       <div id="mobility-body" class="hidden">
