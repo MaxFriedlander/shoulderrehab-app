@@ -1,29 +1,20 @@
+/* Night mode is the app's permanent, only theme — not tied to system
+   preference, so it stays dark regardless of device settings. */
 :root {
-  color-scheme: light dark;
-  --bg: #f5f6f8;
-  --surface: #ffffff;
-  --surface-2: #eef0f3;
-  --text: #12161f;
-  --text-muted: #6b7280;
-  --border: #e2e4e9;
+  color-scheme: dark;
+  --bg: #0b0e14;
+  --surface: #151922;
+  --surface-2: #1c212c;
+  --text: #eef1f6;
+  --text-muted: #8a92a3;
+  --border: #262c39;
   --accent: #3b82f6;
-  --danger: #dc2626;
-  --success: #16a34a;
+  --danger: #ef4444;
+  --success: #22c55e;
   --radius: 14px;
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-top: env(safe-area-inset-top, 0px);
   --nav-height: 64px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0b0e14;
-    --surface: #151922;
-    --surface-2: #1c212c;
-    --text: #eef1f6;
-    --text-muted: #8a92a3;
-    --border: #262c39;
-  }
 }
 
 * { box-sizing: border-box; }
