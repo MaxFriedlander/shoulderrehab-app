@@ -1,7 +1,7 @@
 // App-shell service worker. Only caches static program files —
 // it never touches localStorage, so user logs are never affected
 // by an app update or cache eviction.
-const CACHE_NAME = 'rft-cache-v1';
+const CACHE_NAME = 'rft-cache-v2';
 
 const PRECACHE_URLS = [
   './',
@@ -41,25 +41,23 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Cache-first for everything precached, with a background refresh so
-// updates still get picked up; network-first fallback for anything else,
-// falling back to cache when offline.
+// Network-first: whenever you're online you always get the current file
+// (and the cache is refreshed for later), so app updates show up on the
+// very next reload instead of one reload behind. Only falls back to the
+// cached copy when the network request fails, which is what makes the
+// app still work with no connection at all.
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const fetchPromise = fetch(event.request)
-        .then((networkResponse) => {
-          if (networkResponse && networkResponse.ok) {
-            const clone = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-          }
-          return networkResponse;
-        })
-        .catch(() => cached);
-
-      return cached || fetchPromise;
-    })
+    fetch(event.request)
+      .then((networkResponse) => {
+        if (networkResponse && networkResponse.ok) {
+          const clone = networkResponse.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        }
+        return networkResponse;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
