@@ -1,8 +1,13 @@
 // User data: the only thing that gets written or persisted by this app.
 // Lives in localStorage as a single JSON blob. Program data (plan_data.json)
 // is never touched here.
+//
+// v2 extends the v1 schema ADDITIVELY only — migrate() must load any v1
+// blob with zero loss. New in v2: per-set `done` flags, `shoulderChecks`,
+// `meta.restTimerSeconds`, `meta.lastExportDate`.
 
 import { uid } from './utils.js';
+import { showToast } from './toast.js';
 
 const STORAGE_KEY = 'rft.userdata.v1';
 const SCHEMA_VERSION = 1;
@@ -10,10 +15,11 @@ const SCHEMA_VERSION = 1;
 function emptyData() {
   return {
     schemaVersion: SCHEMA_VERSION,
-    sessionLogs: {},   // key: `${week}_${sessionIndex}` -> session log
-    weekMobility: {},  // key: `${week}` -> { `${sectionIndex}_${itemIndex}`: bool }
+    sessionLogs: {},    // key: `${week}_${sessionIndex}` -> session log
+    weekMobility: {},   // key: `${week}` -> { `${sectionIndex}_${itemIndex}`: bool }
     checkins: [],       // array of check-in entries, newest last
-    meta: { lastOpenedWeek: null },
+    shoulderChecks: [], // post-session pain checks: { id, date, week, sessionIndex, pain }
+    meta: { lastOpenedWeek: null, restTimerSeconds: 90, lastExportDate: null },
   };
 }
 
@@ -27,6 +33,7 @@ function migrate(data) {
     sessionLogs: data.sessionLogs || {},
     weekMobility: data.weekMobility || {},
     checkins: Array.isArray(data.checkins) ? data.checkins : [],
+    shoulderChecks: Array.isArray(data.shoulderChecks) ? data.shoulderChecks : [],
     meta: { ...base.meta, ...(data.meta || {}) },
   };
 }
@@ -45,17 +52,34 @@ function load() {
   }
 }
 
+function writeNow() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  } catch (err) {
+    console.error('Failed to save user data.', err);
+    showToast('Saving failed — device storage may be full. Export a backup now.', { type: 'error' });
+  }
+}
+
 let saveTimer = null;
 function persist() {
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    } catch (err) {
-      console.error('Failed to save user data.', err);
-      notifyListeners({ error: 'save-failed' });
-    }
-  }, 150);
+  saveTimer = setTimeout(writeNow, 150);
+}
+
+// The debounce means a save can be pending when the user backgrounds the
+// PWA (very common mid-workout: log a set, pocket the phone). iOS may kill
+// the page before the timeout fires, so flush synchronously on hide.
+function flushNow() {
+  clearTimeout(saveTimer);
+  writeNow();
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('pagehide', flushNow);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') flushNow();
+  });
 }
 
 function notifyListeners(extra) {
@@ -107,10 +131,19 @@ export function updateExerciseLog(week, sessionIndex, sessionLabel, exerciseName
   return updated;
 }
 
-export function addSet(week, sessionIndex, sessionLabel, exerciseName) {
+// prefill lets the session view seed the new set with the previous set's
+// weight/reps — the values are stored immediately, they're real data.
+export function addSet(week, sessionIndex, sessionLabel, exerciseName, prefill = {}) {
   return updateExerciseLog(week, sessionIndex, sessionLabel, exerciseName, (ex) => ({
     ...ex,
-    sets: [...ex.sets, { id: uid(), weight: '', reps: '', rpe: '', notes: '' }],
+    sets: [...ex.sets, {
+      id: uid(),
+      weight: prefill.weight ?? '',
+      reps: prefill.reps ?? '',
+      rpe: '',
+      notes: '',
+      done: false,
+    }],
   }));
 }
 
@@ -199,6 +232,21 @@ export function deleteCheckin(id) {
   touch();
 }
 
+// --- Shoulder checks (post-session pain, v2) ---
+
+export function addShoulderCheck({ date, week, sessionIndex, pain }) {
+  data.shoulderChecks.push({ id: uid(), date, week, sessionIndex, pain });
+  touch();
+}
+
+export function getShoulderChecks() {
+  return [...data.shoulderChecks].sort((a, b) => a.date.localeCompare(b.date));
+}
+
+export function hasShoulderCheck(week, sessionIndex) {
+  return data.shoulderChecks.some((c) => c.week === week && c.sessionIndex === sessionIndex);
+}
+
 // --- Misc / meta ---
 
 export function setLastOpenedWeek(week) {
@@ -208,6 +256,42 @@ export function setLastOpenedWeek(week) {
 
 export function getLastOpenedWeek() {
   return data.meta.lastOpenedWeek;
+}
+
+const REST_DURATIONS = [60, 90, 120, 180];
+
+export function getRestTimerSeconds() {
+  const s = data.meta.restTimerSeconds;
+  return REST_DURATIONS.includes(s) ? s : 90;
+}
+
+export function setRestTimerSeconds(seconds) {
+  data.meta.restTimerSeconds = seconds;
+  touch();
+}
+
+export function cycleRestTimerSeconds() {
+  const current = getRestTimerSeconds();
+  const next = REST_DURATIONS[(REST_DURATIONS.indexOf(current) + 1) % REST_DURATIONS.length];
+  setRestTimerSeconds(next);
+  return next;
+}
+
+export function recordExport() {
+  data.meta.lastExportDate = new Date().toISOString().slice(0, 10);
+  touch();
+}
+
+export function getLastExportDate() {
+  return data.meta.lastExportDate;
+}
+
+// Whether there's anything worth backing up (drives the export reminder).
+export function hasLoggedData() {
+  if (data.checkins.length || data.shoulderChecks.length) return true;
+  return Object.values(data.sessionLogs).some(
+    (log) => log && (log.done || Object.keys(log.exercises || {}).length > 0)
+  );
 }
 
 // --- Backup / restore ---
@@ -229,6 +313,14 @@ export function resetAllData() {
   data = emptyData();
   persist();
   notifyListeners();
+}
+
+// All real session logs (excludes the `cardio_N` tick pseudo-entries),
+// for the auto-derived lift charts.
+export function getAllSessionLogs() {
+  return Object.values(data.sessionLogs).filter(
+    (log) => log && log.week != null && log.sessionIndex != null
+  );
 }
 
 // Every session log that contains at least one logged set for a given

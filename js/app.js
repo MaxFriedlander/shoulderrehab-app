@@ -1,11 +1,13 @@
 import { loadPlan } from './planData.js';
 import { route, notFound, startRouter, navigate } from './router.js';
+import { showToast } from './toast.js';
 import * as home from './views/home.js';
 import * as session from './views/session.js';
 import * as progress from './views/progress.js';
 import * as reference from './views/reference.js';
 import * as nutrition from './views/nutrition.js';
 import * as backup from './views/backup.js';
+import * as whatsnew from './views/whatsnew.js';
 
 const appEl = document.getElementById('app-content');
 
@@ -14,6 +16,7 @@ function mount(view, params = {}) {
     view.render(appEl, params);
   } catch (err) {
     console.error(err);
+    showToast('Something went wrong rendering this screen.', { type: 'error' });
     appEl.innerHTML = `<p class="empty-state">Something went wrong rendering this screen. Try reloading.</p>`;
   }
 }
@@ -26,6 +29,7 @@ route('/reference', () => mount(reference));
 route('/reference/:tab', (p) => mount(reference, p));
 route('/nutrition', () => mount(nutrition));
 route('/backup', () => mount(backup));
+route('/whatsnew', () => mount(whatsnew));
 notFound(() => navigate('/home'));
 
 function initNav() {
@@ -35,6 +39,9 @@ function initNav() {
 }
 
 async function boot() {
+  // Ask the browser to protect our origin's storage from eviction.
+  // Fire-and-forget: a rejection just means we keep best-effort storage.
+  navigator.storage?.persist?.().catch(() => {});
   try {
     await loadPlan();
   } catch (err) {

@@ -1,5 +1,5 @@
 import { getPlan, getWeek, getPhase, getTotalWeeks } from '../planData.js';
-import { weekNumberForDate, todayLocal, formatDateHuman, escapeHtml } from '../utils.js';
+import { weekNumberForDate, todayLocal, escapeHtml } from '../utils.js';
 import {
   countSessionsDoneForWeek,
   getSessionLog,
@@ -11,7 +11,7 @@ import {
 } from '../store.js';
 import { navigate } from '../router.js';
 
-function computeCurrentWeek() {
+export function computeCurrentWeek() {
   const plan = getPlan();
   return weekNumberForDate(plan.meta.startDate, todayLocal(), getTotalWeeks());
 }
@@ -31,6 +31,7 @@ export function render(container, params) {
   const floorHit = doneCount >= floor;
 
   container.innerHTML = `
+    ${week === currentWeek ? heroCard(week, weekData, phase) : ''}
     <div class="week-header" style="--phase-color:${phase.color}">
       <div class="week-switcher">
         <button class="icon-btn" id="prev-week" ${week <= 1 ? 'disabled' : ''} aria-label="Previous week">‹</button>
@@ -41,18 +42,13 @@ export function render(container, params) {
         <button class="icon-btn" id="next-week" ${week >= totalWeeks ? 'disabled' : ''} aria-label="Next week">›</button>
       </div>
       ${week !== currentWeek ? `<button class="pill-btn today-btn" id="jump-today">Jump to today (Week ${currentWeek})</button>` : ''}
-      <div class="phase-chip">${escapeHtml(phase.name)}</div>
+      <button class="phase-chip" id="phase-chip-btn" title="About this phase">${escapeHtml(phase.name)} ›</button>
       <p class="week-focus">${escapeHtml(weekData.focus)}</p>
       <div class="badge-row">
         ${weekData.deload ? '<span class="badge badge-deload">Deload</span>' : ''}
         ${weekData.christmas ? '<span class="badge badge-xmas">Christmas break</span>' : ''}
       </div>
-      <div class="completion-card ${floorHit ? 'floor-hit' : ''}">
-        <div class="completion-count">${doneCount}<span class="of">/${target}</span></div>
-        <div class="completion-label">
-          sessions done ${floorHit ? '<span class="floor-check">Floor hit ✅</span>' : `<span class="floor-need">${Math.max(floor - doneCount, 0)} more to hit floor (${floor})</span>`}
-        </div>
-      </div>
+      ${completionRing(doneCount, target, floor, floorHit, phase.color)}
     </div>
 
     <div id="week-jump-list" class="week-jump-list hidden"></div>
@@ -65,12 +61,16 @@ export function render(container, params) {
     ${weekData.cardio && weekData.cardio.length ? cardioSection(week, weekData.cardio) : ''}
 
     ${mobilitySection(week)}
+
+    ${glanceSection(week, currentWeek)}
   `;
 
   container.querySelector('#prev-week').addEventListener('click', () => navigate(`/home/${week - 1}`));
   container.querySelector('#next-week').addEventListener('click', () => navigate(`/home/${week + 1}`));
   const jumpTodayBtn = container.querySelector('#jump-today');
   if (jumpTodayBtn) jumpTodayBtn.addEventListener('click', () => navigate(`/home/${currentWeek}`));
+
+  container.querySelector('#phase-chip-btn').addEventListener('click', () => navigate('/reference/phases'));
 
   container.querySelector('#jump-week').addEventListener('click', () => {
     const list = container.querySelector('#week-jump-list');
@@ -87,6 +87,10 @@ export function render(container, params) {
 
   container.querySelectorAll('[data-session-link]').forEach((el) => {
     el.addEventListener('click', () => navigate(el.getAttribute('data-session-link')));
+  });
+
+  container.querySelectorAll('[data-glance-week]').forEach((el) => {
+    el.addEventListener('click', () => navigate(`/home/${el.getAttribute('data-glance-week')}`));
   });
 
   container.querySelectorAll('[data-cardio-idx]').forEach((el) => {
@@ -113,6 +117,76 @@ export function render(container, params) {
       mobilityToggle.classList.toggle('expanded');
     });
   }
+
+  animateRing(container);
+}
+
+// §1.1 — surfaces the next incomplete session of the current week.
+function heroCard(week, weekData, phase) {
+  let nextIndex = -1;
+  for (let i = 0; i < weekData.sessions.length; i += 1) {
+    const log = getSessionLog(week, i);
+    if (!log || !log.done) { nextIndex = i; break; }
+  }
+
+  if (nextIndex === -1) {
+    return `
+      <section class="hero-card hero-complete" style="--phase-color:${phase.color}">
+        <div class="hero-eyebrow">Today · Week ${week}</div>
+        <div class="hero-title">Week complete 💪</div>
+        <p class="hero-sub">All ${weekData.sessions.length} sessions done. Recover well.</p>
+      </section>
+    `;
+  }
+
+  const session = weekData.sessions[nextIndex];
+  return `
+    <section class="hero-card" style="--phase-color:${phase.color}">
+      <div class="hero-eyebrow">Today · Week ${week} · next up</div>
+      <div class="hero-title">${escapeHtml(session.label)}</div>
+      <p class="hero-sub">${session.exercises.length} exercises</p>
+      <button class="hero-start" data-session-link="/session/${week}/${nextIndex}">Start session →</button>
+    </section>
+  `;
+}
+
+// §1.2 — radial progress ring, phase-coloured, animated on render.
+const RING_R = 40;
+const RING_C = 2 * Math.PI * RING_R;
+
+function completionRing(done, target, floor, floorHit, color) {
+  const pct = Math.min(done / target, 1);
+  return `
+    <div class="completion-ring-card ${floorHit ? 'floor-hit' : ''}">
+      <div class="ring-wrap">
+        <svg viewBox="0 0 96 96" class="ring-svg" aria-hidden="true">
+          <circle class="ring-track" cx="48" cy="48" r="${RING_R}" />
+          <circle class="ring-fill" cx="48" cy="48" r="${RING_R}"
+            style="stroke:${color}; stroke-dasharray:${RING_C.toFixed(1)}; stroke-dashoffset:${RING_C.toFixed(1)}"
+            data-ring-target="${(RING_C * (1 - pct)).toFixed(1)}" />
+        </svg>
+        <div class="ring-center"><span class="ring-num">${done}</span><span class="ring-of">/${target}</span></div>
+      </div>
+      <div class="completion-label">
+        sessions done ${floorHit ? '<span class="floor-check">Floor hit ✅</span>' : `<span class="floor-need">${Math.max(floor - done, 0)} more to hit floor (${floor})</span>`}
+      </div>
+    </div>
+  `;
+}
+
+function animateRing(container) {
+  const fill = container.querySelector('.ring-fill');
+  if (!fill) return;
+  const target = fill.getAttribute('data-ring-target');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    fill.style.transition = 'none';
+    fill.style.strokeDashoffset = target;
+    return;
+  }
+  // Two frames so the initial (full-offset) state paints before transitioning.
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    fill.style.strokeDashoffset = target;
+  }));
 }
 
 function sessionCard(week, session, sessionIndex) {
@@ -126,7 +200,7 @@ function sessionCard(week, session, sessionIndex) {
       <div class="session-card-main">
         <div class="session-card-check">${done ? '✅' : '⬜️'}</div>
         <div>
-          <div class="session-card-label">${escapeHtml(session.label)}${optional ? '' : ''}</div>
+          <div class="session-card-label">${escapeHtml(session.label)}${optional ? ' <span class="badge badge-optional">Optional</span>' : ''}</div>
           <div class="session-card-sub">${exCount} exercises · ${loggedCount} logged</div>
         </div>
       </div>
@@ -193,6 +267,33 @@ function mobilitySection(week) {
           )
           .join('')}
       </div>
+    </section>
+  `;
+}
+
+// §1.3 — 28-cell adherence heatmap, grouped and tinted by phase.
+function glanceSection(activeWeek, currentWeek) {
+  const plan = getPlan();
+  const floor = plan.meta.sessionsFloor;
+  let cells = '';
+  for (const phase of plan.phases) {
+    const weeksInPhase = plan.weeks.filter((w) => w.phase === phase.id);
+    cells += `<div class="glance-phase" style="--phase-color:${phase.color}">
+      ${weeksInPhase
+        .map((w) => {
+          const done = countSessionsDoneForWeek(w.week);
+          const status = done >= floor ? 'status-done' : done > 0 ? 'status-partial' : 'status-none';
+          const current = w.week === currentWeek ? 'is-current' : '';
+          return `<button class="glance-cell ${status} ${current}" data-glance-week="${w.week}" title="Week ${w.week}: ${done} done" aria-label="Week ${w.week}, ${done} sessions done">${w.week}</button>`;
+        })
+        .join('')}
+    </div>`;
+  }
+  return `
+    <section class="glance-section">
+      <h2 class="section-title">The comeback at a glance</h2>
+      <div class="glance-grid">${cells}</div>
+      <div class="glance-legend muted">solid = floor hit · dim = partial · outline = untouched</div>
     </section>
   `;
 }

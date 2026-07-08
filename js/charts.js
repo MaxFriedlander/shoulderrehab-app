@@ -57,3 +57,24 @@ export function lineChartSVG(points, { width = 320, height = 140, color = '#3b82
     </svg>
   `;
 }
+
+// Tiny inline sparkline for the exercise-history panel: just the shape of
+// the trend, no axes or labels. values: array of numbers in time order.
+export function sparklineSVG(values, { width = 132, height = 30, color = '#3b82f6' } = {}) {
+  if (!values || values.length < 2) return '';
+  let min = Math.min(...values);
+  let max = Math.max(...values);
+  if (min === max) { min -= 1; max += 1; }
+  const pad = 3;
+  const stepX = (width - pad * 2) / (values.length - 1);
+  const yFor = (v) => pad + (height - pad * 2) * (1 - (v - min) / (max - min));
+  const pts = values.map((v, i) => `${(pad + stepX * i).toFixed(1)},${yFor(v).toFixed(1)}`).join(' ');
+  const lastX = (pad + stepX * (values.length - 1)).toFixed(1);
+  const lastY = yFor(values[values.length - 1]).toFixed(1);
+  return `
+    <svg viewBox="0 0 ${width} ${height}" class="sparkline" style="--chart-color:${color}" aria-hidden="true">
+      <polyline points="${pts}" class="sparkline-line" />
+      <circle cx="${lastX}" cy="${lastY}" r="2.5" class="sparkline-dot" />
+    </svg>
+  `;
+}

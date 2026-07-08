@@ -30,7 +30,7 @@
       "name": "Reconstruct & Base",
       "weeks": "1–2",
       "dates": "Jul 20 – Aug 2",
-      "color": "#BFE3F0",
+      "color": "#22d3ee",
       "summary": "Cardio base, knee isometrics, shoulder rehab, mobility, core reconnect. No heavy lifting / no deficit."
     },
     {
@@ -38,7 +38,7 @@
       "name": "Rehab → Strength Bridge",
       "weeks": "3–6",
       "dates": "Aug 3 – Aug 30",
-      "color": "#BFE9D6",
+      "color": "#34d399",
       "summary": "Resistance begins (machines/light). Knee → heavy-slow-resistance. Abdomen clears ~10 Aug. Eat to recover."
     },
     {
@@ -46,7 +46,7 @@
       "name": "Foundation Strength & Hypertrophy",
       "weeks": "7–14",
       "dates": "Aug 31 – Oct 25",
-      "color": "#FBE3A6",
+      "color": "#fbbf24",
       "summary": "Main muscle-building block. Progressive overload. Moderate fat-loss deficit begins. Overhead introduced carefully."
     },
     {
@@ -54,7 +54,7 @@
       "name": "Strength Development",
       "weeks": "15–22",
       "dates": "Oct 26 – Dec 20",
-      "color": "#F7C9A0",
+      "color": "#fb923c",
       "summary": "Heavier compounds (5–8 reps). Knee energy-storage intro. Deficit continues; diet break over Christmas."
     },
     {
@@ -62,7 +62,7 @@
       "name": "Power Intro & Pre-Holiday Peak",
       "weeks": "23–28",
       "dates": "Dec 21 – Jan 31",
-      "color": "#D9C7EE",
+      "color": "#a78bfa",
       "summary": "Power/plyometrics — gated by tendon. Non-contact boxing conditioning. Sharpen for the holiday."
     }
   ],

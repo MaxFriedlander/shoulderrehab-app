@@ -1,7 +1,8 @@
 // App-shell service worker. Only caches static program files —
 // it never touches localStorage, so user logs are never affected
 // by an app update or cache eviction.
-const CACHE_NAME = 'rft-cache-v3';
+// Keep in sync with CACHE_LABEL in js/version.js.
+const CACHE_NAME = 'rft-cache-v4';
 
 const PRECACHE_URLS = [
   './',
@@ -15,12 +16,17 @@ const PRECACHE_URLS = [
   './js/store.js',
   './js/utils.js',
   './js/charts.js',
+  './js/version.js',
+  './js/toast.js',
+  './js/patterns.js',
+  './js/timer.js',
   './js/views/home.js',
   './js/views/session.js',
   './js/views/progress.js',
   './js/views/reference.js',
   './js/views/nutrition.js',
   './js/views/backup.js',
+  './js/views/whatsnew.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-512-maskable.png',

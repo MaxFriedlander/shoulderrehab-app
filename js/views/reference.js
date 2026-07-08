@@ -1,8 +1,10 @@
 import { getPlan } from '../planData.js';
 import { escapeHtml } from '../utils.js';
 import { navigate } from '../router.js';
+import { computeCurrentWeek } from './home.js';
 
 const TABS = [
+  { key: 'phases', label: 'Phases' },
   { key: 'principles', label: 'Principles' },
   { key: 'knee', label: 'Knee & Tendon' },
   { key: 'shoulder', label: 'Shoulder' },
@@ -10,7 +12,7 @@ const TABS = [
 ];
 
 export function render(container, params) {
-  const active = TABS.some((t) => t.key === params.tab) ? params.tab : 'principles';
+  const active = TABS.some((t) => t.key === params.tab) ? params.tab : 'phases';
 
   container.innerHTML = `
     <h1 class="page-title">Reference</h1>
@@ -23,14 +25,50 @@ export function render(container, params) {
   container.querySelectorAll('[data-tab]').forEach((btn) => {
     btn.addEventListener('click', () => navigate(`/reference/${btn.getAttribute('data-tab')}`));
   });
+
+  container.querySelectorAll('[data-phase-week]').forEach((card) => {
+    card.addEventListener('click', () => navigate(`/home/${card.getAttribute('data-phase-week')}`));
+  });
 }
 
 function renderTab(tab) {
+  if (tab === 'phases') return renderPhases();
   if (tab === 'principles') return renderPrinciples();
   if (tab === 'knee') return renderProtocol(getPlan().kneeProtocol, 'Knee & Tendon Protocol');
   if (tab === 'shoulder') return renderProtocol(getPlan().shoulderProtocol, 'Shoulder Rehab Protocol');
   if (tab === 'mobility') return renderMobility();
   return '';
+}
+
+// §4 — vertical timeline of the 5 phases, current one highlighted.
+function renderPhases() {
+  const plan = getPlan();
+  const currentWeek = computeCurrentWeek();
+  const currentPhaseId = plan.weeks.find((w) => w.week === currentWeek).phase;
+
+  return `
+    <div class="phase-timeline">
+      ${plan.phases
+        .map((phase) => {
+          const firstWeek = plan.weeks.find((w) => w.phase === phase.id).week;
+          const isCurrent = phase.id === currentPhaseId;
+          return `
+          <button class="phase-tl-card ${isCurrent ? 'is-current' : ''}" style="--phase-color:${phase.color}" data-phase-week="${firstWeek}">
+            <span class="phase-tl-marker"></span>
+            <span class="phase-tl-body">
+              <span class="phase-tl-head">
+                <strong>${escapeHtml(phase.name)}</strong>
+                ${isCurrent ? '<span class="you-are-here">You are here</span>' : ''}
+              </span>
+              <span class="phase-tl-when muted">Weeks ${escapeHtml(phase.weeks)} · ${escapeHtml(phase.dates)}</span>
+              <span class="phase-tl-goals"><strong>Goals & outcomes:</strong> ${escapeHtml(phase.summary)}</span>
+              <span class="phase-tl-link muted">Go to week ${firstWeek} ›</span>
+            </span>
+          </button>`;
+        })
+        .join('')}
+    </div>
+  `;
 }
 
 function renderPrinciples() {
