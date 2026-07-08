@@ -5,6 +5,7 @@ import { computeCurrentWeek } from './home.js';
 
 const TABS = [
   { key: 'phases', label: 'Phases' },
+  { key: 'cardio', label: 'Cardio' },
   { key: 'principles', label: 'Principles' },
   { key: 'knee', label: 'Knee & Tendon' },
   { key: 'shoulder', label: 'Shoulder' },
@@ -33,11 +34,94 @@ export function render(container, params) {
 
 function renderTab(tab) {
   if (tab === 'phases') return renderPhases();
+  if (tab === 'cardio') return renderCardio();
   if (tab === 'principles') return renderPrinciples();
   if (tab === 'knee') return renderProtocol(getPlan().kneeProtocol, 'Knee & Tendon Protocol');
   if (tab === 'shoulder') return renderProtocol(getPlan().shoulderProtocol, 'Shoulder Rehab Protocol');
   if (tab === 'mobility') return renderMobility();
   return '';
+}
+
+// ---- Cardio summary (derived entirely from plan_data, nothing invented) ----
+
+// Matches genuinely cardio/conditioning session exercises. Tuned against the
+// real plan: excludes strength/rehab moves that merely contain a matching
+// word (banded lateral walk, walking lunge, shoulder rehab circuit).
+const CARDIO_NAME = /cardio|zone|stairmaster|hike|bike|skipping|shadow boxing|interval|circuit|walk/i;
+const CARDIO_EXCLUDE = /clamshell|lunge|lateral walk|rehab/i;
+
+function isCardioExercise(ex) {
+  if (CARDIO_EXCLUDE.test(ex.name)) return false;
+  return CARDIO_NAME.test(ex.name) || /zone/i.test(ex.tempo || '');
+}
+
+// Per-week cardio picture: the dedicated weekly cardio[] entries plus any
+// cardio-type exercises written inside the sessions. Weeks with an identical
+// picture are grouped into a range card.
+function cardioSummaryRanges() {
+  const plan = getPlan();
+  const summaries = plan.weeks.map((w) => {
+    const inSession = [];
+    for (const s of w.sessions) {
+      const short = s.label.split('·')[0].trim();
+      for (const ex of s.exercises) {
+        if (isCardioExercise(ex)) inSession.push({ session: short, ...ex });
+      }
+    }
+    return { week: w.week, phase: w.phase, dedicated: w.cardio || [], inSession };
+  });
+
+  const ranges = [];
+  for (const s of summaries) {
+    const last = ranges[ranges.length - 1];
+    const sig = JSON.stringify([s.dedicated, s.inSession]);
+    if (last && last.sig === sig && last.endWeek === s.week - 1) {
+      last.endWeek = s.week;
+    } else {
+      ranges.push({ startWeek: s.week, endWeek: s.week, phase: s.phase, dedicated: s.dedicated, inSession: s.inSession, sig });
+    }
+  }
+  return ranges;
+}
+
+function renderCardio() {
+  const plan = getPlan();
+  return `
+    <section class="card">
+      <h2 class="section-title">Cardio across the program</h2>
+      <p class="muted">Summarised from every week of the plan. In some blocks cardio is its own weekly sessions; in others it's built into the training sessions themselves.</p>
+    </section>
+    ${cardioSummaryRanges()
+      .map((r) => {
+        const phase = plan.phases.find((p) => p.id === r.phase);
+        const weeksLabel = r.startWeek === r.endWeek ? `Week ${r.startWeek}` : `Weeks ${r.startWeek}–${r.endWeek}`;
+        return `
+        <section class="card cardio-range-card" style="--phase-color:${phase.color}">
+          <div class="cardio-range-head">
+            <h2 class="section-title">${weeksLabel}</h2>
+            <span class="phase-chip cardio-range-chip">${escapeHtml(phase.name)}</span>
+          </div>
+          ${r.dedicated.length ? `
+            <p class="cardio-count"><strong>${r.dedicated.length}× per week</strong> — dedicated cardio, any day:</p>
+            <table class="proto-table">
+              <thead><tr><th>Cardio</th><th>Dose</th><th>Tempo</th></tr></thead>
+              <tbody>
+                ${r.dedicated.map((c) => `<tr><td>${escapeHtml(c.name)}</td><td>${escapeHtml(c.prescription)}</td><td>${escapeHtml(c.tempo)}</td></tr>`).join('')}
+              </tbody>
+            </table>` : ''}
+          ${r.inSession.length ? `
+            <p class="cardio-count"><strong>Inside the sessions:</strong></p>
+            <table class="proto-table">
+              <thead><tr><th></th><th>Cardio</th><th>Dose</th><th>Tempo</th></tr></thead>
+              <tbody>
+                ${r.inSession.map((c) => `<tr><td>${escapeHtml(c.session)}</td><td>${escapeHtml(c.name)}</td><td>${escapeHtml(c.prescription)}</td><td>${escapeHtml(c.tempo)}</td></tr>`).join('')}
+              </tbody>
+            </table>` : ''}
+          ${!r.dedicated.length && !r.inSession.length ? '<p class="muted">No cardio prescribed.</p>' : ''}
+        </section>`;
+      })
+      .join('')}
+  `;
 }
 
 // §4 — vertical timeline of the 5 phases, current one highlighted.

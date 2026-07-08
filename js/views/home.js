@@ -56,9 +56,8 @@ export function render(container, params) {
     <section class="session-list">
       <h2 class="section-title">Sessions</h2>
       ${weekData.sessions.map((session, i) => sessionCard(week, session, i)).join('')}
+      ${cardioCards(week, weekData.cardio || [])}
     </section>
-
-    ${weekData.cardio && weekData.cardio.length ? cardioSection(week, weekData.cardio) : ''}
 
     ${mobilitySection(week)}
 
@@ -93,9 +92,13 @@ export function render(container, params) {
     el.addEventListener('click', () => navigate(`/home/${el.getAttribute('data-glance-week')}`));
   });
 
+  // Cardio cards toggle in place — no full re-render needed.
   container.querySelectorAll('[data-cardio-idx]').forEach((el) => {
-    el.addEventListener('change', () => {
-      setCardioDone(week, Number(el.getAttribute('data-cardio-idx')), el.checked);
+    el.addEventListener('click', () => {
+      const nowDone = !el.classList.contains('session-done');
+      setCardioDone(week, Number(el.getAttribute('data-cardio-idx')), nowDone);
+      el.classList.toggle('session-done', nowDone);
+      el.querySelector('.session-card-check').textContent = nowDone ? '✅' : '⬜️';
     });
   });
 
@@ -209,26 +212,31 @@ function sessionCard(week, session, sessionIndex) {
   `;
 }
 
-function cardioSection(week, cardio) {
+// Weekly cardio lives inside the Sessions list, styled like the session
+// cards, so the whole week's work is one list. In weeks with an empty
+// cardio[] (1–2 and 23–28) cardio is already written into the sessions
+// themselves, so nothing extra renders. Ticks reuse the same store keys
+// as the old separate section — no data migration needed.
+function cardioCards(week, cardio) {
+  if (!cardio.length) return '';
   const ticks = getCardioTicks(week);
   return `
-    <section class="cardio-section">
-      <h2 class="section-title">Cardio this week</h2>
-      <div class="check-list">
-        ${cardio
-          .map(
-            (c, i) => `
-          <label class="check-row">
-            <input type="checkbox" data-cardio-idx="${i}" ${ticks[i] ? 'checked' : ''} />
-            <span class="check-row-text">
-              <strong>${escapeHtml(c.name)}</strong>
-              <span class="muted">${escapeHtml(c.prescription)} · ${escapeHtml(c.tempo)}</span>
-            </span>
-          </label>`
-          )
-          .join('')}
-      </div>
-    </section>
+    <div class="cardio-divider">Cardio · ${cardio.length}× this week <span class="muted">any day, on top of the lifts — tap to tick off</span></div>
+    ${cardio
+      .map((c, i) => {
+        const done = !!ticks[i];
+        return `
+        <button class="session-card cardio-card ${done ? 'session-done' : ''}" data-cardio-idx="${i}" aria-pressed="${done ? 'true' : 'false'}">
+          <div class="session-card-main">
+            <div class="session-card-check">${done ? '✅' : '⬜️'}</div>
+            <div>
+              <div class="session-card-label">${escapeHtml(c.name)} <span class="badge badge-cardio">Cardio</span></div>
+              <div class="session-card-sub">${escapeHtml(c.prescription)} · ${escapeHtml(c.tempo)}</div>
+            </div>
+          </div>
+        </button>`;
+      })
+      .join('')}
   `;
 }
 

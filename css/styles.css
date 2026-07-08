@@ -1083,6 +1083,46 @@ button, input {
 /* ---------- 6-item bottom nav ---------- */
 .nav-label { font-size: 0.6rem; white-space: nowrap; }
 
+/* ---------- Cardio in the Sessions list ---------- */
+.cardio-divider {
+  margin-top: 6px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.cardio-card { border-style: dashed; }
+.cardio-card.session-done { border-style: solid; }
+
+.badge-cardio {
+  background: var(--surface-2);
+  color: var(--accent);
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+
+/* ---------- Cardio reference tab ---------- */
+.cardio-range-card { border-left: 4px solid var(--phase-color); }
+
+.cardio-range-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cardio-range-head .section-title { margin: 0; }
+
+.cardio-range-chip { margin-top: 0; padding: 4px 10px; min-height: 0; cursor: default; }
+
+.cardio-count { font-size: 0.85rem; margin: 10px 0 6px; }
+
 /* ---------- Motion (§6) ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

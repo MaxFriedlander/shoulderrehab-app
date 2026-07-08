@@ -4,6 +4,24 @@ import { escapeHtml } from '../utils.js';
 // Static, hand-written changelog. Newest release first.
 const RELEASES = [
   {
+    version: '2.1.0',
+    date: '8 Jul 2026',
+    groups: [
+      {
+        title: 'New',
+        items: [
+          'Cardio tab in Reference — every cardio block in the program, week ranges and doses, in one place',
+        ],
+      },
+      {
+        title: 'Changed',
+        items: [
+          'Weekly cardio now sits in the Sessions list as tappable tick-off cards (with how many per week), instead of a separate section below',
+        ],
+      },
+    ],
+  },
+  {
     version: '2.0.0',
     date: '8 Jul 2026',
     groups: [
