@@ -84,9 +84,41 @@ function cardioSummaryRanges() {
   return ranges;
 }
 
+// §C8 — interval-training explainer from plan_data.cardioGuide, rendered
+// above the derived per-week summary.
+function renderCardioGuide() {
+  const guide = getPlan().cardioGuide;
+  if (!guide) return '';
+  return `
+    <section class="card">
+      <h2 class="section-title">How to read the cardio</h2>
+      <p class="muted">${escapeHtml(guide.intro)}</p>
+    </section>
+    ${guide.types
+      .map(
+        (t) => `
+      <section class="card cardio-type-card">
+        <h2 class="section-title">${escapeHtml(t.name)}</h2>
+        <p class="cardio-guide-p"><strong>What:</strong> ${escapeHtml(t.what)}</p>
+        <p class="cardio-guide-p"><strong>Feels like:</strong> ${escapeHtml(t.feel)}</p>
+        <p class="cardio-guide-p"><strong>Why:</strong> ${escapeHtml(t.why)}</p>
+        <p class="cardio-guide-p"><strong>How:</strong> ${escapeHtml(t.how)}</p>
+      </section>`
+      )
+      .join('')}
+    <section class="card">
+      <h2 class="section-title">Cardio rules</h2>
+      <ul class="principle-list">
+        ${guide.rules.map((r) => `<li>${escapeHtml(r)}</li>`).join('')}
+      </ul>
+    </section>
+  `;
+}
+
 function renderCardio() {
   const plan = getPlan();
   return `
+    ${renderCardioGuide()}
     <section class="card">
       <h2 class="section-title">Cardio across the program</h2>
       <p class="muted">Summarised from every week of the plan. In some blocks cardio is its own weekly sessions; in others it's built into the training sessions themselves.</p>
