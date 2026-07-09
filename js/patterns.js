@@ -98,3 +98,31 @@ export function overallBest(series) {
   }
   return best;
 }
+
+// §C7 — estimated 1RM, Epley formula. Exported for unit tests.
+export function epley1RM(weight, reps) {
+  return weight * (1 + reps / 30);
+}
+
+// Best estimated-1RM set per week for a pattern: [{week, weight, reps, e1rm}].
+export function weeklyBestE1RMForPattern(sessionLogs, pattern) {
+  const byWeek = new Map();
+  for (const log of sessionLogs) {
+    if (!log.exercises) continue;
+    for (const [name, exLog] of Object.entries(log.exercises)) {
+      const matched = matchPattern(name);
+      if (!matched || matched.key !== pattern.key) continue;
+      for (const set of exLog.sets || []) {
+        const weight = parseFloat(set.weight);
+        const reps = parseFloat(set.reps);
+        if (Number.isNaN(weight) || Number.isNaN(reps)) continue;
+        const e1rm = epley1RM(weight, reps);
+        const current = byWeek.get(log.week);
+        if (!current || e1rm > current.e1rm) {
+          byWeek.set(log.week, { week: log.week, weight, reps, e1rm });
+        }
+      }
+    }
+  }
+  return [...byWeek.values()].sort((a, b) => a.week - b.week);
+}

@@ -1369,6 +1369,77 @@ button, input {
 .daily-cell.daily-today { outline: 1.5px solid var(--text); outline-offset: 1px; }
 .daily-cell.daily-future { background: none; border: 1px dashed var(--border); }
 
+
+/* ---------- Progress v3 (§C7): stats header, chart extras, pain-vs-load ---------- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-num {
+  font-size: 1.45rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.stat-sub { font-size: 0.9rem; color: var(--text-muted); font-weight: 600; }
+.stat-lbl { font-size: 0.72rem; color: var(--text-muted); display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.stat-lbl .streak-icon { width: 13px; height: 13px; }
+
+.stat-delta { font-weight: 700; }
+.delta-good { color: var(--success); }
+.delta-bad { color: var(--danger); }
+
+.chart-grid { stroke: var(--border); stroke-width: 0.5; stroke-dasharray: 3 3; }
+.chart-grid-label { font-size: 8px; fill: var(--text-muted); font-variant-numeric: tabular-nums; }
+.chart-hit { fill: transparent; cursor: pointer; }
+.chart-line.chart-raw { opacity: 0.4; stroke-width: 1.5; }
+.chart-line.chart-ma { stroke-width: 2.5; }
+
+.chart-tooltip {
+  position: absolute;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  z-index: 10;
+}
+
+.pl-bar { fill: color-mix(in srgb, var(--accent) 30%, var(--surface-2)); }
+.pl-line { fill: none; stroke-width: 2; }
+.pl-line.pl-shoulder, .pl-dot.pl-shoulder { stroke: #f472b6; }
+.pl-dot.pl-shoulder { fill: #f472b6; }
+.pl-line.pl-knee, .pl-dot.pl-knee { stroke: #fbbf24; }
+.pl-dot.pl-knee { fill: #fbbf24; }
+
+.pl-legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; font-size: 0.75rem; color: var(--text-muted); }
+.pl-key { display: inline-flex; align-items: center; gap: 5px; }
+.pl-swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.pl-swatch-bar { background: color-mix(in srgb, var(--accent) 30%, var(--surface-2)); }
+.pl-swatch-shoulder { background: #f472b6; }
+.pl-swatch-knee { background: #fbbf24; }
+
+#new-checkin-btn[hidden] { display: none; }
+
 /* ---------- Motion (§6) ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
