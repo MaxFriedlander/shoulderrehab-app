@@ -4,6 +4,43 @@ import { escapeHtml } from '../utils.js';
 // Static, hand-written changelog. Newest release first.
 const RELEASES = [
   {
+    version: '3.0.0',
+    date: '9 Jul 2026',
+    groups: [
+      {
+        title: 'New',
+        items: [
+          'Focus Mode — one exercise per screen with auto-advance',
+          'Session summary — duration, volume, PRs, plus shoulder AND knee pain checks',
+          'Home/Gym mode — every machine exercise swaps to its home version automatically',
+          'Daily streak heatmap on Home',
+          'Progress stats header, tap-to-inspect charts, e1RM lift trends, 7-day weight average',
+          'Pain vs training load chart',
+          'Plate calculator + warm-up ramp on barbell lifts',
+          'Rest timer chime, per-exercise durations, and locked-screen notification',
+          'Cardio explained — what Zone 2, intervals, strides and circuits actually mean',
+          'Share backups straight to Files/AirDrop',
+        ],
+      },
+      {
+        title: 'Changed',
+        items: [
+          'Program rebuilt for Phase 4 — boxing out, ski-legs + running prep in, real week-to-week progression, and a proper taper',
+          'Copenhagen adductor work, dead hangs, RPE targets and cardio progression added across the plan',
+          '4-tab navigation with a new More screen; fresh icons; screen stays awake during sessions',
+        ],
+      },
+      {
+        title: 'Fixed',
+        items: [
+          'Session counting for weeks with extra sessions',
+          'No more scroll-jump when saving a check-in',
+          'App no longer auto-reloads mid-workout on update — updates wait for your tap',
+        ],
+      },
+    ],
+  },
+  {
     version: '2.1.0',
     date: '8 Jul 2026',
     groups: [
