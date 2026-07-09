@@ -1,13 +1,15 @@
-import { loadPlan } from './planData.js';
-import { route, notFound, startRouter, navigate } from './router.js';
+import { loadPlan, getPhaseForWeek } from './planData.js';
+import { route, notFound, startRouter, navigate, onNavigate } from './router.js';
 import { showToast } from './toast.js';
 import * as home from './views/home.js';
+import { computeCurrentWeek } from './views/home.js';
 import * as session from './views/session.js';
 import * as progress from './views/progress.js';
 import * as reference from './views/reference.js';
 import * as nutrition from './views/nutrition.js';
 import * as backup from './views/backup.js';
 import * as whatsnew from './views/whatsnew.js';
+import * as more from './views/more.js';
 
 const appEl = document.getElementById('app-content');
 
@@ -30,12 +32,25 @@ route('/reference/:tab', (p) => mount(reference, p));
 route('/nutrition', () => mount(nutrition));
 route('/backup', () => mount(backup));
 route('/whatsnew', () => mount(whatsnew));
+route('/more', () => mount(more));
 notFound(() => navigate('/home'));
 
 function initNav() {
   document.querySelectorAll('#bottom-nav [data-nav-link]').forEach((btn) => {
     btn.addEventListener('click', () => navigate(btn.getAttribute('data-nav-link')));
   });
+}
+
+// §C2: the app's brand accent follows the current training phase. Set as a
+// CSS variable on <body> at boot and on every navigation (cheap, and keeps
+// it fresh when a week boundary passes while the app stays open).
+function updatePhaseAccent() {
+  try {
+    const phase = getPhaseForWeek(computeCurrentWeek());
+    if (phase) document.body.style.setProperty('--phase-accent', phase.color);
+  } catch {
+    // plan not loaded yet — boot() sets it after load
+  }
 }
 
 async function boot() {
@@ -50,6 +65,8 @@ async function boot() {
     return;
   }
   initNav();
+  onNavigate(() => updatePhaseAccent());
+  updatePhaseAccent();
   startRouter();
 }
 

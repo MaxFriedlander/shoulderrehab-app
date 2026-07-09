@@ -6,9 +6,11 @@
   --surface: #151922;
   --surface-2: #1c212c;
   --text: #eef1f6;
-  --text-muted: #8a92a3;
+  --text-muted: #98a0b3;
   --border: #262c39;
-  --accent: #3b82f6;
+  --phase-accent: #22d3ee;
+  --accent: var(--phase-accent);
+  --accent-contrast: #0b0e14;
   --danger: #ef4444;
   --success: #22c55e;
   --radius: 14px;
@@ -96,7 +98,7 @@ button, input {
   font-weight: 700;
 }
 
-.nav-icon { font-size: 1.35rem; line-height: 1; }
+.nav-icon { width: 24px; height: 24px; }
 
 /* ---------- Cards / sections ---------- */
 .card {
@@ -563,7 +565,7 @@ button, input {
 .primary-btn {
   grid-column: 1 / -1;
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-contrast);
   border: none;
   border-radius: 12px;
   padding: 14px;
@@ -655,7 +657,7 @@ button, input {
   font-size: 0.85rem;
 }
 
-.tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.tab-btn.active { background: var(--accent); color: var(--accent-contrast); border-color: var(--accent); }
 
 .tag-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .tag { background: var(--surface-2); border-radius: 999px; padding: 6px 12px; font-size: 0.82rem; font-weight: 600; }
@@ -855,7 +857,7 @@ button, input {
   font-variant-numeric: tabular-nums;
 }
 
-.pain-chip:active { background: var(--accent); color: #fff; }
+.pain-chip:active { background: var(--accent); color: var(--accent-contrast); }
 
 .shoulder-skip { margin-top: 6px; color: var(--text-muted); min-height: 44px; }
 
@@ -1122,6 +1124,66 @@ button, input {
 .cardio-range-chip { margin-top: 0; padding: 4px 10px; min-height: 0; cursor: default; }
 
 .cardio-count { font-size: 0.85rem; margin: 10px 0 6px; }
+
+
+/* ---------- More screen (§C1) ---------- */
+.more-links { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+
+.more-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  min-height: 64px;
+}
+
+.more-row-icon { width: 24px; height: 24px; color: var(--accent); flex-shrink: 0; }
+.more-row-text { display: flex; flex-direction: column; gap: 2px; flex: 1; font-size: 0.95rem; }
+.more-row-chevron { width: 20px; height: 20px; color: var(--text-muted); }
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+}
+
+.setting-label { font-weight: 600; font-size: 0.92rem; }
+.setting-hint { margin: 2px 0 14px; }
+
+.segmented {
+  display: flex;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 3px;
+  gap: 3px;
+}
+
+.segment {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: none;
+  border-radius: 9px;
+  padding: 8px 14px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  min-height: 40px;
+}
+
+.segment.active { background: var(--accent); color: var(--accent-contrast); }
+.segment-icon { width: 16px; height: 16px; }
+
+.pill-btn.pill-on { background: var(--success); border-color: var(--success); color: #06220f; }
 
 /* ---------- Motion (§6) ---------- */
 @media (prefers-reduced-motion: reduce) {
