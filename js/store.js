@@ -2,12 +2,16 @@
 // Lives in localStorage as a single JSON blob. Program data (plan_data.json)
 // is never touched here.
 //
-// v2 extends the v1 schema ADDITIVELY only — migrate() must load any v1
-// blob with zero loss. New in v2: per-set `done` flags, `shoulderChecks`,
-// `meta.restTimerSeconds`, `meta.lastExportDate`.
+// The schema only ever grows ADDITIVELY — migrate() must load any v1/v2
+// blob with zero loss. v2 added per-set `done`, `shoulderChecks`,
+// `meta.restTimerSeconds`, `meta.lastExportDate`. v3 adds `kneeChecks`,
+// `meta.equipmentMode/restOverrides/soundOn/sessionViewMode`, session
+// `startedAt`, and dated cardio/mobility ticks — legacy boolean ticks are
+// still read as done-with-unknown-date and are never rewritten.
 
 import { uid } from './utils.js';
 import { showToast } from './toast.js';
+import { getWeek } from './planData.js';
 
 const STORAGE_KEY = 'rft.userdata.v1';
 const SCHEMA_VERSION = 1;
@@ -16,10 +20,19 @@ function emptyData() {
   return {
     schemaVersion: SCHEMA_VERSION,
     sessionLogs: {},    // key: `${week}_${sessionIndex}` -> session log
-    weekMobility: {},   // key: `${week}` -> { `${sectionIndex}_${itemIndex}`: bool }
+    weekMobility: {},   // key: `${week}` -> { `${sectionIndex}_${itemIndex}`: bool | {done,date} }
     checkins: [],       // array of check-in entries, newest last
     shoulderChecks: [], // post-session pain checks: { id, date, week, sessionIndex, pain }
-    meta: { lastOpenedWeek: null, restTimerSeconds: 90, lastExportDate: null },
+    kneeChecks: [],     // same shape as shoulderChecks
+    meta: {
+      lastOpenedWeek: null,
+      restTimerSeconds: 90,
+      lastExportDate: null,
+      equipmentMode: 'gym',    // 'gym' | 'home'
+      restOverrides: {},       // exerciseName -> seconds
+      soundOn: true,
+      sessionViewMode: 'list', // 'list' | 'focus'
+    },
   };
 }
 
@@ -34,6 +47,7 @@ function migrate(data) {
     weekMobility: data.weekMobility || {},
     checkins: Array.isArray(data.checkins) ? data.checkins : [],
     shoulderChecks: Array.isArray(data.shoulderChecks) ? data.shoulderChecks : [],
+    kneeChecks: Array.isArray(data.kneeChecks) ? data.kneeChecks : [],
     meta: { ...base.meta, ...(data.meta || {}) },
   };
 }
@@ -96,6 +110,10 @@ function touch() {
   notifyListeners();
 }
 
+function todayISO() {
+  return new Date().toISOString().slice(0, 10);
+}
+
 export function sessionKey(week, sessionIndex) {
   return `${week}_${sessionIndex}`;
 }
@@ -113,12 +131,24 @@ function ensureSessionLog(week, sessionIndex, sessionLabel) {
       sessionLabel,
       done: false,
       completedDate: null,
+      startedAt: null,
       exercises: {},
       cardio: {},
       updatedAt: new Date().toISOString(),
     };
   }
   return data.sessionLogs[key];
+}
+
+// Set once, the first time any set in the session is marked done; never
+// overwritten, so it always reflects the true start of the workout.
+export function setSessionStartedAt(week, sessionIndex, sessionLabel, iso) {
+  const log = ensureSessionLog(week, sessionIndex, sessionLabel);
+  if (!log.startedAt) {
+    log.startedAt = iso;
+    touch();
+  }
+  return log.startedAt;
 }
 
 export function updateExerciseLog(week, sessionIndex, sessionLabel, exerciseName, updater) {
@@ -172,18 +202,21 @@ export function setExerciseNotes(week, sessionIndex, sessionLabel, exerciseName,
 export function setSessionDone(week, sessionIndex, sessionLabel, done) {
   const log = ensureSessionLog(week, sessionIndex, sessionLabel);
   log.done = done;
-  log.completedDate = done ? new Date().toISOString().slice(0, 10) : null;
+  log.completedDate = done ? todayISO() : null;
   log.updatedAt = new Date().toISOString();
   touch();
   return log;
 }
 
+// v3: ticks store {done:true, date} so the daily heatmap can place them.
+// Legacy boolean `true` values are left untouched and read as done (the
+// heatmap just can't date them). Unticking writes plain `false`.
 export function setCardioDone(week, cardioIndex, done) {
   const key = String(week);
   if (!data.sessionLogs[`cardio_${key}`]) {
     data.sessionLogs[`cardio_${key}`] = { week, cardio: {} };
   }
-  data.sessionLogs[`cardio_${key}`].cardio[cardioIndex] = done;
+  data.sessionLogs[`cardio_${key}`].cardio[cardioIndex] = done ? { done: true, date: todayISO() } : false;
   touch();
 }
 
@@ -191,9 +224,18 @@ export function getCardioTicks(week) {
   return (data.sessionLogs[`cardio_${week}`] || {}).cardio || {};
 }
 
+// Bound derived from the plan so weeks with a 5th session count correctly.
+// Falls back to 4 if the plan isn't loaded (e.g. unit tests on the store).
 export function countSessionsDoneForWeek(week) {
+  let bound = 4;
+  try {
+    const w = getWeek(week);
+    if (w && w.sessions) bound = w.sessions.length;
+  } catch {
+    // plan not loaded — keep fallback
+  }
   let count = 0;
-  for (let i = 0; i < 4; i += 1) {
+  for (let i = 0; i < bound; i += 1) {
     const log = getSessionLog(week, i);
     if (log && log.done) count += 1;
   }
@@ -203,7 +245,7 @@ export function countSessionsDoneForWeek(week) {
 export function setMobilityTick(week, sectionIndex, itemIndex, done) {
   const key = String(week);
   if (!data.weekMobility[key]) data.weekMobility[key] = {};
-  data.weekMobility[key][`${sectionIndex}_${itemIndex}`] = done;
+  data.weekMobility[key][`${sectionIndex}_${itemIndex}`] = done ? { done: true, date: todayISO() } : false;
   touch();
 }
 
@@ -232,7 +274,7 @@ export function deleteCheckin(id) {
   touch();
 }
 
-// --- Shoulder checks (post-session pain, v2) ---
+// --- Post-session pain checks (shoulder v2, knee v3) ---
 
 export function addShoulderCheck({ date, week, sessionIndex, pain }) {
   data.shoulderChecks.push({ id: uid(), date, week, sessionIndex, pain });
@@ -245,6 +287,19 @@ export function getShoulderChecks() {
 
 export function hasShoulderCheck(week, sessionIndex) {
   return data.shoulderChecks.some((c) => c.week === week && c.sessionIndex === sessionIndex);
+}
+
+export function addKneeCheck({ date, week, sessionIndex, pain }) {
+  data.kneeChecks.push({ id: uid(), date, week, sessionIndex, pain });
+  touch();
+}
+
+export function getKneeChecks() {
+  return [...data.kneeChecks].sort((a, b) => a.date.localeCompare(b.date));
+}
+
+export function hasKneeCheck(week, sessionIndex) {
+  return data.kneeChecks.some((c) => c.week === week && c.sessionIndex === sessionIndex);
 }
 
 // --- Misc / meta ---
@@ -277,8 +332,55 @@ export function cycleRestTimerSeconds() {
   return next;
 }
 
+// Per-exercise rest override (§C4): explicit override wins, else global.
+export function getRestSecondsFor(exerciseName) {
+  const o = data.meta.restOverrides[exerciseName];
+  return REST_DURATIONS.includes(o) ? o : getRestTimerSeconds();
+}
+
+export function setRestOverride(exerciseName, seconds) {
+  if (seconds == null) {
+    delete data.meta.restOverrides[exerciseName];
+  } else {
+    data.meta.restOverrides[exerciseName] = seconds;
+  }
+  touch();
+}
+
+export function getRestOverride(exerciseName) {
+  const o = data.meta.restOverrides[exerciseName];
+  return REST_DURATIONS.includes(o) ? o : null;
+}
+
+export function getEquipmentMode() {
+  return data.meta.equipmentMode === 'home' ? 'home' : 'gym';
+}
+
+export function setEquipmentMode(mode) {
+  data.meta.equipmentMode = mode === 'home' ? 'home' : 'gym';
+  touch();
+}
+
+export function getSoundOn() {
+  return data.meta.soundOn !== false;
+}
+
+export function setSoundOn(on) {
+  data.meta.soundOn = !!on;
+  touch();
+}
+
+export function getSessionViewMode() {
+  return data.meta.sessionViewMode === 'focus' ? 'focus' : 'list';
+}
+
+export function setSessionViewMode(mode) {
+  data.meta.sessionViewMode = mode === 'focus' ? 'focus' : 'list';
+  touch();
+}
+
 export function recordExport() {
-  data.meta.lastExportDate = new Date().toISOString().slice(0, 10);
+  data.meta.lastExportDate = todayISO();
   touch();
 }
 
@@ -288,10 +390,59 @@ export function getLastExportDate() {
 
 // Whether there's anything worth backing up (drives the export reminder).
 export function hasLoggedData() {
-  if (data.checkins.length || data.shoulderChecks.length) return true;
+  if (data.checkins.length || data.shoulderChecks.length || data.kneeChecks.length) return true;
   return Object.values(data.sessionLogs).some(
     (log) => log && (log.done || Object.keys(log.exercises || {}).length > 0)
   );
+}
+
+// --- Daily activity (§C5) ---
+
+// date -> true for every day with any recorded activity. Legacy boolean
+// ticks carry no date and are skipped here (the weekly strip still counts
+// them via getCardioTicks/getMobilityTicks).
+export function getDailyActivityMap() {
+  const map = {};
+  const mark = (iso) => {
+    if (iso && typeof iso === 'string') map[iso.slice(0, 10)] = true;
+  };
+  for (const log of Object.values(data.sessionLogs)) {
+    if (!log) continue;
+    mark(log.completedDate);
+    mark(log.startedAt);
+    for (const tick of Object.values(log.cardio || {})) {
+      if (tick && typeof tick === 'object') mark(tick.date);
+    }
+  }
+  for (const weekTicks of Object.values(data.weekMobility)) {
+    for (const tick of Object.values(weekTicks || {})) {
+      if (tick && typeof tick === 'object') mark(tick.date);
+    }
+  }
+  for (const c of data.checkins) mark(c.date);
+  for (const c of data.shoulderChecks) mark(c.date);
+  for (const c of data.kneeChecks) mark(c.date);
+  return map;
+}
+
+// Consecutive days with activity, anchored at today or (if today is quiet
+// so far) yesterday — a morning open shouldn't show a broken streak.
+export function currentStreakDays(activityMap = getDailyActivityMap()) {
+  const day = new Date();
+  day.setHours(0, 0, 0, 0);
+  const isoOf = (d) => {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${dd}`;
+  };
+  if (!activityMap[isoOf(day)]) day.setDate(day.getDate() - 1);
+  let streak = 0;
+  while (activityMap[isoOf(day)]) {
+    streak += 1;
+    day.setDate(day.getDate() - 1);
+  }
+  return streak;
 }
 
 // --- Backup / restore ---
