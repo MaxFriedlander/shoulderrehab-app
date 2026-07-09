@@ -59,11 +59,11 @@
     },
     {
       "id": 4,
-      "name": "Power Intro & Pre-Holiday Peak",
+      "name": "Power & Peak",
       "weeks": "23–28",
       "dates": "Dec 21 – Jan 31",
       "color": "#a78bfa",
-      "summary": "Power/plyometrics — gated by tendon. Non-contact boxing conditioning. Sharpen for the holiday."
+      "summary": "Power and plyometrics — gated by the tendon 24h rule. Ski-legs eccentric endurance, lateral power, tempo running. Taper into the trip fit, leaner, pain-free."
     }
   ],
   "weeks": [
@@ -277,7 +277,7 @@
             },
             {
               "name": "Leg press OR goblet squat",
-              "prescription": "3 × 8–10",
+              "prescription": "3 × 8–10 @ RPE 7",
               "tempo": "3s↓ / 3s↑"
             },
             {
@@ -287,17 +287,17 @@
             },
             {
               "name": "Seated leg curl",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "3s"
             },
             {
               "name": "Hip thrust",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 7–8",
               "tempo": "1s squeeze"
             },
             {
               "name": "Calf raise (full range)",
-              "prescription": "3 × 15",
+              "prescription": "3 × 15 @ RPE 8–9",
               "tempo": "2s stretch"
             },
             {
@@ -317,12 +317,12 @@
             },
             {
               "name": "Chest-supported row",
-              "prescription": "3 × 10–12",
+              "prescription": "3 × 10–12 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Lat pulldown (neutral/close)",
-              "prescription": "3 × 10–12",
+              "prescription": "3 × 10–12 @ RPE 7–8",
               "tempo": "2s"
             },
             {
@@ -337,7 +337,7 @@
             },
             {
               "name": "Biceps / triceps",
-              "prescription": "2 × 12",
+              "prescription": "2 × 12 @ RPE 8–9",
               "tempo": "—"
             }
           ]
@@ -357,7 +357,7 @@
             },
             {
               "name": "Goblet OR split squat",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 7",
               "tempo": "3s"
             },
             {
@@ -367,7 +367,7 @@
             },
             {
               "name": "Chest-supported row",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 7–8",
               "tempo": "2s"
             },
             {
@@ -382,17 +382,17 @@
           "exercises": [
             {
               "name": "Incline DB press (neutral)",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Barbell / chest-supported row",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Rear-delt fly + face pull",
-              "prescription": "3 × 15",
+              "prescription": "3 × 15 @ RPE 8–9",
               "tempo": "—"
             },
             {
@@ -405,13 +405,13 @@
       ],
       "cardio": [
         {
-          "name": "Zone 2 (stairs/walk/bike)",
-          "prescription": "30–40 min",
+          "name": "Zone 2 (stairs / walk / bike / ruck)",
+          "prescription": "25–30 min",
           "tempo": "easy"
         },
         {
           "name": "Zone 2 (+ light intervals W5–6)",
-          "prescription": "30–40 min",
+          "prescription": "25–30 min",
           "tempo": "easy→interval"
         }
       ]
@@ -434,27 +434,27 @@
             },
             {
               "name": "Leg press OR goblet squat",
-              "prescription": "3 × 8–10",
+              "prescription": "3 × 8–10 @ RPE 7",
               "tempo": "3s↓ / 3s↑"
             },
             {
               "name": "DB Romanian deadlift",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "3s↓"
             },
             {
               "name": "Seated leg curl",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "3s"
             },
             {
               "name": "Hip thrust",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 7–8",
               "tempo": "1s squeeze"
             },
             {
               "name": "Calf raise (full range)",
-              "prescription": "3 × 15",
+              "prescription": "3 × 15 @ RPE 8–9",
               "tempo": "2s stretch"
             },
             {
@@ -474,12 +474,12 @@
             },
             {
               "name": "Chest-supported row",
-              "prescription": "3 × 10–12",
+              "prescription": "3 × 10–12 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Lat pulldown (neutral/close)",
-              "prescription": "3 × 10–12",
+              "prescription": "3 × 10–12 @ RPE 7–8",
               "tempo": "2s"
             },
             {
@@ -494,7 +494,7 @@
             },
             {
               "name": "Biceps / triceps",
-              "prescription": "2 × 12",
+              "prescription": "2 × 12 @ RPE 8–9",
               "tempo": "—"
             }
           ]
@@ -514,7 +514,7 @@
             },
             {
               "name": "Goblet OR split squat",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 7",
               "tempo": "3s"
             },
             {
@@ -524,7 +524,7 @@
             },
             {
               "name": "Chest-supported row",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 7–8",
               "tempo": "2s"
             },
             {
@@ -539,17 +539,17 @@
           "exercises": [
             {
               "name": "Incline DB press (neutral)",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Barbell / chest-supported row",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Rear-delt fly + face pull",
-              "prescription": "3 × 15",
+              "prescription": "3 × 15 @ RPE 8–9",
               "tempo": "—"
             },
             {
@@ -562,13 +562,13 @@
       ],
       "cardio": [
         {
-          "name": "Zone 2 (stairs/walk/bike)",
-          "prescription": "30–40 min",
+          "name": "Zone 2 (stairs / walk / bike / ruck)",
+          "prescription": "25–30 min",
           "tempo": "easy"
         },
         {
           "name": "Zone 2 (+ light intervals W5–6)",
-          "prescription": "30–40 min",
+          "prescription": "25–30 min",
           "tempo": "easy→interval"
         }
       ]
@@ -591,27 +591,27 @@
             },
             {
               "name": "Leg press OR goblet squat",
-              "prescription": "3 × 8–10",
+              "prescription": "3 × 8–10 @ RPE 7",
               "tempo": "3s↓ / 3s↑"
             },
             {
               "name": "DB Romanian deadlift",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "3s↓"
             },
             {
               "name": "Seated leg curl",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "3s"
             },
             {
               "name": "Hip thrust",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 7–8",
               "tempo": "1s squeeze"
             },
             {
               "name": "Calf raise (full range)",
-              "prescription": "3 × 15",
+              "prescription": "3 × 15 @ RPE 8–9",
               "tempo": "2s stretch"
             },
             {
@@ -631,12 +631,12 @@
             },
             {
               "name": "Chest-supported row",
-              "prescription": "3 × 10–12",
+              "prescription": "3 × 10–12 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Lat pulldown (neutral/close)",
-              "prescription": "3 × 10–12",
+              "prescription": "3 × 10–12 @ RPE 7–8",
               "tempo": "2s"
             },
             {
@@ -651,7 +651,7 @@
             },
             {
               "name": "Biceps / triceps",
-              "prescription": "2 × 12",
+              "prescription": "2 × 12 @ RPE 8–9",
               "tempo": "—"
             }
           ]
@@ -671,7 +671,7 @@
             },
             {
               "name": "Goblet OR split squat",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 7",
               "tempo": "3s"
             },
             {
@@ -681,7 +681,7 @@
             },
             {
               "name": "Chest-supported row",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 7–8",
               "tempo": "2s"
             },
             {
@@ -696,17 +696,17 @@
           "exercises": [
             {
               "name": "Incline DB press (neutral)",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Barbell / chest-supported row",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Rear-delt fly + face pull",
-              "prescription": "3 × 15",
+              "prescription": "3 × 15 @ RPE 8–9",
               "tempo": "—"
             },
             {
@@ -719,13 +719,13 @@
       ],
       "cardio": [
         {
-          "name": "Zone 2 (stairs/walk/bike)",
-          "prescription": "30–40 min",
+          "name": "Zone 2 (stairs / walk / bike / ruck)",
+          "prescription": "25–30 min",
           "tempo": "easy"
         },
         {
           "name": "Zone 2 (+ light intervals W5–6)",
-          "prescription": "30–40 min",
+          "prescription": "25–30 min",
           "tempo": "easy→interval"
         }
       ]
@@ -748,27 +748,27 @@
             },
             {
               "name": "Leg press OR goblet squat",
-              "prescription": "3 × 8–10",
+              "prescription": "3 × 8–10 @ RPE 7",
               "tempo": "3s↓ / 3s↑"
             },
             {
               "name": "DB Romanian deadlift",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "3s↓"
             },
             {
               "name": "Seated leg curl",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "3s"
             },
             {
               "name": "Hip thrust",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 7–8",
               "tempo": "1s squeeze"
             },
             {
               "name": "Calf raise (full range)",
-              "prescription": "3 × 15",
+              "prescription": "3 × 15 @ RPE 8–9",
               "tempo": "2s stretch"
             },
             {
@@ -788,12 +788,12 @@
             },
             {
               "name": "Chest-supported row",
-              "prescription": "3 × 10–12",
+              "prescription": "3 × 10–12 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Lat pulldown (neutral/close)",
-              "prescription": "3 × 10–12",
+              "prescription": "3 × 10–12 @ RPE 7–8",
               "tempo": "2s"
             },
             {
@@ -808,7 +808,7 @@
             },
             {
               "name": "Biceps / triceps",
-              "prescription": "2 × 12",
+              "prescription": "2 × 12 @ RPE 8–9",
               "tempo": "—"
             }
           ]
@@ -828,7 +828,7 @@
             },
             {
               "name": "Goblet OR split squat",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 7",
               "tempo": "3s"
             },
             {
@@ -838,7 +838,7 @@
             },
             {
               "name": "Chest-supported row",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 7–8",
               "tempo": "2s"
             },
             {
@@ -853,17 +853,17 @@
           "exercises": [
             {
               "name": "Incline DB press (neutral)",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Barbell / chest-supported row",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Rear-delt fly + face pull",
-              "prescription": "3 × 15",
+              "prescription": "3 × 15 @ RPE 8–9",
               "tempo": "—"
             },
             {
@@ -876,13 +876,13 @@
       ],
       "cardio": [
         {
-          "name": "Zone 2 (stairs/walk/bike)",
-          "prescription": "30–40 min",
+          "name": "Zone 2 (stairs / walk / bike / ruck)",
+          "prescription": "25–30 min",
           "tempo": "easy"
         },
         {
           "name": "Zone 2 (+ light intervals W5–6)",
-          "prescription": "30–40 min",
+          "prescription": "25–30 min",
           "tempo": "easy→interval"
         }
       ]
@@ -910,32 +910,32 @@
             },
             {
               "name": "Back / front / goblet squat",
-              "prescription": "4 × 8",
+              "prescription": "4 × 8 @ RPE 7",
               "tempo": "3s↓ / 2 min"
             },
             {
               "name": "Romanian deadlift",
-              "prescription": "3 × 8–10",
+              "prescription": "3 × 8–10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Bulgarian split squat",
-              "prescription": "3 × 10/leg",
+              "prescription": "3 × 10/leg @ RPE 7–8",
               "tempo": "controlled"
             },
             {
               "name": "Seated leg curl",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "2s"
             },
             {
               "name": "Standing calf raise",
-              "prescription": "4 × 12",
+              "prescription": "4 × 12 @ RPE 8–9",
               "tempo": "2s stretch"
             },
             {
               "name": "Hanging knee raise / cable crunch",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "controlled"
             }
           ]
@@ -950,22 +950,22 @@
             },
             {
               "name": "DB bench (neutral → flat)",
-              "prescription": "4 × 8–10",
+              "prescription": "4 × 8–10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Landmine press",
-              "prescription": "— (starts W9)",
+              "prescription": "— (starts W9) @ RPE 7–8",
               "tempo": "2s · W9+"
             },
             {
               "name": "Chest-supported row",
-              "prescription": "4 × 10",
+              "prescription": "4 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Lat pulldown → assisted chin-up",
-              "prescription": "3 × 8–10",
+              "prescription": "3 × 8–10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
@@ -990,17 +990,17 @@
             },
             {
               "name": "Front squat OR hack squat",
-              "prescription": "4 × 8",
+              "prescription": "4 × 8 @ RPE 7",
               "tempo": "3s"
             },
             {
               "name": "Hip thrust",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "1s squeeze"
             },
             {
               "name": "Walking lunge",
-              "prescription": "3 × 10/leg",
+              "prescription": "3 × 10/leg @ RPE 7–8",
               "tempo": "controlled"
             },
             {
@@ -1010,8 +1010,13 @@
             },
             {
               "name": "Calf raise + tibialis raise",
-              "prescription": "3 × 15",
+              "prescription": "3 × 15 @ RPE 8–9",
               "tempo": "full range"
+            },
+            {
+              "name": "Copenhagen plank (short lever)",
+              "prescription": "3 × 20s/side",
+              "tempo": "knee on bench"
             },
             {
               "name": "Pallof + side plank",
@@ -1025,22 +1030,22 @@
           "exercises": [
             {
               "name": "Incline DB press (neutral)",
-              "prescription": "4 × 10",
+              "prescription": "4 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Barbell / chest-supported row",
-              "prescription": "4 × 8",
+              "prescription": "4 × 8 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Wide-ish lat pulldown",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Rear-delt fly + face pull",
-              "prescription": "3 × 15",
+              "prescription": "3 × 15 @ RPE 8–9",
               "tempo": "—"
             },
             {
@@ -1054,13 +1059,13 @@
       "cardio": [
         {
           "name": "Zone 2",
-          "prescription": "35–45 min",
+          "prescription": "30–40 min",
           "tempo": "easy"
         },
         {
           "name": "Intervals (bike/stairmaster)",
-          "prescription": "20 min",
-          "tempo": "8×1:1"
+          "prescription": "4 × 2 min hard / 2 min easy",
+          "tempo": "RPE 8"
         }
       ]
     },
@@ -1087,32 +1092,32 @@
             },
             {
               "name": "Back / front / goblet squat",
-              "prescription": "4 × 8",
+              "prescription": "4 × 8 @ RPE 7",
               "tempo": "3s↓ / 2 min"
             },
             {
               "name": "Romanian deadlift",
-              "prescription": "3 × 8–10",
+              "prescription": "3 × 8–10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Bulgarian split squat",
-              "prescription": "3 × 10/leg",
+              "prescription": "3 × 10/leg @ RPE 7–8",
               "tempo": "controlled"
             },
             {
               "name": "Seated leg curl",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "2s"
             },
             {
               "name": "Standing calf raise",
-              "prescription": "4 × 12",
+              "prescription": "4 × 12 @ RPE 8–9",
               "tempo": "2s stretch"
             },
             {
               "name": "Hanging knee raise / cable crunch",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "controlled"
             }
           ]
@@ -1127,22 +1132,22 @@
             },
             {
               "name": "DB bench (neutral → flat)",
-              "prescription": "4 × 8–10",
+              "prescription": "4 × 8–10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Landmine press",
-              "prescription": "— (starts W9)",
+              "prescription": "— (starts W9) @ RPE 7–8",
               "tempo": "2s · W9+"
             },
             {
               "name": "Chest-supported row",
-              "prescription": "4 × 10",
+              "prescription": "4 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Lat pulldown → assisted chin-up",
-              "prescription": "3 × 8–10",
+              "prescription": "3 × 8–10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
@@ -1167,17 +1172,17 @@
             },
             {
               "name": "Front squat OR hack squat",
-              "prescription": "4 × 8",
+              "prescription": "4 × 8 @ RPE 7",
               "tempo": "3s"
             },
             {
               "name": "Hip thrust",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "1s squeeze"
             },
             {
               "name": "Walking lunge",
-              "prescription": "3 × 10/leg",
+              "prescription": "3 × 10/leg @ RPE 7–8",
               "tempo": "controlled"
             },
             {
@@ -1187,8 +1192,13 @@
             },
             {
               "name": "Calf raise + tibialis raise",
-              "prescription": "3 × 15",
+              "prescription": "3 × 15 @ RPE 8–9",
               "tempo": "full range"
+            },
+            {
+              "name": "Copenhagen plank (short lever)",
+              "prescription": "3 × 20s/side",
+              "tempo": "knee on bench"
             },
             {
               "name": "Pallof + side plank",
@@ -1202,22 +1212,22 @@
           "exercises": [
             {
               "name": "Incline DB press (neutral)",
-              "prescription": "4 × 10",
+              "prescription": "4 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Barbell / chest-supported row",
-              "prescription": "4 × 8",
+              "prescription": "4 × 8 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Wide-ish lat pulldown",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Rear-delt fly + face pull",
-              "prescription": "3 × 15",
+              "prescription": "3 × 15 @ RPE 8–9",
               "tempo": "—"
             },
             {
@@ -1231,13 +1241,13 @@
       "cardio": [
         {
           "name": "Zone 2",
-          "prescription": "35–45 min",
+          "prescription": "30–40 min",
           "tempo": "easy"
         },
         {
           "name": "Intervals (bike/stairmaster)",
-          "prescription": "20 min",
-          "tempo": "8×1:1"
+          "prescription": "4 × 2 min hard / 2 min easy",
+          "tempo": "RPE 8"
         }
       ]
     },
@@ -1264,32 +1274,32 @@
             },
             {
               "name": "Back / front / goblet squat",
-              "prescription": "4 × 8",
+              "prescription": "4 × 8 @ RPE 7",
               "tempo": "3s↓ / 2 min"
             },
             {
               "name": "Romanian deadlift",
-              "prescription": "3 × 8–10",
+              "prescription": "3 × 8–10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Bulgarian split squat",
-              "prescription": "3 × 10/leg",
+              "prescription": "3 × 10/leg @ RPE 7–8",
               "tempo": "controlled"
             },
             {
               "name": "Seated leg curl",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "2s"
             },
             {
               "name": "Standing calf raise",
-              "prescription": "4 × 12",
+              "prescription": "4 × 12 @ RPE 8–9",
               "tempo": "2s stretch"
             },
             {
               "name": "Hanging knee raise / cable crunch",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "controlled"
             }
           ]
@@ -1304,22 +1314,22 @@
             },
             {
               "name": "DB bench (neutral → flat)",
-              "prescription": "4 × 8–10",
+              "prescription": "4 × 8–10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Landmine press",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "2s · W9+"
             },
             {
               "name": "Chest-supported row",
-              "prescription": "4 × 10",
+              "prescription": "4 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Lat pulldown → assisted chin-up",
-              "prescription": "3 × 8–10",
+              "prescription": "3 × 8–10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
@@ -1344,17 +1354,17 @@
             },
             {
               "name": "Front squat OR hack squat",
-              "prescription": "4 × 8",
+              "prescription": "4 × 8 @ RPE 7",
               "tempo": "3s"
             },
             {
               "name": "Hip thrust",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "1s squeeze"
             },
             {
               "name": "Walking lunge",
-              "prescription": "3 × 10/leg",
+              "prescription": "3 × 10/leg @ RPE 7–8",
               "tempo": "controlled"
             },
             {
@@ -1364,8 +1374,13 @@
             },
             {
               "name": "Calf raise + tibialis raise",
-              "prescription": "3 × 15",
+              "prescription": "3 × 15 @ RPE 8–9",
               "tempo": "full range"
+            },
+            {
+              "name": "Copenhagen plank (short lever)",
+              "prescription": "3 × 20s/side",
+              "tempo": "knee on bench"
             },
             {
               "name": "Pallof + side plank",
@@ -1379,22 +1394,22 @@
           "exercises": [
             {
               "name": "Incline DB press (neutral)",
-              "prescription": "4 × 10",
+              "prescription": "4 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Barbell / chest-supported row",
-              "prescription": "4 × 8",
+              "prescription": "4 × 8 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Wide-ish lat pulldown",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Rear-delt fly + face pull",
-              "prescription": "3 × 15",
+              "prescription": "3 × 15 @ RPE 8–9",
               "tempo": "—"
             },
             {
@@ -1408,13 +1423,13 @@
       "cardio": [
         {
           "name": "Zone 2",
-          "prescription": "35–45 min",
+          "prescription": "30–40 min",
           "tempo": "easy"
         },
         {
           "name": "Intervals (bike/stairmaster)",
-          "prescription": "20 min",
-          "tempo": "8×1:1"
+          "prescription": "4 × 2 min hard / 2 min easy",
+          "tempo": "RPE 8"
         }
       ]
     },
@@ -1441,32 +1456,32 @@
             },
             {
               "name": "Back / front / goblet squat",
-              "prescription": "4 × 8",
+              "prescription": "4 × 8 @ RPE 7",
               "tempo": "3s↓ / 2 min"
             },
             {
               "name": "Romanian deadlift",
-              "prescription": "3 × 8–10",
+              "prescription": "3 × 8–10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Bulgarian split squat",
-              "prescription": "3 × 10/leg",
+              "prescription": "3 × 10/leg @ RPE 7–8",
               "tempo": "controlled"
             },
             {
               "name": "Seated leg curl",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "2s"
             },
             {
               "name": "Standing calf raise",
-              "prescription": "4 × 12",
+              "prescription": "4 × 12 @ RPE 8–9",
               "tempo": "2s stretch"
             },
             {
               "name": "Hanging knee raise / cable crunch",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "controlled"
             }
           ]
@@ -1481,22 +1496,22 @@
             },
             {
               "name": "DB bench (neutral → flat)",
-              "prescription": "4 × 8–10",
+              "prescription": "4 × 8–10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Landmine press",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "2s · W9+"
             },
             {
               "name": "Chest-supported row",
-              "prescription": "4 × 10",
+              "prescription": "4 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Lat pulldown → assisted chin-up",
-              "prescription": "3 × 8–10",
+              "prescription": "3 × 8–10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
@@ -1521,17 +1536,17 @@
             },
             {
               "name": "Front squat OR hack squat",
-              "prescription": "4 × 8",
+              "prescription": "4 × 8 @ RPE 7",
               "tempo": "3s"
             },
             {
               "name": "Hip thrust",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "1s squeeze"
             },
             {
               "name": "Walking lunge",
-              "prescription": "3 × 10/leg",
+              "prescription": "3 × 10/leg @ RPE 7–8",
               "tempo": "controlled"
             },
             {
@@ -1541,8 +1556,13 @@
             },
             {
               "name": "Calf raise + tibialis raise",
-              "prescription": "3 × 15",
+              "prescription": "3 × 15 @ RPE 8–9",
               "tempo": "full range"
+            },
+            {
+              "name": "Copenhagen plank (short lever)",
+              "prescription": "3 × 20s/side",
+              "tempo": "knee on bench"
             },
             {
               "name": "Pallof + side plank",
@@ -1556,22 +1576,22 @@
           "exercises": [
             {
               "name": "Incline DB press (neutral)",
-              "prescription": "4 × 10",
+              "prescription": "4 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Barbell / chest-supported row",
-              "prescription": "4 × 8",
+              "prescription": "4 × 8 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Wide-ish lat pulldown",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Rear-delt fly + face pull",
-              "prescription": "3 × 15",
+              "prescription": "3 × 15 @ RPE 8–9",
               "tempo": "—"
             },
             {
@@ -1585,13 +1605,13 @@
       "cardio": [
         {
           "name": "Zone 2",
-          "prescription": "35–45 min",
+          "prescription": "30–40 min",
           "tempo": "easy"
         },
         {
           "name": "Intervals (bike/stairmaster)",
-          "prescription": "20 min",
-          "tempo": "8×1:1"
+          "prescription": "4 × 2 min hard / 2 min easy",
+          "tempo": "RPE 8"
         }
       ]
     },
@@ -1599,7 +1619,7 @@
       "week": 11,
       "dates": "28 Sep – 04 Oct",
       "phase": 2,
-      "focus": "Keep nudging load/reps up. Cardio: 1 Zone2 + 1 interval.",
+      "focus": "New stimulus: barbell bench + reverse lunges in, reps drop to 8–10. Same movements, heavier intent.",
       "deload": false,
       "christmas": false,
       "sessions": [
@@ -1618,32 +1638,32 @@
             },
             {
               "name": "Back / front / goblet squat",
-              "prescription": "4 × 8",
+              "prescription": "4 × 8 @ RPE 7",
               "tempo": "3s↓ / 2 min"
             },
             {
               "name": "Romanian deadlift",
-              "prescription": "3 × 8–10",
+              "prescription": "3 × 8–10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
-              "name": "Bulgarian split squat",
-              "prescription": "3 × 10/leg",
-              "tempo": "controlled"
+              "name": "Reverse lunge",
+              "prescription": "3 × 8/leg @ RPE 7–8",
+              "tempo": "3s down"
             },
             {
               "name": "Seated leg curl",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "2s"
             },
             {
               "name": "Standing calf raise",
-              "prescription": "4 × 12",
+              "prescription": "4 × 12 @ RPE 8–9",
               "tempo": "2s stretch"
             },
             {
               "name": "Hanging knee raise / cable crunch",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "controlled"
             }
           ]
@@ -1657,23 +1677,23 @@
               "tempo": "—"
             },
             {
-              "name": "DB bench (neutral → flat)",
-              "prescription": "4 × 8–10",
-              "tempo": "2s"
+              "name": "Barbell bench press",
+              "prescription": "4 × 8 @ RPE 7–8",
+              "tempo": "controlled"
             },
             {
               "name": "Landmine press",
-              "prescription": "3 × 10",
+              "prescription": "3 × 8–10 @ RPE 7–8",
               "tempo": "2s · W9+"
             },
             {
               "name": "Chest-supported row",
-              "prescription": "4 × 10",
+              "prescription": "4 × 8–10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Lat pulldown → assisted chin-up",
-              "prescription": "3 × 8–10",
+              "prescription": "3 × 8–10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
@@ -1698,17 +1718,17 @@
             },
             {
               "name": "Front squat OR hack squat",
-              "prescription": "4 × 8",
+              "prescription": "4 × 8 @ RPE 7",
               "tempo": "3s"
             },
             {
               "name": "Hip thrust",
-              "prescription": "3 × 10",
+              "prescription": "3 × 8–10 @ RPE 7–8",
               "tempo": "1s squeeze"
             },
             {
               "name": "Walking lunge",
-              "prescription": "3 × 10/leg",
+              "prescription": "3 × 8–10/leg @ RPE 7–8",
               "tempo": "controlled"
             },
             {
@@ -1718,8 +1738,13 @@
             },
             {
               "name": "Calf raise + tibialis raise",
-              "prescription": "3 × 15",
+              "prescription": "3 × 15 @ RPE 8–9",
               "tempo": "full range"
+            },
+            {
+              "name": "Copenhagen plank (short lever)",
+              "prescription": "3 × 30s/side",
+              "tempo": "knee on bench"
             },
             {
               "name": "Pallof + side plank",
@@ -1733,22 +1758,22 @@
           "exercises": [
             {
               "name": "Incline DB press (neutral)",
-              "prescription": "4 × 10",
+              "prescription": "4 × 8–10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Barbell / chest-supported row",
-              "prescription": "4 × 8",
+              "prescription": "4 × 8 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Wide-ish lat pulldown",
-              "prescription": "3 × 10",
+              "prescription": "3 × 8–10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Rear-delt fly + face pull",
-              "prescription": "3 × 15",
+              "prescription": "3 × 15 @ RPE 8–9",
               "tempo": "—"
             },
             {
@@ -1762,13 +1787,13 @@
       "cardio": [
         {
           "name": "Zone 2",
-          "prescription": "35–45 min",
+          "prescription": "30–40 min",
           "tempo": "easy"
         },
         {
           "name": "Intervals (bike/stairmaster)",
-          "prescription": "20 min",
-          "tempo": "8×1:1"
+          "prescription": "4 × 2 min hard / 2 min easy",
+          "tempo": "RPE 8"
         }
       ]
     },
@@ -1795,32 +1820,32 @@
             },
             {
               "name": "Back / front / goblet squat",
-              "prescription": "4 × 8",
+              "prescription": "4 × 8 @ RPE 7",
               "tempo": "3s↓ / 2 min"
             },
             {
               "name": "Romanian deadlift",
-              "prescription": "3 × 8–10",
+              "prescription": "3 × 8–10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
-              "name": "Bulgarian split squat",
-              "prescription": "3 × 10/leg",
-              "tempo": "controlled"
+              "name": "Reverse lunge",
+              "prescription": "3 × 8/leg @ RPE 7–8",
+              "tempo": "3s down"
             },
             {
               "name": "Seated leg curl",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "2s"
             },
             {
               "name": "Standing calf raise",
-              "prescription": "4 × 12",
+              "prescription": "4 × 12 @ RPE 8–9",
               "tempo": "2s stretch"
             },
             {
               "name": "Hanging knee raise / cable crunch",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "controlled"
             }
           ]
@@ -1834,23 +1859,23 @@
               "tempo": "—"
             },
             {
-              "name": "DB bench (neutral → flat)",
-              "prescription": "4 × 8–10",
-              "tempo": "2s"
+              "name": "Barbell bench press",
+              "prescription": "4 × 8 @ RPE 7–8",
+              "tempo": "controlled"
             },
             {
               "name": "Landmine press",
-              "prescription": "3 × 10",
+              "prescription": "3 × 8–10 @ RPE 7–8",
               "tempo": "2s · W9+"
             },
             {
               "name": "Chest-supported row",
-              "prescription": "4 × 10",
+              "prescription": "4 × 8–10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Lat pulldown → assisted chin-up",
-              "prescription": "3 × 8–10",
+              "prescription": "3 × 8–10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
@@ -1875,17 +1900,17 @@
             },
             {
               "name": "Front squat OR hack squat",
-              "prescription": "4 × 8",
+              "prescription": "4 × 8 @ RPE 7",
               "tempo": "3s"
             },
             {
               "name": "Hip thrust",
-              "prescription": "3 × 10",
+              "prescription": "3 × 8–10 @ RPE 7–8",
               "tempo": "1s squeeze"
             },
             {
               "name": "Walking lunge",
-              "prescription": "3 × 10/leg",
+              "prescription": "3 × 8–10/leg @ RPE 7–8",
               "tempo": "controlled"
             },
             {
@@ -1895,8 +1920,13 @@
             },
             {
               "name": "Calf raise + tibialis raise",
-              "prescription": "3 × 15",
+              "prescription": "3 × 15 @ RPE 8–9",
               "tempo": "full range"
+            },
+            {
+              "name": "Copenhagen plank (short lever)",
+              "prescription": "3 × 30s/side",
+              "tempo": "knee on bench"
             },
             {
               "name": "Pallof + side plank",
@@ -1910,22 +1940,22 @@
           "exercises": [
             {
               "name": "Incline DB press (neutral)",
-              "prescription": "4 × 10",
+              "prescription": "4 × 8–10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Barbell / chest-supported row",
-              "prescription": "4 × 8",
+              "prescription": "4 × 8 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Wide-ish lat pulldown",
-              "prescription": "3 × 10",
+              "prescription": "3 × 8–10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Rear-delt fly + face pull",
-              "prescription": "3 × 15",
+              "prescription": "3 × 15 @ RPE 8–9",
               "tempo": "—"
             },
             {
@@ -1939,13 +1969,13 @@
       "cardio": [
         {
           "name": "Zone 2",
-          "prescription": "35–45 min",
+          "prescription": "30–40 min",
           "tempo": "easy"
         },
         {
           "name": "Intervals (bike/stairmaster)",
-          "prescription": "20 min",
-          "tempo": "8×1:1"
+          "prescription": "4 × 2 min hard / 2 min easy",
+          "tempo": "RPE 8"
         }
       ]
     },
@@ -2116,13 +2146,13 @@
       "cardio": [
         {
           "name": "Zone 2",
-          "prescription": "35–45 min",
+          "prescription": "30–40 min",
           "tempo": "easy"
         },
         {
           "name": "Intervals (bike/stairmaster)",
-          "prescription": "20 min",
-          "tempo": "8×1:1"
+          "prescription": "4 × 2 min hard / 2 min easy",
+          "tempo": "RPE 8"
         }
       ]
     },
@@ -2149,32 +2179,32 @@
             },
             {
               "name": "Back / front / goblet squat",
-              "prescription": "4 × 8",
+              "prescription": "4 × 8 @ RPE 7",
               "tempo": "3s↓ / 2 min"
             },
             {
               "name": "Romanian deadlift",
-              "prescription": "3 × 8–10",
+              "prescription": "3 × 8–10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
-              "name": "Bulgarian split squat",
-              "prescription": "3 × 10/leg",
-              "tempo": "controlled"
+              "name": "Reverse lunge",
+              "prescription": "3 × 8/leg @ RPE 7–8",
+              "tempo": "3s down"
             },
             {
               "name": "Seated leg curl",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "2s"
             },
             {
               "name": "Standing calf raise",
-              "prescription": "4 × 12",
+              "prescription": "4 × 12 @ RPE 8–9",
               "tempo": "2s stretch"
             },
             {
               "name": "Hanging knee raise / cable crunch",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "controlled"
             }
           ]
@@ -2188,23 +2218,23 @@
               "tempo": "—"
             },
             {
-              "name": "DB bench (neutral → flat)",
-              "prescription": "4 × 8–10",
-              "tempo": "2s"
+              "name": "Barbell bench press",
+              "prescription": "4 × 8 @ RPE 7–8",
+              "tempo": "controlled"
             },
             {
               "name": "Landmine press",
-              "prescription": "3 × 10",
+              "prescription": "3 × 8–10 @ RPE 7–8",
               "tempo": "2s · W9+"
             },
             {
               "name": "Chest-supported row",
-              "prescription": "4 × 10",
+              "prescription": "4 × 8–10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Lat pulldown → assisted chin-up",
-              "prescription": "3 × 8–10",
+              "prescription": "3 × 8–10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
@@ -2229,17 +2259,17 @@
             },
             {
               "name": "Front squat OR hack squat",
-              "prescription": "4 × 8",
+              "prescription": "4 × 8 @ RPE 7",
               "tempo": "3s"
             },
             {
               "name": "Hip thrust",
-              "prescription": "3 × 10",
+              "prescription": "3 × 8–10 @ RPE 7–8",
               "tempo": "1s squeeze"
             },
             {
               "name": "Walking lunge",
-              "prescription": "3 × 10/leg",
+              "prescription": "3 × 8–10/leg @ RPE 7–8",
               "tempo": "controlled"
             },
             {
@@ -2249,8 +2279,13 @@
             },
             {
               "name": "Calf raise + tibialis raise",
-              "prescription": "3 × 15",
+              "prescription": "3 × 15 @ RPE 8–9",
               "tempo": "full range"
+            },
+            {
+              "name": "Copenhagen plank (short lever)",
+              "prescription": "3 × 30s/side",
+              "tempo": "knee on bench"
             },
             {
               "name": "Pallof + side plank",
@@ -2264,22 +2299,22 @@
           "exercises": [
             {
               "name": "Incline DB press (neutral)",
-              "prescription": "4 × 10",
+              "prescription": "4 × 8–10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Barbell / chest-supported row",
-              "prescription": "4 × 8",
+              "prescription": "4 × 8 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Wide-ish lat pulldown",
-              "prescription": "3 × 10",
+              "prescription": "3 × 8–10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Rear-delt fly + face pull",
-              "prescription": "3 × 15",
+              "prescription": "3 × 15 @ RPE 8–9",
               "tempo": "—"
             },
             {
@@ -2293,13 +2328,13 @@
       "cardio": [
         {
           "name": "Zone 2",
-          "prescription": "35–45 min",
+          "prescription": "30–40 min",
           "tempo": "easy"
         },
         {
           "name": "Intervals (bike/stairmaster)",
-          "prescription": "20 min",
-          "tempo": "8×1:1"
+          "prescription": "4 × 2 min hard / 2 min easy",
+          "tempo": "RPE 8"
         }
       ]
     },
@@ -2326,12 +2361,12 @@
             },
             {
               "name": "Back squat",
-              "prescription": "4 × 5",
+              "prescription": "4 × 5 @ RPE 8",
               "tempo": "2s / 3 min"
             },
             {
               "name": "Romanian deadlift",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 8",
               "tempo": "2s / 2–3 min"
             },
             {
@@ -2341,12 +2376,12 @@
             },
             {
               "name": "Leg curl",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 8–9",
               "tempo": "2s"
             },
             {
               "name": "Weighted calf raise",
-              "prescription": "4 × 10",
+              "prescription": "4 × 10 @ RPE 8–9",
               "tempo": "2s"
             },
             {
@@ -2366,28 +2401,38 @@
             },
             {
               "name": "Flat DB / barbell bench",
-              "prescription": "4 × 5",
+              "prescription": "4 × 5 @ RPE 8",
               "tempo": "2s / 3 min"
             },
             {
               "name": "Neutral-grip DB shoulder press",
-              "prescription": "— (starts W17)",
+              "prescription": "— (starts W17) @ RPE 7–8",
               "tempo": "2s · W17+"
             },
             {
               "name": "Weighted chin-up OR heavy row",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 8",
               "tempo": "2s / 2–3 min"
             },
             {
               "name": "Single-arm DB row",
-              "prescription": "3 × 8/side",
+              "prescription": "3 × 8/side @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Rear delt + arms",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "—"
+            },
+            {
+              "name": "Dead hang",
+              "prescription": "2 × 20–40s",
+              "tempo": "relaxed shoulders"
+            },
+            {
+              "name": "Bottom-up KB carry",
+              "prescription": "3 × 20m/side",
+              "tempo": "light, wrist stacked"
             }
           ]
         },
@@ -2401,17 +2446,17 @@
             },
             {
               "name": "Front squat",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 8",
               "tempo": "3s"
             },
             {
               "name": "Hip thrust",
-              "prescription": "3 × 8",
+              "prescription": "3 × 8 @ RPE 8",
               "tempo": "1s squeeze"
             },
             {
               "name": "Walking lunge",
-              "prescription": "3 × 8/leg",
+              "prescription": "3 × 8/leg @ RPE 7–8",
               "tempo": "controlled"
             },
             {
@@ -2425,6 +2470,11 @@
               "tempo": "short contact"
             },
             {
+              "name": "Copenhagen plank (long lever)",
+              "prescription": "3 × 20–30s/side",
+              "tempo": "foot on bench"
+            },
+            {
               "name": "Core (Pallof / carry)",
               "prescription": "3 × 10",
               "tempo": "—"
@@ -2436,22 +2486,22 @@
           "exercises": [
             {
               "name": "Incline press",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 8",
               "tempo": "2s"
             },
             {
               "name": "Pull-up / row",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 8",
               "tempo": "2s"
             },
             {
               "name": "Landmine press",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Rear delt + carry",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "—"
             }
           ]
@@ -2460,13 +2510,13 @@
       "cardio": [
         {
           "name": "Zone 2",
-          "prescription": "35–45 min",
+          "prescription": "40–45 min",
           "tempo": "easy"
         },
         {
           "name": "Intervals",
-          "prescription": "20 min",
-          "tempo": "hard/easy"
+          "prescription": "5 × 3 min hard / 2 min easy",
+          "tempo": "RPE 8"
         }
       ]
     },
@@ -2493,12 +2543,12 @@
             },
             {
               "name": "Back squat",
-              "prescription": "4 × 5",
+              "prescription": "4 × 5 @ RPE 8",
               "tempo": "2s / 3 min"
             },
             {
               "name": "Romanian deadlift",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 8",
               "tempo": "2s / 2–3 min"
             },
             {
@@ -2508,12 +2558,12 @@
             },
             {
               "name": "Leg curl",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 8–9",
               "tempo": "2s"
             },
             {
               "name": "Weighted calf raise",
-              "prescription": "4 × 10",
+              "prescription": "4 × 10 @ RPE 8–9",
               "tempo": "2s"
             },
             {
@@ -2533,28 +2583,38 @@
             },
             {
               "name": "Flat DB / barbell bench",
-              "prescription": "4 × 5",
+              "prescription": "4 × 5 @ RPE 8",
               "tempo": "2s / 3 min"
             },
             {
               "name": "Neutral-grip DB shoulder press",
-              "prescription": "— (starts W17)",
+              "prescription": "— (starts W17) @ RPE 7–8",
               "tempo": "2s · W17+"
             },
             {
               "name": "Weighted chin-up OR heavy row",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 8",
               "tempo": "2s / 2–3 min"
             },
             {
               "name": "Single-arm DB row",
-              "prescription": "3 × 8/side",
+              "prescription": "3 × 8/side @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Rear delt + arms",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "—"
+            },
+            {
+              "name": "Dead hang",
+              "prescription": "2 × 20–40s",
+              "tempo": "relaxed shoulders"
+            },
+            {
+              "name": "Bottom-up KB carry",
+              "prescription": "3 × 20m/side",
+              "tempo": "light, wrist stacked"
             }
           ]
         },
@@ -2568,17 +2628,17 @@
             },
             {
               "name": "Front squat",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 8",
               "tempo": "3s"
             },
             {
               "name": "Hip thrust",
-              "prescription": "3 × 8",
+              "prescription": "3 × 8 @ RPE 8",
               "tempo": "1s squeeze"
             },
             {
               "name": "Walking lunge",
-              "prescription": "3 × 8/leg",
+              "prescription": "3 × 8/leg @ RPE 7–8",
               "tempo": "controlled"
             },
             {
@@ -2592,6 +2652,11 @@
               "tempo": "short contact"
             },
             {
+              "name": "Copenhagen plank (long lever)",
+              "prescription": "3 × 20–30s/side",
+              "tempo": "foot on bench"
+            },
+            {
               "name": "Core (Pallof / carry)",
               "prescription": "3 × 10",
               "tempo": "—"
@@ -2603,22 +2668,22 @@
           "exercises": [
             {
               "name": "Incline press",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 8",
               "tempo": "2s"
             },
             {
               "name": "Pull-up / row",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 8",
               "tempo": "2s"
             },
             {
               "name": "Landmine press",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Rear delt + carry",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "—"
             }
           ]
@@ -2627,13 +2692,13 @@
       "cardio": [
         {
           "name": "Zone 2",
-          "prescription": "35–45 min",
+          "prescription": "40–45 min",
           "tempo": "easy"
         },
         {
           "name": "Intervals",
-          "prescription": "20 min",
-          "tempo": "hard/easy"
+          "prescription": "5 × 3 min hard / 2 min easy",
+          "tempo": "RPE 8"
         }
       ]
     },
@@ -2660,12 +2725,12 @@
             },
             {
               "name": "Back squat",
-              "prescription": "4 × 5",
+              "prescription": "4 × 5 @ RPE 8",
               "tempo": "2s / 3 min"
             },
             {
               "name": "Romanian deadlift",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 8",
               "tempo": "2s / 2–3 min"
             },
             {
@@ -2675,12 +2740,12 @@
             },
             {
               "name": "Leg curl",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 8–9",
               "tempo": "2s"
             },
             {
               "name": "Weighted calf raise",
-              "prescription": "4 × 10",
+              "prescription": "4 × 10 @ RPE 8–9",
               "tempo": "2s"
             },
             {
@@ -2700,28 +2765,38 @@
             },
             {
               "name": "Flat DB / barbell bench",
-              "prescription": "4 × 5",
+              "prescription": "4 × 5 @ RPE 8",
               "tempo": "2s / 3 min"
             },
             {
               "name": "Neutral-grip DB shoulder press",
-              "prescription": "3 × 8",
+              "prescription": "3 × 8 @ RPE 7–8",
               "tempo": "2s · W17+"
             },
             {
               "name": "Weighted chin-up OR heavy row",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 8",
               "tempo": "2s / 2–3 min"
             },
             {
               "name": "Single-arm DB row",
-              "prescription": "3 × 8/side",
+              "prescription": "3 × 8/side @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Rear delt + arms",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "—"
+            },
+            {
+              "name": "Dead hang",
+              "prescription": "2 × 20–40s",
+              "tempo": "relaxed shoulders"
+            },
+            {
+              "name": "Bottom-up KB carry",
+              "prescription": "3 × 20m/side",
+              "tempo": "light, wrist stacked"
             }
           ]
         },
@@ -2735,17 +2810,17 @@
             },
             {
               "name": "Front squat",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 8",
               "tempo": "3s"
             },
             {
               "name": "Hip thrust",
-              "prescription": "3 × 8",
+              "prescription": "3 × 8 @ RPE 8",
               "tempo": "1s squeeze"
             },
             {
               "name": "Walking lunge",
-              "prescription": "3 × 8/leg",
+              "prescription": "3 × 8/leg @ RPE 7–8",
               "tempo": "controlled"
             },
             {
@@ -2759,6 +2834,11 @@
               "tempo": "short contact"
             },
             {
+              "name": "Copenhagen plank (long lever)",
+              "prescription": "3 × 20–30s/side",
+              "tempo": "foot on bench"
+            },
+            {
               "name": "Core (Pallof / carry)",
               "prescription": "3 × 10",
               "tempo": "—"
@@ -2770,22 +2850,22 @@
           "exercises": [
             {
               "name": "Incline press",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 8",
               "tempo": "2s"
             },
             {
               "name": "Pull-up / row",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 8",
               "tempo": "2s"
             },
             {
               "name": "Landmine press",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Rear delt + carry",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "—"
             }
           ]
@@ -2794,13 +2874,13 @@
       "cardio": [
         {
           "name": "Zone 2",
-          "prescription": "35–45 min",
+          "prescription": "40–45 min",
           "tempo": "easy"
         },
         {
           "name": "Intervals",
-          "prescription": "20 min",
-          "tempo": "hard/easy"
+          "prescription": "5 × 3 min hard / 2 min easy",
+          "tempo": "RPE 8"
         }
       ]
     },
@@ -2827,12 +2907,12 @@
             },
             {
               "name": "Back squat",
-              "prescription": "4 × 5",
+              "prescription": "4 × 5 @ RPE 8",
               "tempo": "2s / 3 min"
             },
             {
               "name": "Romanian deadlift",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 8",
               "tempo": "2s / 2–3 min"
             },
             {
@@ -2842,12 +2922,12 @@
             },
             {
               "name": "Leg curl",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 8–9",
               "tempo": "2s"
             },
             {
               "name": "Weighted calf raise",
-              "prescription": "4 × 10",
+              "prescription": "4 × 10 @ RPE 8–9",
               "tempo": "2s"
             },
             {
@@ -2867,28 +2947,38 @@
             },
             {
               "name": "Flat DB / barbell bench",
-              "prescription": "4 × 5",
+              "prescription": "4 × 5 @ RPE 8",
               "tempo": "2s / 3 min"
             },
             {
               "name": "Neutral-grip DB shoulder press",
-              "prescription": "3 × 8",
+              "prescription": "3 × 8 @ RPE 7–8",
               "tempo": "2s · W17+"
             },
             {
               "name": "Weighted chin-up OR heavy row",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 8",
               "tempo": "2s / 2–3 min"
             },
             {
               "name": "Single-arm DB row",
-              "prescription": "3 × 8/side",
+              "prescription": "3 × 8/side @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Rear delt + arms",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "—"
+            },
+            {
+              "name": "Dead hang",
+              "prescription": "2 × 20–40s",
+              "tempo": "relaxed shoulders"
+            },
+            {
+              "name": "Bottom-up KB carry",
+              "prescription": "3 × 20m/side",
+              "tempo": "light, wrist stacked"
             }
           ]
         },
@@ -2902,17 +2992,17 @@
             },
             {
               "name": "Front squat",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 8",
               "tempo": "3s"
             },
             {
               "name": "Hip thrust",
-              "prescription": "3 × 8",
+              "prescription": "3 × 8 @ RPE 8",
               "tempo": "1s squeeze"
             },
             {
               "name": "Walking lunge",
-              "prescription": "3 × 8/leg",
+              "prescription": "3 × 8/leg @ RPE 7–8",
               "tempo": "controlled"
             },
             {
@@ -2926,6 +3016,11 @@
               "tempo": "short contact"
             },
             {
+              "name": "Copenhagen plank (long lever)",
+              "prescription": "3 × 20–30s/side",
+              "tempo": "foot on bench"
+            },
+            {
               "name": "Core (Pallof / carry)",
               "prescription": "3 × 10",
               "tempo": "—"
@@ -2937,22 +3032,22 @@
           "exercises": [
             {
               "name": "Incline press",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 8",
               "tempo": "2s"
             },
             {
               "name": "Pull-up / row",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 8",
               "tempo": "2s"
             },
             {
               "name": "Landmine press",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Rear delt + carry",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "—"
             }
           ]
@@ -2961,13 +3056,13 @@
       "cardio": [
         {
           "name": "Zone 2",
-          "prescription": "35–45 min",
+          "prescription": "40–45 min",
           "tempo": "easy"
         },
         {
           "name": "Intervals",
-          "prescription": "20 min",
-          "tempo": "hard/easy"
+          "prescription": "5 × 3 min hard / 2 min easy",
+          "tempo": "RPE 8"
         }
       ]
     },
@@ -2994,12 +3089,12 @@
             },
             {
               "name": "Back squat",
-              "prescription": "4 × 5",
+              "prescription": "4 × 5 @ RPE 8",
               "tempo": "2s / 3 min"
             },
             {
               "name": "Romanian deadlift",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 8",
               "tempo": "2s / 2–3 min"
             },
             {
@@ -3009,12 +3104,12 @@
             },
             {
               "name": "Leg curl",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 8–9",
               "tempo": "2s"
             },
             {
               "name": "Weighted calf raise",
-              "prescription": "4 × 10",
+              "prescription": "4 × 10 @ RPE 8–9",
               "tempo": "2s"
             },
             {
@@ -3034,28 +3129,38 @@
             },
             {
               "name": "Flat DB / barbell bench",
-              "prescription": "4 × 5",
+              "prescription": "4 × 5 @ RPE 8",
               "tempo": "2s / 3 min"
             },
             {
               "name": "Neutral-grip DB shoulder press",
-              "prescription": "3 × 8",
+              "prescription": "3 × 8 @ RPE 7–8",
               "tempo": "2s · W17+"
             },
             {
               "name": "Weighted chin-up OR heavy row",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 8",
               "tempo": "2s / 2–3 min"
             },
             {
               "name": "Single-arm DB row",
-              "prescription": "3 × 8/side",
+              "prescription": "3 × 8/side @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Rear delt + arms",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "—"
+            },
+            {
+              "name": "Dead hang",
+              "prescription": "2 × 20–40s",
+              "tempo": "relaxed shoulders"
+            },
+            {
+              "name": "Bottom-up KB carry",
+              "prescription": "3 × 20m/side",
+              "tempo": "light, wrist stacked"
             }
           ]
         },
@@ -3069,17 +3174,17 @@
             },
             {
               "name": "Front squat",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 8",
               "tempo": "3s"
             },
             {
               "name": "Hip thrust",
-              "prescription": "3 × 8",
+              "prescription": "3 × 8 @ RPE 8",
               "tempo": "1s squeeze"
             },
             {
               "name": "Walking lunge",
-              "prescription": "3 × 8/leg",
+              "prescription": "3 × 8/leg @ RPE 7–8",
               "tempo": "controlled"
             },
             {
@@ -3093,6 +3198,11 @@
               "tempo": "short contact"
             },
             {
+              "name": "Copenhagen raise",
+              "prescription": "3 × 6–8/side",
+              "tempo": "slow"
+            },
+            {
               "name": "Core (Pallof / carry)",
               "prescription": "3 × 10",
               "tempo": "—"
@@ -3104,22 +3214,22 @@
           "exercises": [
             {
               "name": "Incline press",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 8",
               "tempo": "2s"
             },
             {
               "name": "Pull-up / row",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 8",
               "tempo": "2s"
             },
             {
               "name": "Landmine press",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Rear delt + carry",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "—"
             }
           ]
@@ -3128,13 +3238,13 @@
       "cardio": [
         {
           "name": "Zone 2",
-          "prescription": "35–45 min",
+          "prescription": "40–45 min",
           "tempo": "easy"
         },
         {
           "name": "Intervals",
-          "prescription": "20 min",
-          "tempo": "hard/easy"
+          "prescription": "5 × 3 min hard / 2 min easy",
+          "tempo": "RPE 8"
         }
       ]
     },
@@ -3161,12 +3271,12 @@
             },
             {
               "name": "Back squat",
-              "prescription": "4 × 5",
+              "prescription": "4 × 5 @ RPE 8",
               "tempo": "2s / 3 min"
             },
             {
               "name": "Romanian deadlift",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 8",
               "tempo": "2s / 2–3 min"
             },
             {
@@ -3176,12 +3286,12 @@
             },
             {
               "name": "Leg curl",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 8–9",
               "tempo": "2s"
             },
             {
               "name": "Weighted calf raise",
-              "prescription": "4 × 10",
+              "prescription": "4 × 10 @ RPE 8–9",
               "tempo": "2s"
             },
             {
@@ -3201,28 +3311,38 @@
             },
             {
               "name": "Flat DB / barbell bench",
-              "prescription": "4 × 5",
+              "prescription": "4 × 5 @ RPE 8",
               "tempo": "2s / 3 min"
             },
             {
               "name": "Neutral-grip DB shoulder press",
-              "prescription": "3 × 8",
+              "prescription": "3 × 8 @ RPE 7–8",
               "tempo": "2s · W17+"
             },
             {
               "name": "Weighted chin-up OR heavy row",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 8",
               "tempo": "2s / 2–3 min"
             },
             {
               "name": "Single-arm DB row",
-              "prescription": "3 × 8/side",
+              "prescription": "3 × 8/side @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Rear delt + arms",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "—"
+            },
+            {
+              "name": "Dead hang",
+              "prescription": "2 × 20–40s",
+              "tempo": "relaxed shoulders"
+            },
+            {
+              "name": "Bottom-up KB carry",
+              "prescription": "3 × 20m/side",
+              "tempo": "light, wrist stacked"
             }
           ]
         },
@@ -3236,17 +3356,17 @@
             },
             {
               "name": "Front squat",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 8",
               "tempo": "3s"
             },
             {
               "name": "Hip thrust",
-              "prescription": "3 × 8",
+              "prescription": "3 × 8 @ RPE 8",
               "tempo": "1s squeeze"
             },
             {
               "name": "Walking lunge",
-              "prescription": "3 × 8/leg",
+              "prescription": "3 × 8/leg @ RPE 7–8",
               "tempo": "controlled"
             },
             {
@@ -3260,6 +3380,11 @@
               "tempo": "short contact"
             },
             {
+              "name": "Copenhagen raise",
+              "prescription": "3 × 6–8/side",
+              "tempo": "slow"
+            },
+            {
               "name": "Core (Pallof / carry)",
               "prescription": "3 × 10",
               "tempo": "—"
@@ -3271,22 +3396,22 @@
           "exercises": [
             {
               "name": "Incline press",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 8",
               "tempo": "2s"
             },
             {
               "name": "Pull-up / row",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 8",
               "tempo": "2s"
             },
             {
               "name": "Landmine press",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Rear delt + carry",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "—"
             }
           ]
@@ -3295,13 +3420,13 @@
       "cardio": [
         {
           "name": "Zone 2",
-          "prescription": "35–45 min",
+          "prescription": "40–45 min",
           "tempo": "easy"
         },
         {
           "name": "Intervals",
-          "prescription": "20 min",
-          "tempo": "hard/easy"
+          "prescription": "5 × 3 min hard / 2 min easy",
+          "tempo": "RPE 8"
         }
       ]
     },
@@ -3328,12 +3453,12 @@
             },
             {
               "name": "Back squat",
-              "prescription": "4 × 5",
+              "prescription": "4 × 5 @ RPE 8",
               "tempo": "2s / 3 min"
             },
             {
               "name": "Romanian deadlift",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 8",
               "tempo": "2s / 2–3 min"
             },
             {
@@ -3343,12 +3468,12 @@
             },
             {
               "name": "Leg curl",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 8–9",
               "tempo": "2s"
             },
             {
               "name": "Weighted calf raise",
-              "prescription": "4 × 10",
+              "prescription": "4 × 10 @ RPE 8–9",
               "tempo": "2s"
             },
             {
@@ -3368,28 +3493,38 @@
             },
             {
               "name": "Flat DB / barbell bench",
-              "prescription": "4 × 5",
+              "prescription": "4 × 5 @ RPE 8",
               "tempo": "2s / 3 min"
             },
             {
               "name": "Neutral-grip DB shoulder press",
-              "prescription": "3 × 8",
+              "prescription": "3 × 8 @ RPE 7–8",
               "tempo": "2s · W17+"
             },
             {
               "name": "Weighted chin-up OR heavy row",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 8",
               "tempo": "2s / 2–3 min"
             },
             {
               "name": "Single-arm DB row",
-              "prescription": "3 × 8/side",
+              "prescription": "3 × 8/side @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Rear delt + arms",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "—"
+            },
+            {
+              "name": "Dead hang",
+              "prescription": "2 × 20–40s",
+              "tempo": "relaxed shoulders"
+            },
+            {
+              "name": "Bottom-up KB carry",
+              "prescription": "3 × 20m/side",
+              "tempo": "light, wrist stacked"
             }
           ]
         },
@@ -3403,17 +3538,17 @@
             },
             {
               "name": "Front squat",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 8",
               "tempo": "3s"
             },
             {
               "name": "Hip thrust",
-              "prescription": "3 × 8",
+              "prescription": "3 × 8 @ RPE 8",
               "tempo": "1s squeeze"
             },
             {
               "name": "Walking lunge",
-              "prescription": "3 × 8/leg",
+              "prescription": "3 × 8/leg @ RPE 7–8",
               "tempo": "controlled"
             },
             {
@@ -3427,6 +3562,11 @@
               "tempo": "short contact"
             },
             {
+              "name": "Copenhagen raise",
+              "prescription": "3 × 6–8/side",
+              "tempo": "slow"
+            },
+            {
               "name": "Core (Pallof / carry)",
               "prescription": "3 × 10",
               "tempo": "—"
@@ -3438,22 +3578,22 @@
           "exercises": [
             {
               "name": "Incline press",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 8",
               "tempo": "2s"
             },
             {
               "name": "Pull-up / row",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 8",
               "tempo": "2s"
             },
             {
               "name": "Landmine press",
-              "prescription": "3 × 10",
+              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Rear delt + carry",
-              "prescription": "3 × 12",
+              "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "—"
             }
           ]
@@ -3462,13 +3602,13 @@
       "cardio": [
         {
           "name": "Zone 2",
-          "prescription": "35–45 min",
+          "prescription": "40–45 min",
           "tempo": "easy"
         },
         {
           "name": "Intervals",
-          "prescription": "20 min",
-          "tempo": "hard/easy"
+          "prescription": "5 × 3 min hard / 2 min easy",
+          "tempo": "RPE 8"
         }
       ]
     },
@@ -3629,13 +3769,13 @@
       "cardio": [
         {
           "name": "Zone 2",
-          "prescription": "35–45 min",
+          "prescription": "40–45 min",
           "tempo": "easy"
         },
         {
           "name": "Intervals",
-          "prescription": "20 min",
-          "tempo": "hard/easy"
+          "prescription": "5 × 3 min hard / 2 min easy",
+          "tempo": "RPE 8"
         }
       ]
     },
@@ -3714,7 +3854,7 @@
       "week": 24,
       "dates": "28 Dec – 03 Jan",
       "phase": 4,
-      "focus": "Power intro: KB swings + hops. Box jumps ONLY if tendon's happy.",
+      "focus": "Power intro: hops + swings + ski legs. Box jumps ONLY if the tendon is happy (24h rule).",
       "deload": false,
       "christmas": false,
       "sessions": [
@@ -3738,23 +3878,23 @@
             },
             {
               "name": "Kettlebell swing",
-              "prescription": "4 × 10",
+              "prescription": "4 × 10 @ RPE 7",
               "tempo": "explosive hip"
             },
             {
               "name": "Back squat (maintain)",
-              "prescription": "3 × 5",
+              "prescription": "3 × 5 @ RPE 7",
               "tempo": "moderate"
             },
             {
               "name": "RDL + calf",
-              "prescription": "3 × 8",
+              "prescription": "3 × 8 @ RPE 7",
               "tempo": "—"
             }
           ]
         },
         {
-          "label": "S2 · Upper + Boxing Fitness",
+          "label": "S2 · Upper (maintain) + Throws",
           "exercises": [
             {
               "name": "Med-ball chest/rotational throw",
@@ -3763,12 +3903,12 @@
             },
             {
               "name": "Bench / incline press (maintain)",
-              "prescription": "3 × 6",
+              "prescription": "3 × 6 @ RPE 7",
               "tempo": "moderate"
             },
             {
               "name": "Row / pull-up (maintain)",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 7–8",
               "tempo": "—"
             },
             {
@@ -3777,29 +3917,39 @@
               "tempo": "—"
             },
             {
-              "name": "Shadow boxing (light)",
-              "prescription": "3 × 2 min",
-              "tempo": "technique"
+              "name": "Dead hang",
+              "prescription": "2 × 20–30s",
+              "tempo": "relaxed shoulders"
             }
           ]
         },
         {
-          "label": "S3 · Conditioning / Boxing Base",
+          "label": "S3 · Ski Legs + Conditioning",
           "exercises": [
             {
+              "name": "Wall-sit intervals",
+              "prescription": "3 × 45s",
+              "tempo": "quad burn OK, knee pain ≤3/10"
+            },
+            {
+              "name": "Step-down (eccentric)",
+              "prescription": "3 × 8/leg",
+              "tempo": "3s lower"
+            },
+            {
+              "name": "Skater jump (small, stick landing)",
+              "prescription": "3 × 5/side",
+              "tempo": "quiet landings"
+            },
+            {
               "name": "Skipping",
-              "prescription": "5 × 2 min",
-              "tempo": "—"
+              "prescription": "4 × 2 min",
+              "tempo": "light"
             },
             {
-              "name": "Footwork ladder / drills",
-              "prescription": "10 min",
-              "tempo": "—"
-            },
-            {
-              "name": "Circuit: KB swing / step-up / carry / bike",
-              "prescription": "3–4 rounds",
-              "tempo": "—"
+              "name": "Tempo runs",
+              "prescription": "6 × 30s stride / 90s walk",
+              "tempo": "~80% effort, smooth"
             }
           ]
         },
@@ -3807,7 +3957,7 @@
           "label": "S4 · (optional 4th) Zone-2 cardio",
           "exercises": [
             {
-              "name": "Easy bike / walk / stairs",
+              "name": "Easy bike / walk / ruck / stairs",
               "prescription": "30–40 min",
               "tempo": "Zone 2"
             }
@@ -3820,7 +3970,7 @@
       "week": 25,
       "dates": "04 Jan – 10 Jan",
       "phase": 4,
-      "focus": "Med-ball throws IF shoulder signed off. Progress jumps by 24h rule.",
+      "focus": "Med-ball throws start IF the shoulder's signed off. Progress jumps by the 24h rule.",
       "deload": false,
       "christmas": false,
       "sessions": [
@@ -3834,47 +3984,47 @@
             },
             {
               "name": "Ankle hops / pogos",
-              "prescription": "3 × 10",
+              "prescription": "3 × 12",
               "tempo": "short contact"
             },
             {
               "name": "Box jump (IF tendon happy)",
-              "prescription": "4 × 3",
+              "prescription": "5 × 3",
               "tempo": "land soft, step down"
             },
             {
               "name": "Kettlebell swing",
-              "prescription": "4 × 10",
+              "prescription": "4 × 10 @ RPE 7",
               "tempo": "explosive hip"
             },
             {
               "name": "Back squat (maintain)",
-              "prescription": "3 × 5",
+              "prescription": "3 × 5 @ RPE 7",
               "tempo": "moderate"
             },
             {
               "name": "RDL + calf",
-              "prescription": "3 × 8",
+              "prescription": "3 × 8 @ RPE 7",
               "tempo": "—"
             }
           ]
         },
         {
-          "label": "S2 · Upper + Boxing Fitness",
+          "label": "S2 · Upper (maintain) + Throws",
           "exercises": [
             {
               "name": "Med-ball chest/rotational throw",
               "prescription": "4 × 5",
-              "tempo": "explosive · W25+"
+              "tempo": "explosive"
             },
             {
               "name": "Bench / incline press (maintain)",
-              "prescription": "3 × 6",
+              "prescription": "3 × 6 @ RPE 7",
               "tempo": "moderate"
             },
             {
               "name": "Row / pull-up (maintain)",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 7–8",
               "tempo": "—"
             },
             {
@@ -3883,29 +4033,39 @@
               "tempo": "—"
             },
             {
-              "name": "Shadow boxing (light)",
-              "prescription": "3 × 2 min",
-              "tempo": "technique"
+              "name": "Dead hang",
+              "prescription": "2 × 20–30s",
+              "tempo": "relaxed shoulders"
             }
           ]
         },
         {
-          "label": "S3 · Conditioning / Boxing Base",
+          "label": "S3 · Ski Legs + Conditioning",
           "exercises": [
             {
+              "name": "Wall-sit intervals",
+              "prescription": "4 × 45s",
+              "tempo": "quad burn OK, knee pain ≤3/10"
+            },
+            {
+              "name": "Step-down (eccentric)",
+              "prescription": "3 × 8/leg",
+              "tempo": "3s lower"
+            },
+            {
+              "name": "Skater jump (small, stick landing)",
+              "prescription": "3 × 6/side",
+              "tempo": "quiet landings"
+            },
+            {
               "name": "Skipping",
-              "prescription": "5 × 2 min",
-              "tempo": "—"
+              "prescription": "4 × 2 min",
+              "tempo": "light"
             },
             {
-              "name": "Footwork ladder / drills",
-              "prescription": "10 min",
-              "tempo": "—"
-            },
-            {
-              "name": "Circuit: KB swing / step-up / carry / bike",
-              "prescription": "3–4 rounds",
-              "tempo": "—"
+              "name": "Tempo runs",
+              "prescription": "6 × 30s stride / 90s walk",
+              "tempo": "~80% effort, smooth"
             }
           ]
         },
@@ -3913,7 +4073,7 @@
           "label": "S4 · (optional 4th) Zone-2 cardio",
           "exercises": [
             {
-              "name": "Easy bike / walk / stairs",
+              "name": "Easy bike / walk / ruck / stairs",
               "prescription": "30–40 min",
               "tempo": "Zone 2"
             }
@@ -3926,7 +4086,7 @@
       "week": 26,
       "dates": "11 Jan – 17 Jan",
       "phase": 4,
-      "focus": "Boxing conditioning: skip, footwork, shadow (no bag).",
+      "focus": "Build the bounce: bigger laterals, longer holds. Sharp landings, quiet knees.",
       "deload": false,
       "christmas": false,
       "sessions": [
@@ -3940,47 +4100,47 @@
             },
             {
               "name": "Ankle hops / pogos",
-              "prescription": "3 × 10",
+              "prescription": "3 × 15",
               "tempo": "short contact"
             },
             {
               "name": "Box jump (IF tendon happy)",
-              "prescription": "4 × 3",
+              "prescription": "5 × 3",
               "tempo": "land soft, step down"
             },
             {
               "name": "Kettlebell swing",
-              "prescription": "4 × 10",
+              "prescription": "4 × 10 @ RPE 7",
               "tempo": "explosive hip"
             },
             {
               "name": "Back squat (maintain)",
-              "prescription": "3 × 5",
+              "prescription": "3 × 5 @ RPE 7",
               "tempo": "moderate"
             },
             {
               "name": "RDL + calf",
-              "prescription": "3 × 8",
+              "prescription": "3 × 8 @ RPE 7",
               "tempo": "—"
             }
           ]
         },
         {
-          "label": "S2 · Upper + Boxing Fitness",
+          "label": "S2 · Upper (maintain) + Throws",
           "exercises": [
             {
               "name": "Med-ball chest/rotational throw",
               "prescription": "4 × 5",
-              "tempo": "explosive · W25+"
+              "tempo": "explosive"
             },
             {
               "name": "Bench / incline press (maintain)",
-              "prescription": "3 × 6",
+              "prescription": "3 × 6 @ RPE 7",
               "tempo": "moderate"
             },
             {
               "name": "Row / pull-up (maintain)",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 7–8",
               "tempo": "—"
             },
             {
@@ -3989,29 +4149,39 @@
               "tempo": "—"
             },
             {
-              "name": "Shadow boxing (light)",
-              "prescription": "3 × 2 min",
-              "tempo": "technique"
+              "name": "Dead hang",
+              "prescription": "2 × 20–30s",
+              "tempo": "relaxed shoulders"
             }
           ]
         },
         {
-          "label": "S3 · Conditioning / Boxing Base",
+          "label": "S3 · Ski Legs + Conditioning",
           "exercises": [
             {
+              "name": "Wall-sit intervals",
+              "prescription": "4 × 60s",
+              "tempo": "quad burn OK, knee pain ≤3/10"
+            },
+            {
+              "name": "Step-down (eccentric)",
+              "prescription": "3 × 8/leg",
+              "tempo": "3s lower"
+            },
+            {
+              "name": "Lateral bound (stick 2s)",
+              "prescription": "3 × 5/side",
+              "tempo": "quiet landings"
+            },
+            {
               "name": "Skipping",
-              "prescription": "5 × 2 min",
-              "tempo": "—"
+              "prescription": "4 × 2 min",
+              "tempo": "light"
             },
             {
-              "name": "Footwork ladder / drills",
-              "prescription": "10 min",
-              "tempo": "—"
-            },
-            {
-              "name": "Circuit: KB swing / step-up / carry / bike",
-              "prescription": "3–4 rounds",
-              "tempo": "—"
+              "name": "Tempo runs",
+              "prescription": "8 × 30s stride / 90s walk",
+              "tempo": "~80% effort, smooth"
             }
           ]
         },
@@ -4019,7 +4189,7 @@
           "label": "S4 · (optional 4th) Zone-2 cardio",
           "exercises": [
             {
-              "name": "Easy bike / walk / stairs",
+              "name": "Easy bike / walk / ruck / stairs",
               "prescription": "30–40 min",
               "tempo": "Zone 2"
             }
@@ -4032,7 +4202,7 @@
       "week": 27,
       "dates": "18 Jan – 24 Jan",
       "phase": 4,
-      "focus": "Blend strength + power + boxing fitness. Sharp, not fried.",
+      "focus": "Peak week. Strength + power + engine together. Sharp, not fried.",
       "deload": false,
       "christmas": false,
       "sessions": [
@@ -4046,47 +4216,52 @@
             },
             {
               "name": "Ankle hops / pogos",
-              "prescription": "3 × 10",
+              "prescription": "3 × 15",
               "tempo": "short contact"
             },
             {
               "name": "Box jump (IF tendon happy)",
-              "prescription": "4 × 3",
+              "prescription": "5 × 3",
               "tempo": "land soft, step down"
             },
             {
+              "name": "Depth drop landing (low box, IF tendon happy)",
+              "prescription": "3 × 3",
+              "tempo": "absorb, stick"
+            },
+            {
               "name": "Kettlebell swing",
-              "prescription": "4 × 10",
+              "prescription": "4 × 10 @ RPE 7",
               "tempo": "explosive hip"
             },
             {
               "name": "Back squat (maintain)",
-              "prescription": "3 × 5",
+              "prescription": "3 × 5 @ RPE 7",
               "tempo": "moderate"
             },
             {
               "name": "RDL + calf",
-              "prescription": "3 × 8",
+              "prescription": "3 × 8 @ RPE 7",
               "tempo": "—"
             }
           ]
         },
         {
-          "label": "S2 · Upper + Boxing Fitness",
+          "label": "S2 · Upper (maintain) + Throws",
           "exercises": [
             {
               "name": "Med-ball chest/rotational throw",
               "prescription": "4 × 5",
-              "tempo": "explosive · W25+"
+              "tempo": "explosive"
             },
             {
               "name": "Bench / incline press (maintain)",
-              "prescription": "3 × 6",
+              "prescription": "3 × 6 @ RPE 7",
               "tempo": "moderate"
             },
             {
               "name": "Row / pull-up (maintain)",
-              "prescription": "4 × 6",
+              "prescription": "4 × 6 @ RPE 7–8",
               "tempo": "—"
             },
             {
@@ -4095,29 +4270,39 @@
               "tempo": "—"
             },
             {
-              "name": "Shadow boxing (light)",
-              "prescription": "3 × 2 min",
-              "tempo": "technique"
+              "name": "Dead hang",
+              "prescription": "2 × 20–30s",
+              "tempo": "relaxed shoulders"
             }
           ]
         },
         {
-          "label": "S3 · Conditioning / Boxing Base",
+          "label": "S3 · Ski Legs + Conditioning",
           "exercises": [
             {
+              "name": "Wall-sit intervals",
+              "prescription": "3 × 75s",
+              "tempo": "quad burn OK, knee pain ≤3/10"
+            },
+            {
+              "name": "Step-down (eccentric)",
+              "prescription": "3 × 8/leg",
+              "tempo": "3s lower"
+            },
+            {
+              "name": "Skater bounds (continuous)",
+              "prescription": "3 × 6/side",
+              "tempo": "rhythm"
+            },
+            {
               "name": "Skipping",
-              "prescription": "5 × 2 min",
-              "tempo": "—"
+              "prescription": "4 × 2 min",
+              "tempo": "light"
             },
             {
-              "name": "Footwork ladder / drills",
-              "prescription": "10 min",
-              "tempo": "—"
-            },
-            {
-              "name": "Circuit: KB swing / step-up / carry / bike",
-              "prescription": "3–4 rounds",
-              "tempo": "—"
+              "name": "Intervals",
+              "prescription": "5 × 3 min hard / 2 min easy",
+              "tempo": "RPE 8"
             }
           ]
         },
@@ -4125,7 +4310,7 @@
           "label": "S4 · (optional 4th) Zone-2 cardio",
           "exercises": [
             {
-              "name": "Easy bike / walk / stairs",
+              "name": "Easy bike / walk / ruck / stairs",
               "prescription": "30–40 min",
               "tempo": "Zone 2"
             }
@@ -4138,12 +4323,12 @@
       "week": 28,
       "dates": "25 Jan – 31 Jan",
       "phase": 4,
-      "focus": "Taper slightly. Arrive at the holiday fit, leaner, pain-free.",
+      "focus": "Taper. Roughly −40% volume, same crispness. Arrive at the trip fit, leaner, pain-free.",
       "deload": false,
       "christmas": false,
       "sessions": [
         {
-          "label": "S1 · Power + Lower (tendon-gated)",
+          "label": "S1 · Power + Lower (taper)",
           "exercises": [
             {
               "name": "Pre-session primer",
@@ -4152,93 +4337,88 @@
             },
             {
               "name": "Ankle hops / pogos",
-              "prescription": "3 × 10",
+              "prescription": "2 × 10",
               "tempo": "short contact"
             },
             {
               "name": "Box jump (IF tendon happy)",
-              "prescription": "4 × 3",
+              "prescription": "3 × 3",
               "tempo": "land soft, step down"
             },
             {
               "name": "Kettlebell swing",
-              "prescription": "4 × 10",
-              "tempo": "explosive hip"
+              "prescription": "3 × 8 @ RPE 6–7",
+              "tempo": "crisp"
             },
             {
-              "name": "Back squat (maintain)",
-              "prescription": "3 × 5",
-              "tempo": "moderate"
-            },
-            {
-              "name": "RDL + calf",
-              "prescription": "3 × 8",
-              "tempo": "—"
+              "name": "Back squat",
+              "prescription": "2 × 5 @ RPE 6–7",
+              "tempo": "smooth"
             }
           ]
         },
         {
-          "label": "S2 · Upper + Boxing Fitness",
+          "label": "S2 · Upper (taper)",
           "exercises": [
             {
               "name": "Med-ball chest/rotational throw",
-              "prescription": "4 × 5",
-              "tempo": "explosive · W25+"
+              "prescription": "3 × 4",
+              "tempo": "explosive"
             },
             {
-              "name": "Bench / incline press (maintain)",
+              "name": "Bench / incline press",
+              "prescription": "2 × 6 @ RPE 6–7",
+              "tempo": "smooth"
+            },
+            {
+              "name": "Row / pull-up",
               "prescription": "3 × 6",
-              "tempo": "moderate"
-            },
-            {
-              "name": "Row / pull-up (maintain)",
-              "prescription": "4 × 6",
               "tempo": "—"
             },
             {
               "name": "Face pull + external rotation",
-              "prescription": "3 × 15",
+              "prescription": "2 × 15",
               "tempo": "—"
-            },
-            {
-              "name": "Shadow boxing (light)",
-              "prescription": "3 × 2 min",
-              "tempo": "technique"
             }
           ]
         },
         {
-          "label": "S3 · Conditioning / Boxing Base",
+          "label": "S3 · Ski Legs (light) + Easy Engine",
           "exercises": [
+            {
+              "name": "Wall-sit intervals",
+              "prescription": "2 × 45s",
+              "tempo": "easy"
+            },
             {
               "name": "Skipping",
-              "prescription": "5 × 2 min",
-              "tempo": "—"
+              "prescription": "3 × 2 min",
+              "tempo": "light"
             },
             {
-              "name": "Footwork ladder / drills",
-              "prescription": "10 min",
-              "tempo": "—"
-            },
-            {
-              "name": "Circuit: KB swing / step-up / carry / bike",
-              "prescription": "3–4 rounds",
-              "tempo": "—"
-            }
-          ]
-        },
-        {
-          "label": "S4 · (optional 4th) Zone-2 cardio",
-          "exercises": [
-            {
-              "name": "Easy bike / walk / stairs",
-              "prescription": "30–40 min",
+              "name": "Easy bike / walk / ruck",
+              "prescription": "20–30 min",
               "tempo": "Zone 2"
             }
           ]
         },
         {
-          "label": "End of program → holiday. Re-cut with me for post-holiday boxing + next block.",
+          "label": "S4 · (optional 4th) Full mobility flow + walk",
+          "exercises": [
+            {
+              "name": "Full mobility flow",
+              "prescription": "12–15 min",
+              "tempo": "—"
+            },
+            {
+              "name": "Easy walk",
+              "prescription": "20–30 min",
+              "tempo": "easy"
+            }
+          ]
+        },
+        {
+          "label": "End of program → holiday. Re-cut with me post-holiday for the next block.",
           "exercises": []
         }
       ],
@@ -4746,13 +4926,77 @@
       "Ballistic — only once shoulder signed off. Start light.",
       "Skip if not cleared"
     ],
-    "Shadow boxing (light)": [
-      "Footwork + form, NOT power. Eases the shoulder in.",
-      "Footwork only"
-    ],
     "Skipping": [
       "Footwork + engine + light plyo for the knee.",
       "Fast feet drills"
+    ],
+    "Copenhagen plank": [
+      "Side plank with top leg on a bench; squeeze the inside of the thigh. Groin armour for footy and knee offload.",
+      "Side plank + top-leg lift"
+    ],
+    "Copenhagen raise": [
+      "Long-lever Copenhagen, lower and lift the body with the inner thigh. Progress slowly.",
+      "Short-lever holds"
+    ],
+    "Ruck": [
+      "Loaded walk — pack with 8–15kg, brisk pace, nose-breathing. Quietly great tendon, engine and ski conditioning.",
+      "Unloaded hike"
+    ],
+    "Dead hang": [
+      "Passive hang from a bar. Grip, lats, gentle capsule stretch. Physio clearance overrides.",
+      "Band-assisted hang"
+    ],
+    "Bottom-up KB carry": [
+      "Kettlebell upside-down at shoulder height, walk tall. The best cuff-integration drill there is.",
+      "Suitcase carry"
+    ],
+    "Goblet squat (3s tempo)": [
+      "DB at chest, 3s down / 3s up, full pain-free depth — same tendon medicine as the leg press.",
+      "Wall sit"
+    ],
+    "Band pulldown / bent-over row": [
+      "Band anchored high, pull elbows to ribs; or hinge flat and row.",
+      "Single-arm DB row"
+    ],
+    "Doorframe row / band pulldown": [
+      "Feet forward, lean back holding the frame, row chest to hands.",
+      "Band pulldown"
+    ],
+    "Neutral DB press / push-up": [
+      "Palms facing, elbows ~45°; or a strict push-up.",
+      "Incline push-up"
+    ],
+    "Nordic curl (eccentric) / slider leg curl": [
+      "Anchor heels, lower slowly fighting gravity; or sliders under heels, curl in and out.",
+      "Glute bridge walkout"
+    ],
+    "Slider leg curl / Nordic": [
+      "Bridge up, slide heels away and back under control.",
+      "Single-leg hip hinge"
+    ],
+    "Front squat / heavy goblet squat": [
+      "Heaviest DB/KB you can hold at the chest, upright torso, 3s down.",
+      "Split squat"
+    ],
+    "Lying leg raise / dead bug (weighted)": [
+      "Low back pressed into the floor, slow lower, no arching.",
+      "Dead bug"
+    ],
+    "Band pulldown / pull-up": [
+      "Band anchored high, or strict pull-up if you have a bar.",
+      "Doorframe row"
+    ],
+    "Single-arm DB row": [
+      "One hand braced on a bench, flat back, row to the hip.",
+      "Chest-supported row"
+    ],
+    "Copenhagen plank (short lever)": [
+      "Side plank with top leg on a bench; squeeze the inside of the thigh. Groin armour for footy and knee offload.",
+      "Side plank + top-leg lift"
+    ],
+    "Copenhagen plank (long lever)": [
+      "Side plank with top leg on a bench; squeeze the inside of the thigh. Groin armour for footy and knee offload.",
+      "Side plank + top-leg lift"
     ]
   },
   "nutrition": {
@@ -4801,7 +5045,61 @@
       "Judge fat loss by weekly trend + waist + photos + whether lifts hold, not the daily scale.",
       "Alcohol = calories + blunted recovery; keep modest in a cut.",
       "Sleep 7–9h — a fat-loss variable, not a luxury.",
-      "Supplements (run past GP): creatine 5g/day, whey, vitamin D (Melbourne winter)."
+      "Supplements (run past GP): creatine 5g/day, whey, vitamin D (Melbourne winter).",
+      "Fibre 30–38g/day — fruit, veg, oats, legumes. Fullness + gut health in a deficit.",
+      "Creatine monohydrate 5g daily, any time. Cheap, safe, meaningful for strength and recomp."
+    ]
+  },
+  "homeSwaps": {
+    "Leg press OR goblet squat": "Goblet squat (3s tempo)",
+    "Lat pulldown (neutral/close)": "Band pulldown / bent-over row",
+    "Lat pulldown → assisted chin-up": "Doorframe row / band pulldown",
+    "Machine chest press / neutral DB press": "Neutral DB press / push-up",
+    "Seated leg curl": "Nordic curl (eccentric) / slider leg curl",
+    "Leg curl": "Slider leg curl / Nordic",
+    "Front squat OR hack squat": "Front squat / heavy goblet squat",
+    "Hanging knee raise / cable crunch": "Lying leg raise / dead bug (weighted)",
+    "Wide-ish lat pulldown": "Band pulldown / pull-up",
+    "Chest-supported row": "Single-arm DB row",
+    "Barbell / chest-supported row": "Single-arm DB row"
+  },
+  "cardioGuide": {
+    "intro": "Every cardio prescription in this plan is one of the types below. Same engine, different gears — the plan tells you which gear, this tells you what it should feel like.",
+    "types": [
+      {
+        "name": "Zone 2 (the base)",
+        "what": "Steady, conversational cardio. Roughly 60–70% of max heart rate (max ≈ 220 minus your age), or RPE 3–4/10.",
+        "feel": "You can speak full sentences and mostly nose-breathe. If you can't talk, you're going too hard — slow down. It should feel almost too easy.",
+        "why": "Builds the aerobic base: more mitochondria, better recovery between sets and between sessions, fat-burning engine. It's the foundation everything else sits on — most of your weekly cardio should live here.",
+        "how": "Incline walk, bike, stairs, easy row, ruck or hike. 25–45 min per the week's prescription. Any machine or the great outdoors — the mode doesn't matter, the effort does."
+      },
+      {
+        "name": "Intervals (the top end)",
+        "what": "Repeated hard efforts with easy recovery. Read '5 × 3 min hard / 2 min easy' as: 3 minutes hard, 2 minutes very easy, repeated 5 times (25 min of work).",
+        "feel": "Hard = RPE 8/10 — you could say a few words, not a sentence, and the last repeat should feel like genuine work. Easy = properly easy: slow spin or walk, let the heart rate come down.",
+        "why": "Raises the ceiling (VO2max) and your ability to repeat efforts — the fitness that matters for footy, skiing and life. One or two of these a week is plenty; more just steals recovery.",
+        "how": "Bike, stairmaster, rower or running once the knee is cleared. Warm up 5 min easy first, cool down 3–5 min after. If knee pain passes 3/10, switch to bike."
+      },
+      {
+        "name": "Tempo runs / strides",
+        "what": "Short smooth efforts at ~80%: e.g. '6 × 30s stride / 90s walk' = run smooth and tall for 30 seconds, walk 90 seconds, repeat 6 times.",
+        "feel": "Fast but relaxed — think 'quick feet, tall posture', never sprinting or straining. RPE 7. You finish each one feeling like you could have done more.",
+        "why": "Reintroduces running load gradually — tendon-friendly speed work and the bridge back to footy training.",
+        "how": "Grass or track ideally. Only appears in Phase 4, after the tendon has earned it. Obey the 24-hour rule: any next-morning knee pain above baseline → drop back to bike intervals."
+      },
+      {
+        "name": "Circuits (mixed conditioning)",
+        "what": "Rounds of simple movements back-to-back, e.g. KB swing / step-up / carry / bike, 3–4 rounds.",
+        "feel": "Steady grind, RPE 7 — breathing hard but moving well the whole time. It's conditioning, not a max-effort workout; don't let form rot to chase the clock.",
+        "why": "Whole-body work capacity when time is short — strength endurance and engine in one.",
+        "how": "45–60s per station or a fixed rep scheme, 60–90s rest between rounds. Scale load so the last round looks like the first."
+      }
+    ],
+    "rules": [
+      "Zone 2 is the default: when in doubt, go easier and longer.",
+      "Hard days hard, easy days easy — don't turn Zone 2 into a grey-zone grind.",
+      "Cardio never overrides the knee: pain >3/10 during, or worse next morning, means switch modes (bike beats stairs beats running) and regress.",
+      "Fasted or fed doesn't matter — consistency does."
     ]
   }
 }
