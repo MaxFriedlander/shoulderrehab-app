@@ -1,10 +1,14 @@
 {
   "name": "comeback-plan-tracker",
   "private": true,
-  "version": "1.0.0",
-  "description": "Offline-first PWA training tracker for the Comeback Plan. No build step — static files only.",
+  "version": "3.0.0",
+  "description": "Offline-first PWA training tracker for the Comeback Plan. No build step \u2014 static files only.",
   "type": "module",
   "scripts": {
-    "start": "python3 -m http.server 8080"
+    "start": "python3 -m http.server 8080",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vitest": "^3.2.0"
   }
 }

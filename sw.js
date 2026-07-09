@@ -20,6 +20,7 @@ const PRECACHE_URLS = [
   './js/toast.js',
   './js/patterns.js',
   './js/timer.js',
+  './js/plates.js',
   './js/views/home.js',
   './js/views/session.js',
   './js/views/progress.js',
@@ -27,6 +28,7 @@ const PRECACHE_URLS = [
   './js/views/nutrition.js',
   './js/views/backup.js',
   './js/views/whatsnew.js',
+  './js/views/more.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-512-maskable.png',
@@ -36,10 +38,16 @@ self.addEventListener('install', (event) => {
   // `cache: 'reload'` bypasses the browser's own HTTP cache for the
   // precache fetch, so a plain dev server without cache-control headers
   // can't cause us to precache an already-stale copy of a file.
+  //
+  // §E3: no skipWaiting here — a new version installs and then WAITS until
+  // the user accepts the in-app "Update ready" toast, which posts the
+  // skipWaiting message below. The app must never reload itself mid-session.
   const requests = PRECACHE_URLS.map((url) => new Request(url, { cache: 'reload' }));
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(requests)).then(() => self.skipWaiting())
-  );
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(requests)));
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data === 'skipWaiting') self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
@@ -51,23 +59,27 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Network-first: whenever you're online you always get the current file
-// (and the cache is refreshed for later), so app updates show up on the
-// very next reload instead of one reload behind. Only falls back to the
-// cached copy when the network request fails, which is what makes the
-// app still work with no connection at all.
+// §E3 stale-while-revalidate: respond from cache immediately when present
+// (instant app-shell loads), and fire a background fetch that refreshes the
+// cache for next time. Cache misses go to the network and get cached. A
+// changed sw.js still triggers the install/waiting/update-toast cycle above,
+// which is what actually ships new versions atomically.
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
   event.respondWith(
-    fetch(event.request, { cache: 'no-store' })
-      .then((networkResponse) => {
-        if (networkResponse && networkResponse.ok) {
-          const clone = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-        }
-        return networkResponse;
-      })
-      .catch(() => caches.match(event.request))
+    caches.match(event.request).then((cached) => {
+      const refresh = fetch(event.request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.ok) {
+            const clone = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return networkResponse;
+        })
+        .catch(() => cached);
+
+      return cached || refresh;
+    })
   );
 });

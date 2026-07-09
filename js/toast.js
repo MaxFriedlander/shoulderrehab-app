@@ -11,21 +11,27 @@ function ensureContainer() {
   return containerEl;
 }
 
-export function showToast(message, { type = 'info', duration = 4000 } = {}) {
-  if (typeof document === 'undefined') return;
+// sticky: never auto-dismisses (used for the update-ready prompt).
+// onClick: runs before dismissal when the toast is tapped.
+export function showToast(message, { type = 'info', duration = 4000, sticky = false, onClick = null } = {}) {
+  if (typeof document === 'undefined') return null;
   const container = ensureContainer();
   const el = document.createElement('div');
-  el.className = `toast ${type === 'error' ? 'toast-error' : ''}`;
+  el.className = `toast ${type === 'error' ? 'toast-error' : ''} ${sticky ? 'toast-sticky' : ''}`;
   el.setAttribute('role', 'status');
   el.textContent = message;
 
   const dismiss = () => {
-    clearTimeout(timer);
+    if (timer) clearTimeout(timer);
     el.classList.add('toast-leaving');
     setTimeout(() => el.remove(), 180);
   };
-  const timer = setTimeout(dismiss, duration);
-  el.addEventListener('click', dismiss);
+  const timer = sticky ? null : setTimeout(dismiss, duration);
+  el.addEventListener('click', () => {
+    if (onClick) onClick();
+    dismiss();
+  });
 
   container.appendChild(el);
+  return el;
 }

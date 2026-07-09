@@ -53,6 +53,38 @@ function updatePhaseAccent() {
   }
 }
 
+// §E2: keep the screen awake while a session view is mounted. Silent
+// failure is fine (unsupported browsers, low battery, etc.).
+let wakeLock = null;
+let onSessionRoute = false;
+
+async function acquireWakeLock() {
+  try {
+    wakeLock = await navigator.wakeLock?.request?.('screen');
+  } catch {
+    wakeLock = null;
+  }
+}
+
+function releaseWakeLock() {
+  try {
+    wakeLock?.release?.();
+  } catch {
+    // already released
+  }
+  wakeLock = null;
+}
+
+function syncWakeLock(path) {
+  onSessionRoute = path.startsWith('/session/');
+  if (onSessionRoute) acquireWakeLock(); else releaseWakeLock();
+}
+
+document.addEventListener('visibilitychange', () => {
+  // The OS drops wake locks on hide; re-acquire when we come back.
+  if (document.visibilityState === 'visible' && onSessionRoute) acquireWakeLock();
+});
+
 async function boot() {
   // Ask the browser to protect our origin's storage from eviction.
   // Fire-and-forget: a rejection just means we keep best-effort storage.
@@ -65,31 +97,51 @@ async function boot() {
     return;
   }
   initNav();
-  onNavigate(() => updatePhaseAccent());
+  onNavigate((path) => {
+    updatePhaseAccent();
+    syncWakeLock(path);
+  });
   updatePhaseAccent();
   startRouter();
 }
 
 boot();
 
-// Auto-update: once a newly-deployed service worker takes over, reload once
-// so you always land on the current version instead of needing to know to
-// manually reload twice. Skipped on a first-ever install (nothing stale to
-// fix yet), and debounced so it can only ever fire a single reload.
+// §E3: update flow. No more auto-reload — a new version waits until the
+// user opts in via a persistent toast, so the app never reloads itself
+// mid-workout. Tapping the toast tells the waiting worker to take over,
+// and only that user-initiated controllerchange triggers the reload.
 if ('serviceWorker' in navigator) {
-  let refreshing = false;
-  const hadController = !!navigator.serviceWorker.controller;
+  let userAcceptedUpdate = false;
 
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (!hadController || refreshing) return;
-    refreshing = true;
-    window.location.reload();
+    if (userAcceptedUpdate) window.location.reload();
   });
+
+  const offerUpdate = (reg) => {
+    showToast('Update ready — tap to refresh', {
+      sticky: true,
+      onClick: () => {
+        userAcceptedUpdate = true;
+        reg.waiting?.postMessage('skipWaiting');
+      },
+    });
+  };
 
   window.addEventListener('load', () => {
     navigator.serviceWorker
       .register('sw.js')
-      .then((reg) => reg.update().catch(() => {}))
+      .then((reg) => {
+        reg.update().catch(() => {});
+        if (reg.waiting && navigator.serviceWorker.controller) offerUpdate(reg);
+        reg.addEventListener('updatefound', () => {
+          const worker = reg.installing;
+          if (!worker) return;
+          worker.addEventListener('statechange', () => {
+            if (worker.state === 'installed' && navigator.serviceWorker.controller) offerUpdate(reg);
+          });
+        });
+      })
       .catch((err) => console.error('SW registration failed', err));
   });
 }
