@@ -8,7 +8,10 @@ import {
   getMobilityTicks,
   setMobilityTick,
   setLastOpenedWeek,
+  getDailyActivityMap,
+  currentStreakDays,
 } from '../store.js';
+import { formatDateISO } from '../utils.js';
 import { navigate } from '../router.js';
 
 export function computeCurrentWeek() {
@@ -279,6 +282,47 @@ function mobilitySection(week) {
   `;
 }
 
+// §C5 (v3) — GitHub-style daily activity grid for the last 12 weeks, with
+// the current streak above it. Display only; legacy undated ticks simply
+// don't appear here (the weekly strip below still counts them).
+function dailyActivitySection() {
+  const map = getDailyActivityMap();
+  const streak = currentStreakDays(map);
+  const today = todayLocal();
+  const todayISO = formatDateISO(today);
+
+  // Column start: Monday 11 weeks back from this week's Monday (12 columns).
+  const monday = new Date(today);
+  monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
+  const start = new Date(monday);
+  start.setDate(start.getDate() - 11 * 7);
+
+  let cells = '';
+  for (let col = 0; col < 12; col += 1) {
+    for (let row = 0; row < 7; row += 1) {
+      const d = new Date(start);
+      d.setDate(d.getDate() + col * 7 + row);
+      const iso = formatDateISO(d);
+      const future = d > today;
+      const cls = [
+        'daily-cell',
+        map[iso] ? 'daily-active' : '',
+        iso === todayISO ? 'daily-today' : '',
+        future ? 'daily-future' : '',
+      ].filter(Boolean).join(' ');
+      cells += `<span class="${cls}" title="${iso}"></span>`;
+    }
+  }
+
+  return `
+    <div class="daily-head">
+      <span class="streak-badge${streak > 0 ? '' : ' streak-zero'}"><svg class="streak-icon"><use href="#icon-flame"/></svg> ${streak}-day streak</span>
+      <span class="muted">Last 12 weeks</span>
+    </div>
+    <div class="daily-grid" aria-label="Daily activity, last 12 weeks">${cells}</div>
+  `;
+}
+
 // §1.3 — 28-cell adherence heatmap, grouped and tinted by phase.
 function glanceSection(activeWeek, currentWeek) {
   const plan = getPlan();
@@ -300,6 +344,7 @@ function glanceSection(activeWeek, currentWeek) {
   return `
     <section class="glance-section">
       <h2 class="section-title">The comeback at a glance</h2>
+      ${dailyActivitySection()}
       <div class="glance-grid">${cells}</div>
       <div class="glance-legend muted">solid = floor hit · dim = partial · outline = untouched</div>
     </section>

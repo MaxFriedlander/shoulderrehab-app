@@ -1328,6 +1328,47 @@ button, input {
 .focus-nav-btn:disabled { opacity: 0.35; }
 .focus-count { font-variant-numeric: tabular-nums; white-space: nowrap; }
 
+
+/* ---------- Daily activity heatmap + streak (§C5) ---------- */
+.daily-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.streak-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 800;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.streak-icon { width: 17px; height: 17px; color: #fb923c; }
+.streak-zero { color: var(--text-muted); }
+.streak-zero .streak-icon { color: var(--text-muted); }
+
+.daily-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, 1fr);
+  grid-template-columns: repeat(12, 1fr);
+  gap: 3px;
+  margin-bottom: 16px;
+}
+
+.daily-cell {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: var(--surface-2);
+}
+
+.daily-cell.daily-active { background: var(--accent); }
+.daily-cell.daily-today { outline: 1.5px solid var(--text); outline-offset: 1px; }
+.daily-cell.daily-future { background: none; border: 1px dashed var(--border); }
+
 /* ---------- Motion (§6) ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
