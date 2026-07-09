@@ -1,4 +1,4 @@
-import { getWeek, getExerciseCue } from '../planData.js';
+import { getWeek, getExerciseCue, getPlan } from '../planData.js';
 import { escapeHtml } from '../utils.js';
 import {
   getSessionLog,
@@ -8,20 +8,33 @@ import {
   setExerciseDone,
   setExerciseNotes,
   setSessionDone,
-  getMostRecentPreviousLog,
-  findPreviousExerciseLogs,
+  setSessionStartedAt,
+  getAllSessionLogs,
   addShoulderCheck,
   hasShoulderCheck,
+  addKneeCheck,
+  hasKneeCheck,
   getRestTimerSeconds,
   cycleRestTimerSeconds,
+  getRestOverride,
+  setRestOverride,
+  getSessionViewMode,
+  setSessionViewMode,
+  getEquipmentMode,
+  setEquipmentMode,
 } from '../store.js';
 import { navigate } from '../router.js';
 import { startRestTimer } from '../timer.js';
 import { sparklineSVG } from '../charts.js';
+import { formatPlates, warmupRamp, BAR_KG } from '../plates.js';
 
-// Set when the user has just marked a session complete this visit, so the
-// shoulder-check prompt appears once rather than on every future render.
-let pendingShoulderCheck = null;
+// Summary card state: set when the user marks the session complete this
+// visit, so it shows once rather than on every future render.
+let pendingSummary = null;
+
+// Focus-mode position, reset when a different session is opened.
+let focusIndex = 0;
+let focusSessionKey = null;
 
 export function render(container, params) {
   const week = parseInt(params.week, 10);
@@ -34,26 +47,100 @@ export function render(container, params) {
     return;
   }
 
+  const key = `${week}_${sessionIndex}`;
+  if (focusSessionKey !== key) {
+    focusSessionKey = key;
+    focusIndex = 0;
+  }
+
   renderSession(container, week, sessionIndex, session);
 }
 
-function exerciseProgress(week, sessionIndex, session) {
+// §C6: in home mode an exercise with a homeSwaps entry is displayed AND
+// LOGGED under the swap name — history, prefill and PR detection all track
+// home and gym as the distinct exercises they are.
+function displayedExercises(session) {
+  const swaps = getPlan().homeSwaps || {};
+  const home = getEquipmentMode() === 'home';
+  return session.exercises.map((def) => {
+    const swap = home ? swaps[def.name] : null;
+    return { def, name: swap || def.name, swapped: !!swap };
+  });
+}
+
+// §E5: one pass over all session logs builds {history, prev, baseline} for
+// every exercise in the session, instead of three separate walks each.
+function buildScan(names, week, sessionIndex) {
+  const map = new Map(names.map((n) => [n, { history: [], prev: null, baseline: null }]));
+  for (const log of getAllSessionLogs()) {
+    const isBefore = log.week < week || (log.week === week && log.sessionIndex < sessionIndex);
+    if (!isBefore || !log.exercises) continue;
+    for (const [name, entry] of map) {
+      const ex = log.exercises[name];
+      if (!ex || !ex.sets || !ex.sets.some((s) => s.weight !== '' || s.reps !== '')) continue;
+      entry.history.push({ week: log.week, sessionIndex: log.sessionIndex, sessionLabel: log.sessionLabel, exercise: ex });
+    }
+  }
+  for (const entry of map.values()) {
+    entry.history.sort((a, b) => (a.week - b.week) || (a.sessionIndex - b.sessionIndex));
+    entry.prev = entry.history.length ? entry.history[entry.history.length - 1] : null;
+    entry.baseline = entry.prev ? bestNumericSet(entry.prev.exercise.sets) : null;
+  }
+  return map;
+}
+
+function bestNumericSet(sets) {
+  let best = null;
+  for (const s of sets) {
+    const w = parseFloat(s.weight);
+    const r = parseFloat(s.reps);
+    if (Number.isNaN(w) || Number.isNaN(r)) continue;
+    if (!best || w > best.weight || (w === best.weight && r > best.reps)) best = { weight: w, reps: r };
+  }
+  return best;
+}
+
+// A set is a PR when it's strictly heavier at >= the reps of the previous
+// best set. Exported for unit tests.
+export function isPRSet(set, baseline) {
+  if (!baseline) return false;
+  const w = parseFloat(set.weight);
+  const r = parseFloat(set.reps);
+  if (Number.isNaN(w) || Number.isNaN(r)) return false;
+  return w > baseline.weight && r >= baseline.reps;
+}
+
+// §C9: barbell lifts get the plate calculator. Includes explicit barbell
+// mentions plus barbell-loaded patterns; excludes DB/KB/machine and
+// landmine variants. Exported for unit tests.
+const BARBELL_INCLUDE = /back squat|front squat|bench|deadlift|\brdl\b|hip thrust|back \/ front/i;
+const BARBELL_EXCLUDE = /\bdb\b|dumbbell|kettlebell|\bkb\b|machine|landmine/i;
+
+export function isBarbellLift(name) {
+  if (/barbell/i.test(name)) return true;
+  return BARBELL_INCLUDE.test(name) && !BARBELL_EXCLUDE.test(name);
+}
+
+function exerciseProgress(week, sessionIndex, exs) {
   const log = getSessionLog(week, sessionIndex);
   if (!log) return 0;
   let done = 0;
-  for (const ex of session.exercises) {
-    if (log.exercises[ex.name] && log.exercises[ex.name].done) done += 1;
+  for (const e of exs) {
+    if (log.exercises[e.name] && log.exercises[e.name].done) done += 1;
   }
   return done;
 }
 
 function renderSession(container, week, sessionIndex, session) {
+  const mode = getSessionViewMode();
+  const exs = displayedExercises(session);
+  const scan = buildScan(exs.map((e) => e.name), week, sessionIndex);
   const log = getSessionLog(week, sessionIndex);
   const sessionDone = !!(log && log.done);
-  const doneEx = exerciseProgress(week, sessionIndex, session);
-  const totalEx = session.exercises.length;
-  const checkKey = `${week}_${sessionIndex}`;
-  const showShoulderPrompt = pendingShoulderCheck === checkKey && !hasShoulderCheck(week, sessionIndex);
+  const doneEx = exerciseProgress(week, sessionIndex, exs);
+  const totalEx = exs.length;
+  const key = `${week}_${sessionIndex}`;
+  const equipment = getEquipmentMode();
 
   container.innerHTML = `
     <div class="session-header">
@@ -63,127 +150,200 @@ function renderSession(container, week, sessionIndex, session) {
         <div class="session-progress-fill" id="session-progress-fill" style="width:${totalEx ? (doneEx / totalEx) * 100 : 0}%"></div>
       </div>
       <div class="session-controls">
-        <label class="session-done-toggle ${sessionDone ? 'is-done' : ''}">
-          <input type="checkbox" id="session-done-checkbox" ${sessionDone ? 'checked' : ''} />
-          <span>${sessionDone ? 'Session complete ✅' : 'Mark session complete'}</span>
-        </label>
-        <button class="rest-config" id="rest-config" title="Rest timer duration">Rest ${getRestTimerSeconds()}s</button>
+        <div class="segmented view-mode-toggle" id="view-mode-toggle">
+          <button class="segment ${mode === 'list' ? 'active' : ''}" data-view-mode="list">List</button>
+          <button class="segment ${mode === 'focus' ? 'active' : ''}" data-view-mode="focus">Focus</button>
+        </div>
+        <button class="rest-config" id="rest-config" title="Rest timer default">Rest ${getRestTimerSeconds()}s</button>
+        <button class="equip-chip" id="equip-chip" title="Equipment mode">
+          <svg class="equip-icon"><use href="#${equipment === 'home' ? 'icon-home' : 'icon-dumbbell'}"/></svg>
+          ${equipment === 'home' ? 'Home' : 'Gym'}
+        </button>
       </div>
-      ${showShoulderPrompt ? shoulderPrompt() : ''}
+      <label class="session-done-toggle ${sessionDone ? 'is-done' : ''}">
+        <input type="checkbox" id="session-done-checkbox" ${sessionDone ? 'checked' : ''} />
+        <span>${sessionDone ? 'Session complete' : 'Mark session complete'}</span>
+        ${sessionDone ? '<svg class="done-icon"><use href="#icon-check"/></svg>' : ''}
+      </label>
+      ${pendingSummary && pendingSummary.key === key ? summaryCard(week, sessionIndex) : ''}
     </div>
-    <div class="exercise-list" id="exercise-list"></div>
+    ${mode === 'focus' ? focusBody(week, sessionIndex, session, exs, scan) : listBody(week, sessionIndex, exs, scan)}
   `;
+
+  wireHeader(container, week, sessionIndex, session, exs, scan);
+
+  if (mode === 'focus') {
+    wireFocus(container, week, sessionIndex, session, exs, scan);
+  } else {
+    container.querySelectorAll('.exercise-block').forEach((block) => {
+      wireExerciseBlock(block, week, sessionIndex, session, exs, scan, container);
+    });
+  }
+}
+
+function wireHeader(container, week, sessionIndex, session, exs, scan) {
+  const key = `${week}_${sessionIndex}`;
 
   container.querySelector('#back-to-week').addEventListener('click', () => navigate(`/home/${week}`));
 
-  container.querySelector('#session-done-checkbox').addEventListener('change', (e) => {
-    setSessionDone(week, sessionIndex, session.label, e.target.checked);
-    pendingShoulderCheck = e.target.checked && !hasShoulderCheck(week, sessionIndex) ? checkKey : null;
-    renderSession(container, week, sessionIndex, session);
+  container.querySelectorAll('[data-view-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setSessionViewMode(btn.getAttribute('data-view-mode'));
+      renderSession(container, week, sessionIndex, session);
+    });
   });
 
   container.querySelector('#rest-config').addEventListener('click', (e) => {
     e.target.textContent = `Rest ${cycleRestTimerSeconds()}s`;
   });
 
-  if (showShoulderPrompt) wireShoulderPrompt(container, week, sessionIndex);
+  container.querySelector('#equip-chip').addEventListener('click', () => {
+    setEquipmentMode(getEquipmentMode() === 'home' ? 'gym' : 'home');
+    renderSession(container, week, sessionIndex, session);
+  });
 
-  const list = container.querySelector('#exercise-list');
-  list.innerHTML = session.exercises.map((ex, i) => exerciseBlock(week, sessionIndex, session.label, ex, i)).join('');
-  list.querySelectorAll('.exercise-block').forEach((block) => wireExerciseBlock(block, week, sessionIndex, session, container));
+  container.querySelector('#session-done-checkbox').addEventListener('change', (e) => {
+    setSessionDone(week, sessionIndex, session.label, e.target.checked);
+    pendingSummary = e.target.checked ? computeSummary(week, sessionIndex, exs, scan) : null;
+    renderSession(container, week, sessionIndex, session);
+  });
+
+  if (pendingSummary && pendingSummary.key === key) wireSummary(container, week, sessionIndex, session);
 }
 
-// §2.3 — inline post-session pain check (non-blocking; skippable).
-function shoulderPrompt() {
+// --- §C3: session summary ---------------------------------------------------
+
+function computeSummary(week, sessionIndex, exs, scan) {
+  const log = getSessionLog(week, sessionIndex);
+  let volume = 0;
+  let setsDone = 0;
+  let numericSets = 0;
+  let prCount = 0;
+  for (const e of exs) {
+    const exLog = log && log.exercises[e.name];
+    if (!exLog) continue;
+    const baseline = scan.get(e.name).baseline;
+    for (const s of exLog.sets) {
+      const w = parseFloat(s.weight);
+      const r = parseFloat(s.reps);
+      if (!Number.isNaN(w) && !Number.isNaN(r)) {
+        volume += w * r;
+        numericSets += 1;
+      }
+      if (s.done) setsDone += 1;
+      if (isPRSet(s, baseline)) prCount += 1;
+    }
+  }
+  const duration = log && log.startedAt
+    ? Math.max(1, Math.round((Date.now() - Date.parse(log.startedAt)) / 60000))
+    : null;
+  return { key: `${week}_${sessionIndex}`, duration, volume: Math.round(volume), setsDone: setsDone || numericSets, prCount };
+}
+
+function summaryCard(week, sessionIndex) {
+  const s = pendingSummary;
+  const needShoulder = !hasShoulderCheck(week, sessionIndex);
+  const needKnee = !hasKneeCheck(week, sessionIndex);
   return `
-    <div class="shoulder-prompt" id="shoulder-prompt">
-      <div class="shoulder-prompt-title">Shoulder check — pain right now?</div>
-      <div class="shoulder-prompt-chips">
-        ${Array.from({ length: 11 }, (_, n) => `<button class="pain-chip" data-pain="${n}">${n}</button>`).join('')}
+    <div class="summary-card" id="summary-card">
+      <div class="summary-head">
+        <strong>Session complete 💪</strong>
+        <button class="text-btn" data-summary-dismiss aria-label="Dismiss summary">✕</button>
       </div>
-      <button class="text-btn shoulder-skip" data-pain-skip>Skip</button>
+      <div class="summary-stats">
+        ${s.duration != null ? `<div class="summary-stat"><span class="summary-num">${s.duration}</span><span class="summary-lbl">min</span></div>` : ''}
+        <div class="summary-stat"><span class="summary-num">${s.volume.toLocaleString()}</span><span class="summary-lbl">kg volume</span></div>
+        <div class="summary-stat"><span class="summary-num">${s.setsDone}</span><span class="summary-lbl">sets</span></div>
+        <div class="summary-stat"><span class="summary-num">${s.prCount}</span><span class="summary-lbl">PRs</span></div>
+      </div>
+      ${needShoulder ? painRow('shoulder', 'Shoulder — pain right now?') : ''}
+      ${needKnee ? painRow('knee', 'Knee — pain right now?') : ''}
     </div>
   `;
 }
 
-function wireShoulderPrompt(container, week, sessionIndex) {
-  const prompt = container.querySelector('#shoulder-prompt');
-  prompt.querySelectorAll('[data-pain]').forEach((btn) => {
+function painRow(kind, title) {
+  return `
+    <div class="pain-check-row" data-pain-row="${kind}">
+      <div class="shoulder-prompt-title">${escapeHtml(title)}</div>
+      <div class="shoulder-prompt-chips">
+        ${Array.from({ length: 11 }, (_, n) => `<button class="pain-chip" data-pain-kind="${kind}" data-pain="${n}">${n}</button>`).join('')}
+      </div>
+      <button class="text-btn shoulder-skip" data-pain-skip="${kind}">Skip</button>
+    </div>
+  `;
+}
+
+function wireSummary(container, week, sessionIndex, session) {
+  const card = container.querySelector('#summary-card');
+  if (!card) return;
+
+  card.querySelector('[data-summary-dismiss]').addEventListener('click', () => {
+    pendingSummary = null;
+    renderSession(container, week, sessionIndex, session);
+  });
+
+  card.querySelectorAll('[data-pain-kind]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      addShoulderCheck({
+      const kind = btn.getAttribute('data-pain-kind');
+      const entry = {
         date: new Date().toISOString().slice(0, 10),
         week,
         sessionIndex,
         pain: Number(btn.getAttribute('data-pain')),
-      });
-      pendingShoulderCheck = null;
-      prompt.innerHTML = `<div class="shoulder-prompt-title">Logged ✅ — see the trend in Progress.</div>`;
-      setTimeout(() => prompt.remove(), 2200);
+      };
+      if (kind === 'shoulder') addShoulderCheck(entry); else addKneeCheck(entry);
+      const row = card.querySelector(`[data-pain-row="${kind}"]`);
+      row.innerHTML = `<div class="shoulder-prompt-title">${kind === 'shoulder' ? 'Shoulder' : 'Knee'} logged ✓ — see the trend in Progress.</div>`;
     });
   });
-  prompt.querySelector('[data-pain-skip]').addEventListener('click', () => {
-    pendingShoulderCheck = null;
-    prompt.remove();
+
+  card.querySelectorAll('[data-pain-skip]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      card.querySelector(`[data-pain-row="${btn.getAttribute('data-pain-skip')}"]`).remove();
+    });
   });
 }
 
-// §2.1/§2.3 PR baseline: the heaviest set (tiebreak: more reps) from the most
-// recent previous log of this exercise. A set is a PR when it's strictly
-// heavier at >= that set's reps.
-function prBaseline(exerciseName, week, sessionIndex) {
-  const prev = getMostRecentPreviousLog(exerciseName, week, sessionIndex);
-  if (!prev) return null;
-  let best = null;
-  for (const s of prev.exercise.sets) {
-    const w = parseFloat(s.weight);
-    const r = parseFloat(s.reps);
-    if (Number.isNaN(w) || Number.isNaN(r)) continue;
-    if (!best || w > best.weight || (w === best.weight && r > best.reps)) best = { weight: w, reps: r };
-  }
-  return best;
+// --- List mode ---------------------------------------------------------------
+
+function listBody(week, sessionIndex, exs, scan) {
+  return `
+    <div class="exercise-list" id="exercise-list">
+      ${exs.map((e, i) => exerciseBlock(week, sessionIndex, e, i, scan)).join('')}
+    </div>
+  `;
 }
 
-function isPRSet(set, baseline) {
-  if (!baseline) return false;
-  const w = parseFloat(set.weight);
-  const r = parseFloat(set.reps);
-  if (Number.isNaN(w) || Number.isNaN(r)) return false;
-  return w > baseline.weight && r >= baseline.reps;
-}
-
-function exerciseBlock(week, sessionIndex, sessionLabel, exercise, exIndex) {
-  const cue = getExerciseCue(exercise.name);
-  const prevLog = getMostRecentPreviousLog(exercise.name, week, sessionIndex);
-  const baseline = prBaseline(exercise.name, week, sessionIndex);
+function exerciseBlock(week, sessionIndex, e, exIndex, scan) {
+  const cue = getExerciseCue(e.name) || getExerciseCue(e.def.name);
+  const { history, prev, baseline } = scan.get(e.name);
   const log = getSessionLog(week, sessionIndex);
-  const exLog = (log && log.exercises[exercise.name]) || { sets: [], done: false, notes: '' };
-  const history = findPreviousExerciseLogs(exercise.name, week, sessionIndex);
+  const exLog = (log && log.exercises[e.name]) || { sets: [], done: false, notes: '' };
 
   return `
-    <div class="exercise-block ${exLog.done ? 'ex-done' : ''}" data-ex-index="${exIndex}" data-ex-name="${escapeHtml(exercise.name)}">
+    <div class="exercise-block ${exLog.done ? 'ex-done' : ''}" data-ex-index="${exIndex}" data-ex-name="${escapeHtml(e.name)}">
       <div class="exercise-head">
         <button class="exercise-name-btn" data-detail-toggle>
-          ${escapeHtml(exercise.name)} <span class="info-dot">ⓘ</span>
+          ${escapeHtml(e.name)}${e.swapped ? ' <span class="badge badge-home">home</span>' : ''} <span class="info-dot">ⓘ</span>
         </button>
         <label class="ex-done-check">
           <input type="checkbox" data-ex-done="${exIndex}" ${exLog.done ? 'checked' : ''} aria-label="Exercise done" />
         </label>
       </div>
-      <div class="exercise-prescription">${escapeHtml(exercise.prescription)} <span class="muted">· ${escapeHtml(exercise.tempo)}</span></div>
+      <div class="exercise-prescription">${escapeHtml(e.def.prescription)} <span class="muted">· ${escapeHtml(e.def.tempo)}</span></div>
 
       <div class="exercise-detail hidden" data-detail-body>
-        ${cue ? `
-          <p><strong>Cue:</strong> ${escapeHtml(cue[0])}</p>
-          ${cue[1] && cue[1] !== '—' ? `<p><strong>Swap:</strong> ${escapeHtml(cue[1])}</p>` : ''}
-        ` : ''}
+        ${cueHtml(cue)}
+        <div class="detail-controls">
+          ${restOverrideControl(e.name)}
+          ${isBarbellLift(e.name) ? `<button class="pill-btn" data-plates-toggle>Plates</button>` : ''}
+        </div>
+        ${isBarbellLift(e.name) ? platesPanel(e.name, week, sessionIndex, baseline) : ''}
         ${historySection(history)}
       </div>
 
-      ${prevLog ? `<div class="prev-log">
-        <span class="prev-log-label">Last time (W${prevLog.week} ${escapeHtml(prevLog.sessionLabel.split('·')[0].trim())}):</span>
-        <span class="prev-log-sets">${formatSets(prevLog.exercise.sets)}</span>
-        <span class="prev-log-hint">Beat it 💪</span>
-      </div>` : ''}
+      ${prevLogHtml(prev)}
 
       <div class="set-list" data-set-list="${exIndex}">
         ${exLog.sets.map((s) => setRow(s, isPRSet(s, baseline))).join('')}
@@ -195,6 +355,23 @@ function exerciseBlock(week, sessionIndex, sessionLabel, exercise, exIndex) {
   `;
 }
 
+function cueHtml(cue) {
+  if (!cue) return '';
+  return `
+    <p><strong>Cue:</strong> ${escapeHtml(cue[0])}</p>
+    ${cue[1] && cue[1] !== '—' ? `<p><strong>Swap:</strong> ${escapeHtml(cue[1])}</p>` : ''}
+  `;
+}
+
+function prevLogHtml(prev) {
+  if (!prev) return '';
+  return `<div class="prev-log">
+    <span class="prev-log-label">Last time (W${prev.week} ${escapeHtml((prev.sessionLabel || '').split('·')[0].trim())}):</span>
+    <span class="prev-log-sets">${formatSets(prev.exercise.sets)}</span>
+    <span class="prev-log-hint">Beat it 💪</span>
+  </div>`;
+}
+
 function formatSets(sets) {
   return sets
     .filter((s) => s.weight !== '' || s.reps !== '')
@@ -202,7 +379,6 @@ function formatSets(sets) {
     .join(', ');
 }
 
-// §2.4 — previous logged instances, newest first, + top-set sparkline.
 function historySection(history) {
   if (!history.length) return `<p class="muted ex-history-empty">No history logged yet.</p>`;
   const topWeights = history
@@ -227,6 +403,56 @@ function historySection(history) {
   `;
 }
 
+// §C4: per-exercise rest override — cycles default → 60 → 90 → 120 → 180.
+const OVERRIDE_CYCLE = [null, 60, 90, 120, 180];
+
+function restOverrideLabel(name) {
+  const o = getRestOverride(name);
+  return o ? `Rest: ${o}s` : `Rest: default`;
+}
+
+function restOverrideControl(name) {
+  return `<button class="pill-btn" data-rest-override>${restOverrideLabel(name)} ▾</button>`;
+}
+
+// §C9: plate calculator + warm-up ramp panel.
+function platesPanel(name, week, sessionIndex, baseline) {
+  const log = getSessionLog(week, sessionIndex);
+  const exLog = log && log.exercises[name];
+  let defaultW = null;
+  if (exLog) {
+    for (const s of exLog.sets) {
+      const w = parseFloat(s.weight);
+      if (!Number.isNaN(w) && (defaultW === null || w > defaultW)) defaultW = w;
+    }
+  }
+  if (defaultW === null && baseline) defaultW = baseline.weight;
+  return `
+    <div class="plates-panel hidden" data-plates-panel>
+      <label class="field plates-field">
+        <span>Total weight (kg, ${BAR_KG}kg bar)</span>
+        <input type="number" inputmode="decimal" step="any" data-plates-input value="${defaultW ?? ''}" />
+      </label>
+      <div class="plates-out" data-plates-out></div>
+    </div>
+  `;
+}
+
+function renderPlatesOut(panel) {
+  const input = panel.querySelector('[data-plates-input]');
+  const out = panel.querySelector('[data-plates-out]');
+  const w = parseFloat(input.value);
+  if (!Number.isFinite(w) || w <= 0) {
+    out.innerHTML = '<span class="muted">Enter a working weight.</span>';
+    return;
+  }
+  const ramp = warmupRamp(w);
+  out.innerHTML = `
+    <div class="plates-line"><strong>${w}kg</strong> → ${escapeHtml(formatPlates(w))}</div>
+    ${ramp.length ? `<div class="plates-ramp muted">Warm-up: ${ramp.map((r) => `${r.label === 'bar' ? 'bar' : `${r.weight}kg`} × ${r.reps}`).join(' · ')} · work sets</div>` : ''}
+  `;
+}
+
 function setRow(set, isPR) {
   return `
     <div class="set-row ${set.done ? 'set-done' : ''} ${isPR ? 'set-pr' : ''}" data-set-id="${set.id}">
@@ -237,6 +463,7 @@ function setRow(set, isPR) {
       <button class="set-done-btn" data-set-done aria-label="Mark set done" aria-pressed="${set.done ? 'true' : 'false'}">✓</button>
       <button class="remove-set-btn" data-remove-set aria-label="Remove set">×</button>
       <span class="pr-flash" aria-label="Personal record">🔥</span>
+      <span class="rest-chip hidden" data-rest-chip></span>
     </div>
   `;
 }
@@ -244,10 +471,9 @@ function setRow(set, isPR) {
 // Each exercise block is wired independently and re-wired in isolation
 // after an add/remove-set re-render, so listeners never stack up on
 // sibling exercises.
-function wireExerciseBlock(block, week, sessionIndex, session, container) {
+function wireExerciseBlock(block, week, sessionIndex, session, exs, scan, container) {
   const exIndex = Number(block.getAttribute('data-ex-index'));
-  const exercise = session.exercises[exIndex];
-  const baseline = prBaseline(exercise.name, week, sessionIndex);
+  const e = exs[exIndex];
 
   block.querySelector('[data-detail-toggle]').addEventListener('click', () => {
     block.querySelector('[data-detail-body]').classList.toggle('hidden');
@@ -255,59 +481,99 @@ function wireExerciseBlock(block, week, sessionIndex, session, container) {
 
   const doneCb = block.querySelector('[data-ex-done]');
   doneCb.addEventListener('change', () => {
-    setExerciseDone(week, sessionIndex, session.label, exercise.name, doneCb.checked);
+    setExerciseDone(week, sessionIndex, session.label, e.name, doneCb.checked);
     block.classList.toggle('ex-done', doneCb.checked);
-    // Keep the sticky header progress bar in sync without a full re-render.
-    const fill = container.querySelector('#session-progress-fill');
-    if (fill) {
-      const done = exerciseProgress(week, sessionIndex, session);
-      fill.style.width = `${(done / session.exercises.length) * 100}%`;
-    }
+    updateProgressBar(container, week, sessionIndex, exs);
   });
 
   const notesInput = block.querySelector('[data-ex-notes]');
   notesInput.addEventListener('input', () => {
-    setExerciseNotes(week, sessionIndex, session.label, exercise.name, notesInput.value);
+    setExerciseNotes(week, sessionIndex, session.label, e.name, notesInput.value);
   });
 
   block.querySelector('[data-add-set]').addEventListener('click', () => {
-    addSet(week, sessionIndex, session.label, exercise.name, computePrefill(week, sessionIndex, exercise.name));
-    refreshExercise(block, week, sessionIndex, session, exIndex, container);
+    addSet(week, sessionIndex, session.label, e.name, computePrefill(week, sessionIndex, e.name, scan));
+    refreshExercise(block, week, sessionIndex, session, exs, scan, exIndex, container);
   });
 
-  block.querySelectorAll('.set-row').forEach((row) => {
+  wireDetailControls(block, e.name);
+  wireSetRows(block, week, sessionIndex, session, exs, scan, exIndex, container, null);
+}
+
+function wireDetailControls(root, name) {
+  const overrideBtn = root.querySelector('[data-rest-override]');
+  if (overrideBtn) {
+    overrideBtn.addEventListener('click', () => {
+      const current = getRestOverride(name);
+      const next = OVERRIDE_CYCLE[(OVERRIDE_CYCLE.indexOf(current) + 1) % OVERRIDE_CYCLE.length];
+      setRestOverride(name, next);
+      overrideBtn.textContent = `${restOverrideLabel(name)} ▾`;
+    });
+  }
+  const platesToggle = root.querySelector('[data-plates-toggle]');
+  if (platesToggle) {
+    const panel = root.querySelector('[data-plates-panel]');
+    platesToggle.addEventListener('click', () => {
+      panel.classList.toggle('hidden');
+      if (!panel.classList.contains('hidden')) renderPlatesOut(panel);
+    });
+    panel.querySelector('[data-plates-input]').addEventListener('input', () => renderPlatesOut(panel));
+  }
+}
+
+// onAdvance: focus mode passes a callback fired when every set of the
+// exercise is done (auto-advance); list mode passes null.
+function wireSetRows(root, week, sessionIndex, session, exs, scan, exIndex, container, onAdvance) {
+  const e = exs[exIndex];
+  const baseline = scan.get(e.name).baseline;
+
+  root.querySelectorAll('.set-row').forEach((row) => {
     const setId = row.getAttribute('data-set-id');
 
     row.querySelectorAll('[data-set-field]').forEach((input) => {
       input.addEventListener('input', () => {
-        updateSet(week, sessionIndex, session.label, exercise.name, setId, { [input.getAttribute('data-set-field')]: input.value });
+        updateSet(week, sessionIndex, session.label, e.name, setId, { [input.getAttribute('data-set-field')]: input.value });
         evalPRRow(row, baseline);
       });
     });
 
     row.querySelector('[data-set-done]').addEventListener('click', () => {
       const nowDone = !row.classList.contains('set-done');
-      updateSet(week, sessionIndex, session.label, exercise.name, setId, { done: nowDone });
+      updateSet(week, sessionIndex, session.label, e.name, setId, { done: nowDone });
       row.classList.toggle('set-done', nowDone);
       row.querySelector('[data-set-done]').setAttribute('aria-pressed', nowDone ? 'true' : 'false');
-      if (nowDone) startRestTimer();
+      if (nowDone) {
+        // §A: stamp the true session start on the first completed set.
+        setSessionStartedAt(week, sessionIndex, session.label, new Date().toISOString());
+        startRestTimer(e.name, row.querySelector('[data-rest-chip]'));
+        if (onAdvance) {
+          const log = getSessionLog(week, sessionIndex);
+          const sets = (log.exercises[e.name] || {}).sets || [];
+          if (sets.length && sets.every((s) => s.done)) onAdvance();
+        }
+      }
     });
 
     row.querySelector('[data-remove-set]').addEventListener('click', () => {
-      removeSet(week, sessionIndex, session.label, exercise.name, setId);
-      refreshExercise(block, week, sessionIndex, session, exIndex, container);
+      removeSet(week, sessionIndex, session.label, e.name, setId);
+      const block = root.closest('.exercise-block') || root;
+      if (block.classList.contains('focus-card')) {
+        renderSession(container, week, sessionIndex, session);
+      } else {
+        refreshExercise(block, week, sessionIndex, session, exs, scan, exIndex, container);
+      }
     });
   });
 }
 
 // Prefill from the previous set in this session; for the first set, fall
-// back to the last real set of the most recent previous log (§2.1).
-function computePrefill(week, sessionIndex, exerciseName) {
+// back to the last real set of the most recent previous log.
+function computePrefill(week, sessionIndex, exerciseName, scan) {
   const log = getSessionLog(week, sessionIndex);
   const sets = (log && log.exercises[exerciseName] && log.exercises[exerciseName].sets) || [];
   const lastReal = [...sets].reverse().find((s) => s.weight !== '' || s.reps !== '');
   if (lastReal) return { weight: lastReal.weight, reps: lastReal.reps };
-  const prev = getMostRecentPreviousLog(exerciseName, week, sessionIndex);
+  const prev = scan.get(exerciseName).prev;
   if (prev) {
     const prevReal = [...prev.exercise.sets].reverse().find((s) => s.weight !== '' || s.reps !== '');
     if (prevReal) return { weight: prevReal.weight, reps: prevReal.reps };
@@ -323,15 +589,127 @@ function evalPRRow(row, baseline) {
   row.classList.toggle('set-pr', isPRSet(set, baseline));
 }
 
-function refreshExercise(block, week, sessionIndex, session, exIndex, container) {
-  const exercise = session.exercises[exIndex];
+function updateProgressBar(container, week, sessionIndex, exs) {
+  const fill = container.querySelector('#session-progress-fill');
+  if (fill) {
+    const done = exerciseProgress(week, sessionIndex, exs);
+    fill.style.width = `${(done / exs.length) * 100}%`;
+  }
+}
+
+function refreshExercise(block, week, sessionIndex, session, exs, scan, exIndex, container) {
+  const e = exs[exIndex];
   const wrapper = document.createElement('div');
-  wrapper.innerHTML = exerciseBlock(week, sessionIndex, session.label, exercise, exIndex).trim();
+  wrapper.innerHTML = exerciseBlock(week, sessionIndex, e, exIndex, scan).trim();
   const newBlock = wrapper.firstElementChild;
   // Preserve the open/closed state of the detail panel across re-renders.
-  if (!block.querySelector('[data-detail-body]').classList.contains('hidden')) {
+  const oldDetail = block.querySelector('[data-detail-body]');
+  if (oldDetail && !oldDetail.classList.contains('hidden')) {
     newBlock.querySelector('[data-detail-body]').classList.remove('hidden');
   }
   block.replaceWith(newBlock);
-  wireExerciseBlock(newBlock, week, sessionIndex, session, container);
+  wireExerciseBlock(newBlock, week, sessionIndex, session, exs, scan, container);
+}
+
+// --- §C3: Focus mode — one exercise per screen -------------------------------
+
+function focusBody(week, sessionIndex, session, exs, scan) {
+  focusIndex = Math.min(Math.max(focusIndex, 0), exs.length - 1);
+  const e = exs[focusIndex];
+  const cue = getExerciseCue(e.name) || getExerciseCue(e.def.name);
+  const { prev, baseline } = scan.get(e.name);
+  const log = getSessionLog(week, sessionIndex);
+  const exLog = (log && log.exercises[e.name]) || { sets: [], done: false, notes: '' };
+
+  return `
+    <div class="focus-wrap" id="focus-wrap">
+      <div class="focus-dots" aria-label="Exercises">
+        ${exs.map((x, i) => {
+          const xDone = log && log.exercises[x.name] && log.exercises[x.name].done;
+          return `<button class="focus-dot ${xDone ? 'dot-filled' : ''} ${i === focusIndex ? 'dot-current' : ''}" data-focus-jump="${i}" aria-label="Exercise ${i + 1}"></button>`;
+        }).join('')}
+      </div>
+
+      <div class="exercise-block focus-card ${exLog.done ? 'ex-done' : ''}" data-ex-index="${focusIndex}">
+        <div class="exercise-head">
+          <span class="focus-ex-name">${escapeHtml(e.name)}${e.swapped ? ' <span class="badge badge-home">home</span>' : ''}</span>
+          <label class="ex-done-check">
+            <input type="checkbox" data-focus-ex-done ${exLog.done ? 'checked' : ''} aria-label="Exercise done" />
+          </label>
+        </div>
+        <div class="exercise-prescription">${escapeHtml(e.def.prescription)} <span class="muted">· ${escapeHtml(e.def.tempo)}</span></div>
+        ${cue ? `<div class="focus-cue">${cueHtml(cue)}</div>` : ''}
+        <div class="detail-controls">
+          ${restOverrideControl(e.name)}
+          ${isBarbellLift(e.name) ? `<button class="pill-btn" data-plates-toggle>Plates</button>` : ''}
+        </div>
+        ${isBarbellLift(e.name) ? platesPanel(e.name, week, sessionIndex, baseline) : ''}
+        ${prevLogHtml(prev)}
+        <div class="set-list">
+          ${exLog.sets.map((s) => setRow(s, isPRSet(s, baseline))).join('')}
+        </div>
+        <button class="add-set-btn" data-focus-add-set>+ Add set</button>
+        <input type="text" class="ex-notes" data-focus-notes placeholder="Notes (optional)" value="${escapeHtml(exLog.notes)}" />
+      </div>
+
+      <div class="focus-nav">
+        <button class="focus-nav-btn" data-focus-prev ${focusIndex === 0 ? 'disabled' : ''}>‹ Prev</button>
+        <span class="focus-count muted">${focusIndex + 1} / ${exs.length}</span>
+        <button class="focus-nav-btn" data-focus-next ${focusIndex === exs.length - 1 ? 'disabled' : ''}>Next ›</button>
+      </div>
+    </div>
+  `;
+}
+
+function wireFocus(container, week, sessionIndex, session, exs, scan) {
+  const rerender = () => renderSession(container, week, sessionIndex, session);
+  const e = exs[focusIndex];
+
+  container.querySelectorAll('[data-focus-jump]').forEach((dot) => {
+    dot.addEventListener('click', () => {
+      focusIndex = Number(dot.getAttribute('data-focus-jump'));
+      rerender();
+    });
+  });
+
+  const prevBtn = container.querySelector('[data-focus-prev]');
+  const nextBtn = container.querySelector('[data-focus-next]');
+  if (prevBtn) prevBtn.addEventListener('click', () => { focusIndex -= 1; rerender(); });
+  if (nextBtn) nextBtn.addEventListener('click', () => { focusIndex += 1; rerender(); });
+
+  const doneCb = container.querySelector('[data-focus-ex-done]');
+  doneCb.addEventListener('change', () => {
+    setExerciseDone(week, sessionIndex, session.label, e.name, doneCb.checked);
+    updateProgressBar(container, week, sessionIndex, exs);
+    container.querySelector('.focus-card').classList.toggle('ex-done', doneCb.checked);
+    const dot = container.querySelectorAll('.focus-dot')[focusIndex];
+    if (dot) dot.classList.toggle('dot-filled', doneCb.checked);
+  });
+
+  container.querySelector('[data-focus-notes]').addEventListener('input', (ev) => {
+    setExerciseNotes(week, sessionIndex, session.label, e.name, ev.target.value);
+  });
+
+  container.querySelector('[data-focus-add-set]').addEventListener('click', () => {
+    addSet(week, sessionIndex, session.label, e.name, computePrefill(week, sessionIndex, e.name, scan));
+    rerender();
+  });
+
+  wireDetailControls(container.querySelector('.focus-card'), e.name);
+
+  // Auto-advance to the next incomplete exercise 400ms after the last set
+  // of this exercise is marked done.
+  wireSetRows(container.querySelector('.focus-card'), week, sessionIndex, session, exs, scan, focusIndex, container, () => {
+    setTimeout(() => {
+      const log = getSessionLog(week, sessionIndex);
+      for (let i = focusIndex + 1; i < exs.length; i += 1) {
+        const exLog = log && log.exercises[exs[i].name];
+        if (!exLog || !exLog.done) {
+          focusIndex = i;
+          rerender();
+          return;
+        }
+      }
+    }, 400);
+  });
 }

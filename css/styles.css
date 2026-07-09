@@ -487,7 +487,7 @@ button, input {
 .remove-set-btn::after {
   content: '';
   position: absolute;
-  inset: -2px -3px;
+  inset: -4px;
 }
 
 .set-done-btn { color: var(--text-muted); }
@@ -1184,6 +1184,149 @@ button, input {
 .segment-icon { width: 16px; height: 16px; }
 
 .pill-btn.pill-on { background: var(--success); border-color: var(--success); color: #06220f; }
+
+
+/* ---------- Session v3: summary card (§C3) ---------- */
+.summary-card {
+  margin-top: 10px;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.summary-head { display: flex; justify-content: space-between; align-items: center; }
+
+.summary-stats {
+  display: flex;
+  gap: 18px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.summary-stat { display: flex; flex-direction: column; }
+
+.summary-num {
+  font-size: 1.35rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.summary-lbl { font-size: 0.72rem; color: var(--text-muted); }
+
+.pain-check-row { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px; }
+
+/* ---------- Session v3: header controls ---------- */
+.session-controls { margin-bottom: 10px; flex-wrap: wrap; }
+
+.view-mode-toggle .segment { padding: 6px 14px; min-height: 38px; }
+
+.equip-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 0 12px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.equip-icon { width: 16px; height: 16px; color: var(--accent); }
+.done-icon { width: 18px; height: 18px; color: var(--success); }
+.timer-icon { width: 18px; height: 18px; color: var(--text-muted); flex-shrink: 0; }
+
+.badge-home {
+  background: color-mix(in srgb, var(--accent) 25%, var(--surface-2));
+  color: var(--text);
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+
+/* ---------- Session v3: detail controls, plates, rest chip ---------- */
+.detail-controls { display: flex; gap: 8px; margin: 8px 0; flex-wrap: wrap; }
+.detail-controls .pill-btn { min-height: 40px; }
+
+.plates-panel { margin: 8px 0; border-top: 1px dashed var(--border); padding-top: 8px; }
+.plates-field { margin-bottom: 8px; }
+.plates-line { font-size: 0.92rem; }
+.plates-ramp { margin-top: 4px; font-size: 0.8rem; }
+
+.rest-chip {
+  position: absolute;
+  top: -9px;
+  left: 8px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 0.68rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+
+/* ---------- Focus mode (§C3) ---------- */
+.focus-dots {
+  display: flex;
+  gap: 7px;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 4px 0 12px;
+}
+
+.focus-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--text-muted);
+  background: none;
+  padding: 0;
+  position: relative;
+}
+
+/* keep the tap target ≥44px without growing the dot */
+.focus-dot::after { content: ''; position: absolute; inset: -14px; }
+
+.focus-dot.dot-filled { background: var(--accent); border-color: var(--accent); }
+.focus-dot.dot-current { outline: 2px solid var(--text); outline-offset: 2px; }
+
+.focus-card { margin-bottom: 12px; }
+.focus-ex-name { font-weight: 800; font-size: 1.1rem; flex: 1; }
+.focus-cue {
+  margin-top: 10px;
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+}
+.focus-cue p { margin: 0 0 4px; }
+
+.focus-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.focus-nav-btn {
+  flex: 1;
+  min-height: 52px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.focus-nav-btn:disabled { opacity: 0.35; }
+.focus-count { font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* ---------- Motion (§6) ---------- */
 @media (prefers-reduced-motion: reduce) {
