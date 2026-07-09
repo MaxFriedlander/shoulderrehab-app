@@ -80,27 +80,42 @@ Safari's site data for the app, or uninstalling it from the home screen,
 ## Project layout
 
 ```
-index.html              App shell + bottom nav
+index.html              App shell, SVG icon set, 4-tab bottom nav
 manifest.webmanifest    PWA manifest (icons, standalone display, etc.)
-sw.js                   Service worker: app-shell caching for offline use
+sw.js                   Service worker: stale-while-revalidate + opt-in updates
 plan_data.json          Program definition (read-only, source of truth)
 css/styles.css          All styling
 js/
-  app.js                Boots the app, wires routes + service worker
-  router.js             Tiny hash router (#/view/params)
+  app.js                Boots the app, routes, phase accent, wake lock, SW updates
+  router.js             Tiny hash router (#/view/params) + scroll restore
   planData.js           Loads + reads plan_data.json (read-only)
-  store.js              Reads/writes your data in localStorage
+  store.js              Reads/writes your data in localStorage (additive schema)
   utils.js              Date math, formatting, small helpers
-  charts.js             Hand-rolled SVG line chart (no chart library)
+  charts.js             Hand-rolled SVG charts: lines, tooltips, MA, pain-vs-load
+  patterns.js           Movement-pattern rules + Epley e1RM
+  plates.js             Plate calculator + warm-up ramp maths
+  timer.js              Rest timer bar: chime, notification, inline chip
+  toast.js              Toasts (incl. sticky update prompt)
+  version.js            APP_VERSION + CACHE_LABEL
   views/
-    home.js             Week view: switcher, sessions, cardio/mobility ticks
-    session.js           Session logging: sets, cues, progressive overload
-    progress.js          Check-ins + bodyweight/lift charts
-    reference.js         Knee/shoulder protocols, mobility, principles
-    nutrition.js         Nutrition calculator
-    backup.js            Export / import / reset
+    home.js             Week view, hero card, ring, daily + weekly heatmaps
+    session.js          List/Focus logging, summary, pain checks, home swaps, plates
+    progress.js         Stats header, check-ins, e1RM + bodyweight + pain charts
+    reference.js        Phases, cardio guide, knee/shoulder, mobility, principles
+    nutrition.js        Nutrition calculator
+    backup.js           Export / share / import / reset, storage usage
+    whatsnew.js         Release notes
+    more.js             More tab: links + settings (equipment, rest, sound)
 icons/                  Generated PNG app icons (192, 512, 512 maskable)
+tests/                  Vitest unit tests (dev-only; app has no dependencies)
+scripts/                CI guards: plan_data validation, cache-name sync
 ```
+
+## Tests
+
+`npm install` once, then `npm test` (Vitest, dev-only — the app itself stays
+zero-dependency and zero-build). CI (GitHub Actions) runs the tests plus
+plan-data validation and a sw.js/version.js cache-name sync check on every push.
 
 ## Notes on a couple of design choices
 
