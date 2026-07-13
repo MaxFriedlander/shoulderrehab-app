@@ -1,4 +1,4 @@
-import { exportData, importData, resetAllData, recordExport, getLastExportDate, hasLoggedData } from '../store.js';
+import { exportData, importData, resetAllData, recordExport, getLastExportDate, hasLoggedData, exportPlanOverrides, importPlanOverrides, exportMobilityTargets, importMobilityTargets } from '../store.js';
 import { formatDateISO, parseISODate, todayLocal } from '../utils.js';
 import { APP_VERSION, CACHE_LABEL } from '../version.js';
 import { showToast } from '../toast.js';
@@ -93,6 +93,10 @@ async function fillStorageUsage(container) {
 function backupFile() {
   recordExport(); // stamped first so the exported file itself carries the date
   const data = exportData();
+  // V4: plan edits + mobility targets live in their own localStorage keys —
+  // carried as extra top-level fields so old backups (without them) still import.
+  data.planOverrides = exportPlanOverrides();
+  data.mobilityTargets = exportMobilityTargets();
   const name = `rehab-tracker-backup-${formatDateISO(new Date())}.json`;
   const json = JSON.stringify(data, null, 2);
   return { name, json };
@@ -152,6 +156,10 @@ function handleImport(fileInput, container) {
         fileInput.value = '';
         return;
       }
+      // Validate plan edits BEFORE importing anything — a malformed
+      // override section rejects the whole import rather than partially applying.
+      if (parsed.planOverrides != null) importPlanOverrides(parsed.planOverrides);
+      if (parsed.mobilityTargets != null) importMobilityTargets(parsed.mobilityTargets);
       importData(parsed);
       status.textContent = 'Import successful.';
       status.classList.remove('error');

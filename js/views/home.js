@@ -1,4 +1,4 @@
-import { getPlan, getEffectiveWeek, getPhase, getTotalWeeks } from '../planData.js';
+import { getPlan, getEffectiveWeek, getPhase, getTotalWeeks, overridesForSlot } from '../planData.js';
 import { weekNumberForDate, todayLocal, escapeHtml } from '../utils.js';
 import {
   countSessionsDoneForWeek,
@@ -17,6 +17,8 @@ import {
 } from '../store.js';
 import { formatDateISO } from '../utils.js';
 import { navigate } from '../router.js';
+import { openEditSheet } from './editsheet.js';
+import { removePlanOverrides } from '../store.js';
 
 export function computeCurrentWeek() {
   const plan = getPlan();
@@ -118,6 +120,29 @@ export function render(container, params) {
   container.querySelectorAll('[data-cardio-distance]').forEach((el) => {
     el.addEventListener('input', () => {
       updateWeeklyCardioLog(week, Number(el.getAttribute('data-cardio-distance')), { distanceOrLevel: el.value });
+    });
+  });
+  container.querySelectorAll('[data-cardio-edit]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const i = Number(el.getAttribute('data-cardio-edit'));
+      openEditSheet({
+        week,
+        sessionPrefix: 'cardio',
+        index: i,
+        exercise: (getEffectiveWeek(week).cardio || [])[i],
+        onDone: () => render(container, { week: String(week) }),
+      });
+    });
+  });
+  container.querySelectorAll('[data-cardio-restore]').forEach((el) => {
+    el.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      const i = Number(el.getAttribute('data-cardio-restore'));
+      const ovs = overridesForSlot(week, 'cardio', i);
+      if (ovs.length && confirm('Restore this cardio item to the plan?')) {
+        removePlanOverrides(ovs.map((o) => o.id));
+        render(container, { week: String(week) });
+      }
     });
   });
 
@@ -275,9 +300,12 @@ function cardioCards(week, cardio) {
           <button class="cardio-card-head" data-cardio-idx="${i}" aria-pressed="${done ? 'true' : 'false'}">
             <div class="session-card-check">${done ? '✅' : '⬜️'}</div>
             <div>
-              <div class="session-card-label">${escapeHtml(c.name)} <span class="badge badge-cardio">Cardio</span></div>
+              <div class="session-card-label">${escapeHtml(c.name)} <span class="badge badge-cardio">Cardio</span>${c.edited ? ` <span class="badge badge-edited" data-cardio-restore="${i}">edited</span>` : ''}</div>
               <div class="session-card-sub">${escapeHtml(c.prescription)} · ${escapeHtml(c.tempo)}</div>
             </div>
+          </button>
+          <button class="ex-edit-btn cardio-edit" data-cardio-edit="${i}" aria-label="Edit cardio item">
+            <svg class="ex-edit-icon"><use href="#icon-pencil"/></svg>
           </button>
           <div class="cardio-log-row">
             <label class="cardio-log-field">

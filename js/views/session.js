@@ -1,4 +1,4 @@
-import { getEffectiveWeek, getExerciseCue, getPlan } from '../planData.js';
+import { getEffectiveWeek, getExerciseCue, getPlan, overridesForSlot } from '../planData.js';
 import { escapeHtml } from '../utils.js';
 import {
   getSessionLog,
@@ -29,6 +29,8 @@ import { navigate } from '../router.js';
 import { startRestTimer } from '../timer.js';
 import { sparklineSVG } from '../charts.js';
 import { formatPlates, warmupRamp, BAR_KG } from '../plates.js';
+import { openEditSheet } from './editsheet.js';
+import { removePlanOverrides } from '../store.js';
 
 // Summary card state: set when the user marks the session complete this
 // visit, so it shows once rather than on every future render.
@@ -123,6 +125,53 @@ export function isBarbellLift(name) {
   return BARBELL_INCLUDE.test(name) && !BARBELL_EXCLUDE.test(name);
 }
 
+// V4 §2.4: shared edit affordance markup + wiring for exercise cards.
+function sessionPrefixOf(session) {
+  return session.label.split('·')[0].trim();
+}
+
+function editControlsHtml(e, exIndex) {
+  return `
+    <button class="ex-edit-btn" data-ex-edit="${exIndex}" aria-label="Edit exercise">
+      <svg class="ex-edit-icon"><use href="#icon-pencil"/></svg>
+    </button>
+    ${e.def.edited ? `<button class="badge badge-edited" data-ex-restore="${exIndex}" title="Restore to plan">edited</button>` : ''}
+  `;
+}
+
+function wireEditControls(root, week, sessionIndex, session, exs, container) {
+  const rerender = () => renderSession(container, week, sessionIndex, session0For(week, sessionIndex));
+  root.querySelectorAll('[data-ex-edit]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const i = Number(btn.getAttribute('data-ex-edit'));
+      openEditSheet({
+        week,
+        sessionPrefix: sessionPrefixOf(session),
+        index: i,
+        exercise: exs[i].def,
+        onDone: rerender,
+      });
+    });
+  });
+  root.querySelectorAll('[data-ex-restore]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const i = Number(btn.getAttribute('data-ex-restore'));
+      const ovs = overridesForSlot(week, sessionPrefixOf(session), i);
+      if (!ovs.length) return;
+      if (confirm(`Restore "${exs[i].def.name}" to the plan? Removes ${ovs.length} edit${ovs.length > 1 ? 's' : ''} for this slot.`)) {
+        removePlanOverrides(ovs.map((o) => o.id));
+        rerender();
+      }
+    });
+  });
+}
+
+// Re-read the effective session after an override change (the cached
+// `session` object predates the edit).
+function session0For(week, sessionIndex) {
+  return getEffectiveWeek(week).sessions[sessionIndex];
+}
+
 function exerciseProgress(week, sessionIndex, exs) {
   const log = getSessionLog(week, sessionIndex);
   if (!log) return 0;
@@ -161,6 +210,7 @@ function renderSession(container, week, sessionIndex, session) {
           <svg class="equip-icon"><use href="#${equipment === 'home' ? 'icon-home' : 'icon-dumbbell'}"/></svg>
           ${equipment === 'home' ? 'Home' : 'Gym'}
         </button>
+        <button class="equip-chip" id="add-exercise-btn" title="Add exercise">＋ Add</button>
       </div>
       <label class="session-done-toggle ${sessionDone ? 'is-done' : ''}">
         <input type="checkbox" id="session-done-checkbox" ${sessionDone ? 'checked' : ''} />
@@ -173,6 +223,7 @@ function renderSession(container, week, sessionIndex, session) {
   `;
 
   wireHeader(container, week, sessionIndex, session, exs, scan);
+  wireEditControls(container, week, sessionIndex, session, exs, container);
 
   if (mode === 'focus') {
     wireFocus(container, week, sessionIndex, session, exs, scan);
@@ -202,6 +253,16 @@ function wireHeader(container, week, sessionIndex, session, exs, scan) {
   container.querySelector('#equip-chip').addEventListener('click', () => {
     setEquipmentMode(getEquipmentMode() === 'home' ? 'gym' : 'home');
     renderSession(container, week, sessionIndex, session);
+  });
+
+  container.querySelector('#add-exercise-btn').addEventListener('click', () => {
+    openEditSheet({
+      week,
+      sessionPrefix: sessionPrefixOf(session),
+      index: session.exercises.length,
+      exercise: null,
+      onDone: () => renderSession(container, week, sessionIndex, session0For(week, sessionIndex)),
+    });
   });
 
   container.querySelector('#session-done-checkbox').addEventListener('change', (e) => {
@@ -330,6 +391,7 @@ function exerciseBlock(week, sessionIndex, e, exIndex, scan) {
         <button class="exercise-name-btn" data-detail-toggle>
           ${escapeHtml(e.name)}${e.swapped ? ' <span class="badge badge-home">home</span>' : ''} <span class="info-dot">ⓘ</span>
         </button>
+        ${editControlsHtml(e, exIndex)}
         <label class="ex-done-check">
           <input type="checkbox" data-ex-done="${exIndex}" ${exLog.done ? 'checked' : ''} aria-label="Exercise done" />
         </label>
@@ -486,6 +548,7 @@ function cardioBlock(week, sessionIndex, e, exIndex) {
         <button class="exercise-name-btn" data-detail-toggle>
           ${escapeHtml(e.name)} <span class="badge badge-cardio">Cardio</span> <span class="info-dot">ⓘ</span>
         </button>
+        ${editControlsHtml(e, exIndex)}
         <label class="ex-done-check">
           <input type="checkbox" data-ex-done="${exIndex}" ${exLog.done ? 'checked' : ''} aria-label="Done" />
         </label>
@@ -702,6 +765,7 @@ function refreshExercise(block, week, sessionIndex, session, exs, scan, exIndex,
   }
   block.replaceWith(newBlock);
   wireExerciseBlock(newBlock, week, sessionIndex, session, exs, scan, container);
+  wireEditControls(newBlock, week, sessionIndex, session, exs, container);
 }
 
 // --- §C3: Focus mode — one exercise per screen -------------------------------
@@ -730,6 +794,7 @@ function focusBody(week, sessionIndex, session, exs, scan) {
       <div class="exercise-block focus-card ${exLog.done ? 'ex-done' : ''}" data-ex-index="${focusIndex}">
         <div class="exercise-head">
           <span class="focus-ex-name">${escapeHtml(e.name)}${e.swapped ? ' <span class="badge badge-home">home</span>' : ''}</span>
+          ${editControlsHtml(e, focusIndex)}
           <label class="ex-done-check">
             <input type="checkbox" data-focus-ex-done ${exLog.done ? 'checked' : ''} aria-label="Exercise done" />
           </label>

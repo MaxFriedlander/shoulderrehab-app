@@ -6,6 +6,8 @@ import {
   cycleRestTimerSeconds,
   getSoundOn,
   setSoundOn,
+  resetPlanOverrides,
+  getPlanOverridesArray,
 } from '../store.js';
 
 const LINKS = [
@@ -58,6 +60,12 @@ export function render(container) {
         <button class="pill-btn ${getSoundOn() ? 'pill-on' : ''}" id="sound-toggle">${getSoundOn() ? 'On' : 'Off'}</button>
       </div>
       <p class="muted setting-hint">With sound on, you'll also get a notification when rest ends while the screen is off (if you allow notifications).</p>
+
+      <div class="setting-row">
+        <span class="setting-label">Plan edits</span>
+        <button class="pill-btn" id="reset-plan-edits">Reset all (${getPlanOverridesArray().length})</button>
+      </div>
+      <p class="muted setting-hint">Removes every exercise edit, swap, removal and addition — the program returns to the plan as written. Your logged sets are untouched.</p>
     </section>
   `;
 
@@ -74,6 +82,15 @@ export function render(container) {
 
   container.querySelector('#rest-default').addEventListener('click', (e) => {
     e.target.textContent = `${cycleRestTimerSeconds()}s`;
+  });
+
+  container.querySelector('#reset-plan-edits').addEventListener('click', () => {
+    const n = getPlanOverridesArray().length;
+    if (!n) return;
+    if (confirm(`Reset all ${n} plan edit${n > 1 ? 's' : ''}? The program returns to the plan as written. Logged sets are untouched.`)) {
+      resetPlanOverrides();
+      render(container);
+    }
   });
 
   container.querySelector('#sound-toggle').addEventListener('click', (e) => {

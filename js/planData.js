@@ -99,6 +99,16 @@ export function applyOverridesToWeek(week, overrides) {
   return week;
 }
 
+// Overrides that touch a given slot in a given week — used by the "edited"
+// badge's Restore-to-plan action to remove exactly the relevant edits.
+export function overridesForSlot(weekNumber, sessionPrefixStr, index) {
+  return getPlanOverridesArray().filter(
+    (ov) => ov.target.session === sessionPrefixStr
+      && ov.target.index === index
+      && overrideMatchesWeek(ov, weekNumber)
+  );
+}
+
 // The one read path for week content: deep-clones the template week (callers
 // can never mutate the template through it) and applies matching overrides.
 export function getEffectiveWeek(weekNumber) {

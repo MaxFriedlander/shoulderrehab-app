@@ -1578,6 +1578,119 @@ button, input {
 .mob-target-val { min-width: 28px; text-align: center; font-weight: 800; font-variant-numeric: tabular-nums; }
 .mob-item { pointer-events: none; }
 
+
+/* ---------- V4 plan-edit sheet (§2.4) ---------- */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 90;
+  display: flex;
+  align-items: flex-end;
+}
+
+.sheet {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px 18px 0 0;
+  padding: 8px 16px calc(16px + var(--safe-bottom));
+  max-height: 85dvh;
+  overflow-y: auto;
+}
+
+.sheet-handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border);
+  margin: 4px auto 10px;
+}
+
+.sheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 1.05rem;
+}
+
+.sheet-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sheet-cardio-row { margin-bottom: 12px; }
+.sheet-swap-toggle { width: 100%; margin: -4px 0 12px; min-height: 44px; }
+.sheet .primary-btn { width: 100%; }
+.sheet-remove { margin-top: 10px; }
+
+.swap-panel { margin-bottom: 12px; }
+.swap-search {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  background: var(--surface-2);
+  font-size: 1rem;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.swap-list {
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.swap-option {
+  text-align: left;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.88rem;
+}
+
+.swap-option .muted { font-size: 0.75rem; }
+.swap-hint { margin: 8px 0 0; font-size: 0.78rem; }
+.swap-empty { padding: 8px; }
+
+.scope-seg { width: 100%; }
+.scope-seg .segment { flex: 1; padding: 8px 6px; font-size: 0.78rem; }
+
+/* ---------- V4 edit affordances ---------- */
+.ex-edit-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  position: relative;
+}
+.ex-edit-btn::after { content: ''; position: absolute; inset: -4px; }
+.ex-edit-icon { width: 16px; height: 16px; }
+
+.badge-edited {
+  background: color-mix(in srgb, var(--accent) 30%, var(--surface-2));
+  color: var(--text);
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: none;
+  vertical-align: middle;
+}
+
+.cardio-card { position: relative; }
+.cardio-edit { position: absolute; top: 10px; right: 8px; }
+.cardio-card-head { padding-right: 48px; }
+
 /* ---------- Motion (§6) ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
