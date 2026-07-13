@@ -7,8 +7,10 @@ import {
   setCardioDone,
   cardioTickDone,
   updateWeeklyCardioLog,
-  getMobilityTicks,
-  setMobilityTick,
+  getMobilityCount,
+  incrementMobilityCount,
+  getMobilityTarget,
+  setMobilityTarget,
   setLastOpenedWeek,
   getDailyActivityMap,
   currentStreakDays,
@@ -119,14 +121,40 @@ export function render(container, params) {
     });
   });
 
-  const mobilityCountEl = container.querySelector('#mobility-count');
-  container.querySelectorAll('[data-mobility-key]').forEach((el) => {
-    el.addEventListener('change', () => {
-      const [sec, item] = el.getAttribute('data-mobility-key').split('_');
-      setMobilityTick(week, Number(sec), Number(item), el.checked);
-      if (mobilityCountEl) {
-        mobilityCountEl.textContent = container.querySelectorAll('[data-mobility-key]:checked').length;
-      }
+  container.querySelectorAll('[data-mob-inc]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const id = Number(el.getAttribute('data-mob-inc'));
+      const routine = getPlan().mobility[id];
+      const target = getMobilityTarget(id, routine.weeklyTarget || 3);
+      const count = getMobilityCount(week, id);
+      // target-1 routines behave like the old checkbox: tap toggles
+      incrementMobilityCount(week, id, target === 1 && count >= 1 ? -count : 1);
+      refreshMobilityRoutine(container, week, id);
+    });
+  });
+  container.querySelectorAll('[data-mob-dec]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const id = Number(el.getAttribute('data-mob-dec'));
+      incrementMobilityCount(week, id, -1);
+      refreshMobilityRoutine(container, week, id);
+    });
+  });
+  container.querySelectorAll('[data-mob-detail]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const id = el.getAttribute('data-mob-detail');
+      container.querySelector(`[data-mob-detail-body="${id}"]`).classList.toggle('hidden');
+    });
+  });
+  container.querySelectorAll('[data-mob-target-inc], [data-mob-target-dec]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const inc = el.hasAttribute('data-mob-target-inc');
+      const id = Number(el.getAttribute(inc ? 'data-mob-target-inc' : 'data-mob-target-dec'));
+      const routine = getPlan().mobility[id];
+      const current = getMobilityTarget(id, routine.weeklyTarget || 3);
+      const next = Math.min(14, Math.max(1, current + (inc ? 1 : -1)));
+      // storing the plan's own value still counts as an explicit choice; keep it simple
+      setMobilityTarget(id, next);
+      refreshMobilityRoutine(container, week, id);
     });
   });
 
@@ -271,42 +299,87 @@ function cardioCards(week, cardio) {
 }
 
 function mobilitySection(week) {
-  const mobility = getPlan().mobility || [];
-  const ticks = getMobilityTicks(week);
-  const totalItems = mobility.reduce((sum, s) => sum + s.items.length, 0);
-  const doneItems = Object.values(ticks).filter(Boolean).length;
+  const routines = getPlan().mobility || [];
+  const hit = routines.filter((r, id) => getMobilityCount(week, id) >= getMobilityTarget(id, r.weeklyTarget || 3)).length;
   return `
     <section class="mobility-section">
       <button class="section-title-toggle" id="mobility-toggle">
-        <span>Mobility this week (<span id="mobility-count">${doneItems}</span>/${totalItems})</span>
+        <span>Mobility this week (<span id="mobility-hit">${hit}</span>/${routines.length} targets hit)</span>
         <span class="toggle-caret">▾</span>
       </button>
       <div id="mobility-body" class="hidden">
-        ${mobility
-          .map(
-            (sec, si) => `
-          <div class="mobility-group">
-            <div class="mobility-group-title">${escapeHtml(sec.section)} <span class="muted">· ${escapeHtml(sec.when)}</span></div>
-            <div class="check-list">
-              ${sec.items
-                .map(
-                  (item, ii) => `
-                <label class="check-row">
-                  <input type="checkbox" data-mobility-key="${si}_${ii}" ${ticks[`${si}_${ii}`] ? 'checked' : ''} />
-                  <span class="check-row-text">
-                    <strong>${escapeHtml(item[0])}</strong>
-                    <span class="muted">${escapeHtml(item[1])}</span>
-                  </span>
-                </label>`
-                )
-                .join('')}
-            </div>
-          </div>`
-          )
-          .join('')}
+        ${routines.map((r, id) => mobilityRoutineRow(week, r, id)).join('')}
       </div>
     </section>
   `;
+}
+
+// V4 §3: one tally row per routine — count vs weekly target with dots,
+// tap-to-increment, small minus to decrement. Target-1 routines behave
+// like the old checkbox (a tap on a full target-1 routine unticks it).
+function mobilityRoutineRow(week, routine, id) {
+  const count = getMobilityCount(week, id);
+  const target = getMobilityTarget(id, routine.weeklyTarget || 3);
+  return `
+    <div class="mobility-routine ${count >= target ? 'mob-hit' : ''}" data-routine="${id}">
+      <div class="mob-row">
+        <button class="mob-info" data-mob-detail="${id}">
+          <strong>${escapeHtml(routine.section)}</strong>
+          <span class="muted">${escapeHtml(routine.when)}</span>
+        </button>
+        <div class="mob-tally">
+          <button class="mob-btn mob-dec" data-mob-dec="${id}" aria-label="Decrement">−</button>
+          <button class="mob-count-btn" data-mob-inc="${id}" aria-label="Log one ${escapeHtml(routine.section)}">
+            <span class="mob-dots">${mobilityDots(count, target)}</span>
+            <span class="mob-count">${count}/${target}</span>
+          </button>
+        </div>
+      </div>
+      <div class="mob-detail hidden" data-mob-detail-body="${id}">
+        <div class="mob-target-row">
+          <span class="setting-label">Weekly target</span>
+          <div class="mob-tally">
+            <button class="mob-btn" data-mob-target-dec="${id}" aria-label="Lower target">−</button>
+            <span class="mob-target-val" data-mob-target-val="${id}">${target}</span>
+            <button class="mob-btn" data-mob-target-inc="${id}" aria-label="Raise target">+</button>
+          </div>
+        </div>
+        <div class="check-list">
+          ${routine.items.map((item) => `
+            <div class="check-row mob-item">
+              <span class="check-row-text">
+                <strong>${escapeHtml(item[0])}</strong>
+                <span class="muted">${escapeHtml(item[1])}</span>
+              </span>
+            </div>`).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function mobilityDots(count, target) {
+  let dots = '';
+  for (let i = 0; i < target; i += 1) {
+    dots += `<span class="mob-dot ${i < count ? 'mob-dot-filled' : ''}"></span>`;
+  }
+  return dots;
+}
+
+function refreshMobilityRoutine(container, week, id) {
+  const routines = getPlan().mobility || [];
+  const routine = routines[id];
+  const count = getMobilityCount(week, id);
+  const target = getMobilityTarget(id, routine.weeklyTarget || 3);
+  const row = container.querySelector(`.mobility-routine[data-routine="${id}"]`);
+  row.classList.toggle('mob-hit', count >= target);
+  row.querySelector('.mob-dots').innerHTML = mobilityDots(count, target);
+  row.querySelector('.mob-count').textContent = `${count}/${target}`;
+  const tv = row.querySelector(`[data-mob-target-val="${id}"]`);
+  if (tv) tv.textContent = target;
+  const hit = routines.filter((r, i) => getMobilityCount(week, i) >= getMobilityTarget(i, r.weeklyTarget || 3)).length;
+  const hitEl = container.querySelector('#mobility-hit');
+  if (hitEl) hitEl.textContent = hit;
 }
 
 // §C5 (v3) — GitHub-style daily activity grid for the last 12 weeks, with

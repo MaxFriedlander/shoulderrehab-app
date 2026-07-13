@@ -1497,6 +1497,87 @@ button, input {
 }
 .cardio-distance { text-align: left; padding-left: 10px; }
 
+
+/* ---------- V4 mobility weekly tally (§3) ---------- */
+.mobility-routine {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+
+.mobility-routine.mob-hit { border-color: var(--success); }
+
+.mob-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mob-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 4px 0;
+  flex: 1;
+  min-width: 0;
+  font-size: 0.85rem;
+}
+
+.mob-tally { display: flex; align-items: center; gap: 6px; }
+
+.mob-btn {
+  width: 36px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 1.1rem;
+  font-weight: 700;
+  position: relative;
+}
+.mob-btn::after { content: ''; position: absolute; inset: -4px; }
+
+.mob-count-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+
+.mob-hit .mob-count-btn { background: color-mix(in srgb, var(--success) 22%, var(--surface-2)); border-color: var(--success); }
+
+.mob-dots { display: flex; gap: 3px; }
+.mob-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid var(--text-muted);
+}
+.mob-dot-filled { background: var(--accent); border-color: var(--accent); }
+.mob-hit .mob-dot-filled { background: var(--success); border-color: var(--success); }
+
+.mob-count { font-weight: 800; font-variant-numeric: tabular-nums; font-size: 0.9rem; }
+
+.mob-detail { margin-top: 10px; border-top: 1px dashed var(--border); padding-top: 10px; }
+.mob-target-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.mob-target-val { min-width: 28px; text-align: center; font-weight: 800; font-variant-numeric: tabular-nums; }
+.mob-item { pointer-events: none; }
+
 /* ---------- Motion (§6) ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
