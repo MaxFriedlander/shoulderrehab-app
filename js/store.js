@@ -14,13 +14,18 @@ import { showToast } from './toast.js';
 import { getWeek } from './planData.js';
 
 const STORAGE_KEY = 'rft.userdata.v1';
-const SCHEMA_VERSION = 1;
+// Version history: 1 = v1–v3 app releases (shape-fill only migrations).
+// 2 = V4: mobility moves from per-item boolean ticks (weekMobility) to
+// per-routine integer tallies (mobilityLog). Versioned migrations below run
+// exactly once, gated on the stored schemaVersion.
+const SCHEMA_VERSION = 2;
 
 function emptyData() {
   return {
     schemaVersion: SCHEMA_VERSION,
     sessionLogs: {},    // key: `${week}_${sessionIndex}` -> session log
-    weekMobility: {},   // key: `${week}` -> { `${sectionIndex}_${itemIndex}`: bool | {done,date} }
+    weekMobility: {},   // LEGACY (schema 1): `${week}` -> { `${sectionIndex}_${itemIndex}`: bool | {done,date} }
+    mobilityLog: {},    // schema 2+: `${week}` -> { `${routineId}`: count }
     checkins: [],       // array of check-in entries, newest last
     shoulderChecks: [], // post-session pain checks: { id, date, week, sessionIndex, pain }
     kneeChecks: [],     // same shape as shoulderChecks
@@ -36,20 +41,50 @@ function emptyData() {
   };
 }
 
+// Shape-fill: idempotent, runs on every load, only adds missing keys with
+// defaults. Never destructive — any v1/v2/v3 blob loads with zero loss.
 function migrate(data) {
   if (!data || typeof data !== 'object') return emptyData();
   const base = emptyData();
-  return {
+  const out = {
     ...base,
     ...data,
-    schemaVersion: SCHEMA_VERSION,
     sessionLogs: data.sessionLogs || {},
     weekMobility: data.weekMobility || {},
+    mobilityLog: data.mobilityLog || {},
     checkins: Array.isArray(data.checkins) ? data.checkins : [],
     shoulderChecks: Array.isArray(data.shoulderChecks) ? data.shoulderChecks : [],
     kneeChecks: Array.isArray(data.kneeChecks) ? data.kneeChecks : [],
     meta: { ...base.meta, ...(data.meta || {}) },
+    schemaVersion: typeof data.schemaVersion === 'number' ? data.schemaVersion : 1,
   };
+  return runVersionedMigrations(out);
+}
+
+// Versioned migrations: each step runs exactly once per device, gated on
+// schemaVersion, then stamps the new version. Rollbacks never run these
+// backwards — old app code simply ignores the new keys.
+function runVersionedMigrations(data) {
+  if (data.schemaVersion < 2) {
+    // V4 mobility migration: the v1–v3 UI stored a boolean per ITEM within
+    // each mobility routine (`sec_item` keys); ticking any item meant "did
+    // some of this routine this week". The V4 tally counts whole-routine
+    // completions, so a routine with any truthy tick maps to count 1
+    // (per plan.md: true → 1, false/absent → 0). weekMobility is kept
+    // untouched as history; only mobilityLog is read going forward.
+    const log = {};
+    for (const [week, ticks] of Object.entries(data.weekMobility || {})) {
+      for (const [key, tick] of Object.entries(ticks || {})) {
+        if (!tick) continue;
+        const routineId = String(key).split('_')[0];
+        if (!log[week]) log[week] = {};
+        log[week][routineId] = Math.max(log[week][routineId] || 0, 1);
+      }
+    }
+    data.mobilityLog = { ...log, ...data.mobilityLog };
+    data.schemaVersion = 2;
+  }
+  return data;
 }
 
 let data = load();
@@ -251,6 +286,73 @@ export function setMobilityTick(week, sectionIndex, itemIndex, done) {
 
 export function getMobilityTicks(week) {
   return data.weekMobility[String(week)] || {};
+}
+
+// --- Mobility weekly tallies (V4, schema 2) ---
+// Counts are per program week and per routine; past weeks keep their counts
+// (the "reset" at a week boundary is just reading a fresh week's bucket).
+
+export function getMobilityCount(week, routineId) {
+  const weekLog = data.mobilityLog[String(week)] || {};
+  return weekLog[String(routineId)] || 0;
+}
+
+export function getMobilityLogForWeek(week) {
+  return data.mobilityLog[String(week)] || {};
+}
+
+export function incrementMobilityCount(week, routineId, delta = 1) {
+  const key = String(week);
+  if (!data.mobilityLog[key]) data.mobilityLog[key] = {};
+  const next = Math.max(0, (data.mobilityLog[key][String(routineId)] || 0) + delta);
+  data.mobilityLog[key][String(routineId)] = next;
+  touch();
+  return next;
+}
+
+// --- Mobility targets (V4) ---
+// User-edited weekly targets live in their own localStorage key and shadow
+// the plan's weeklyTarget values (same override philosophy as planOverrides,
+// simpler shape: { routineId: n }).
+
+const MOBILITY_TARGETS_KEY = 'mobilityTargets';
+
+function readMobilityTargets() {
+  try {
+    return JSON.parse(localStorage.getItem(MOBILITY_TARGETS_KEY)) || {};
+  } catch {
+    return {};
+  }
+}
+
+export function getMobilityTarget(routineId, planDefault = 3) {
+  const t = readMobilityTargets()[String(routineId)];
+  return Number.isFinite(t) && t > 0 ? t : planDefault;
+}
+
+export function setMobilityTarget(routineId, target) {
+  const targets = readMobilityTargets();
+  if (target == null) {
+    delete targets[String(routineId)];
+  } else {
+    targets[String(routineId)] = target;
+  }
+  try {
+    localStorage.setItem(MOBILITY_TARGETS_KEY, JSON.stringify(targets));
+  } catch (err) {
+    console.error('Failed to save mobility targets.', err);
+  }
+  notifyListeners();
+}
+
+export function exportMobilityTargets() {
+  return readMobilityTargets();
+}
+
+export function importMobilityTargets(targets) {
+  if (targets && typeof targets === 'object' && !Array.isArray(targets)) {
+    localStorage.setItem(MOBILITY_TARGETS_KEY, JSON.stringify(targets));
+  }
 }
 
 // --- Check-ins ---

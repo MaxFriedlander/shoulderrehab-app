@@ -140,3 +140,47 @@ describe('v3 store features', () => {
     expect(store.getCardioTicks(7)[0]).toBe(true); // legacy boolean survives round-trip
   });
 });
+
+describe('V4 schema 2: mobility booleans → counts (runs exactly once)', () => {
+  it('migrated legacy per-item ticks into per-routine counts', () => {
+    // V1_BLOB seeded weekMobility['7'] = { '0_0': true } (schemaVersion absent→1)
+    expect(store.getMobilityCount(7, 0)).toBe(1);
+    expect(store.getMobilityCount(7, 1)).toBe(0);
+    // legacy weekMobility kept untouched
+    expect(store.getMobilityTicks(7)['0_0']).toBe(true);
+  });
+
+  it('stamps schemaVersion 2 so the migration never re-runs', () => {
+    expect(store.exportData().schemaVersion).toBe(2);
+    // simulate re-import of already-migrated data with a manual count edit:
+    const blob = store.exportData();
+    blob.mobilityLog['7']['0'] = 4;
+    store.importData(blob);
+    expect(store.getMobilityCount(7, 0)).toBe(4); // not clobbered back to 1
+  });
+
+  it('tallies increment/decrement and clamp at 0; weeks are independent', () => {
+    store.incrementMobilityCount(8, 2);
+    store.incrementMobilityCount(8, 2);
+    expect(store.getMobilityCount(8, 2)).toBe(2);
+    store.incrementMobilityCount(8, 2, -1);
+    expect(store.getMobilityCount(8, 2)).toBe(1);
+    store.incrementMobilityCount(8, 2, -5);
+    expect(store.getMobilityCount(8, 2)).toBe(0);
+    expect(store.getMobilityCount(9, 2)).toBe(0); // other weeks untouched
+  });
+
+  it('mobility targets shadow plan defaults and round-trip', () => {
+    expect(store.getMobilityTarget(0, 5)).toBe(5); // plan default
+    store.setMobilityTarget(0, 4);
+    expect(store.getMobilityTarget(0, 5)).toBe(4); // user override wins
+    store.setMobilityTarget(0, null);
+    expect(store.getMobilityTarget(0, 5)).toBe(5); // cleared
+    store.setMobilityTarget(1, 7);
+    const exported = store.exportMobilityTargets();
+    expect(exported['1']).toBe(7);
+    store.setMobilityTarget(1, null);
+    store.importMobilityTargets(exported);
+    expect(store.getMobilityTarget(1, 3)).toBe(7);
+  });
+});
