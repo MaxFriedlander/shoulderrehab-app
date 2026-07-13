@@ -2,7 +2,7 @@
 // it never touches localStorage, so user logs are never affected
 // by an app update or cache eviction.
 // Keep in sync with CACHE_LABEL in js/version.js.
-const CACHE_NAME = 'rft-cache-v5';
+const CACHE_NAME = 'rft-cache-v6';
 
 const PRECACHE_URLS = [
   './',
@@ -29,6 +29,7 @@ const PRECACHE_URLS = [
   './js/views/backup.js',
   './js/views/whatsnew.js',
   './js/views/more.js',
+  './js/views/editsheet.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-512-maskable.png',

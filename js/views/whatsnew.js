@@ -4,6 +4,29 @@ import { escapeHtml } from '../utils.js';
 // Static, hand-written changelog. Newest release first.
 const RELEASES = [
   {
+    version: '4.0.0',
+    date: '13 Jul 2026',
+    groups: [
+      {
+        title: 'New',
+        items: [
+          'Upper body strength integrated across all 28 weeks — overhead press from W9 (physio gate), a proper arm progression, close-grip pressing instead of dips (excluded entirely)',
+          'Edit the plan live: tap the pencil on any exercise to edit, swap, remove or add — this week, from this week on, or all weeks. Edits never touch the plan itself and can be restored any time',
+          'Mobility routines are weekly tallies now: count vs target with dots, editable targets',
+          'Cardio items log duration and distance/level — no kg, reps or RPE anywhere cardio appears',
+          'Upper Body tab in Reference: per-muscle progression and the 60-minute time rules',
+        ],
+      },
+      {
+        title: 'Changed',
+        items: [
+          'W9 and W17 focus updated (overhead enters W9 now); S2 sessions trimmed to protect the 60-minute target',
+          'Backups now carry plan edits and mobility targets',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.0.0',
     date: '9 Jul 2026',
     groups: [
