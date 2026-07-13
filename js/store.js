@@ -355,6 +355,94 @@ export function importMobilityTargets(targets) {
   }
 }
 
+// --- Plan overrides (V4 feature 2) ---
+// plan_data.json is a read-only template; every user edit lives here, in
+// its own localStorage key, merged over the template at render time by
+// planData.getEffectiveWeek(). The template is never mutated.
+
+const PLAN_OVERRIDES_KEY = 'planOverrides';
+const OVERRIDE_SCOPES = new Set(['week', 'onward', 'all']);
+const OVERRIDE_OPS = new Set(['replace', 'edit', 'remove', 'add']);
+
+function readPlanOverrides() {
+  try {
+    const v = JSON.parse(localStorage.getItem(PLAN_OVERRIDES_KEY));
+    if (v && v.version === 1 && Array.isArray(v.overrides)) return v;
+  } catch {
+    // fall through to empty
+  }
+  return { version: 1, overrides: [] };
+}
+
+function writePlanOverrides(v) {
+  try {
+    localStorage.setItem(PLAN_OVERRIDES_KEY, JSON.stringify(v));
+  } catch (err) {
+    console.error('Failed to save plan overrides.', err);
+    showToast('Saving plan edit failed — storage may be full.', { type: 'error' });
+  }
+  notifyListeners();
+}
+
+export function getPlanOverridesArray() {
+  return readPlanOverrides().overrides;
+}
+
+export function addPlanOverride({ target, scope, op, exercise }) {
+  const v = readPlanOverrides();
+  const ov = {
+    id: `ov_${Date.now()}_${uid()}`,
+    target,
+    scope: OVERRIDE_SCOPES.has(scope) ? scope : 'onward',
+    op,
+    created: new Date().toISOString(),
+  };
+  if (exercise) ov.exercise = exercise;
+  v.overrides.push(ov);
+  writePlanOverrides(v);
+  return ov;
+}
+
+export function removePlanOverrides(ids) {
+  const drop = new Set(ids);
+  const v = readPlanOverrides();
+  v.overrides = v.overrides.filter((o) => !drop.has(o.id));
+  writePlanOverrides(v);
+}
+
+export function resetPlanOverrides() {
+  writePlanOverrides({ version: 1, overrides: [] });
+}
+
+// Shape validation for backup import: malformed override sets are rejected
+// wholesale rather than partially applied (plan.md §2.6).
+export function validatePlanOverrides(obj) {
+  if (!obj || typeof obj !== 'object' || obj.version !== 1 || !Array.isArray(obj.overrides)) return false;
+  return obj.overrides.every((o) =>
+    o && typeof o === 'object'
+    && typeof o.id === 'string'
+    && o.target && typeof o.target === 'object'
+    && Number.isFinite(o.target.week)
+    && typeof o.target.session === 'string'
+    && Number.isFinite(o.target.index)
+    && OVERRIDE_SCOPES.has(o.scope)
+    && OVERRIDE_OPS.has(o.op)
+    && (o.op === 'remove' || (o.exercise && typeof o.exercise === 'object'))
+  );
+}
+
+export function exportPlanOverrides() {
+  return readPlanOverrides();
+}
+
+export function importPlanOverrides(obj) {
+  if (obj == null) return; // absent in old backups — fine
+  if (!validatePlanOverrides(obj)) {
+    throw new Error('Backup contains a malformed plan-edits section — plan edits were not imported.');
+  }
+  writePlanOverrides(obj);
+}
+
 // --- Check-ins ---
 
 export function getCheckins() {

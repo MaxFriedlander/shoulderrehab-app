@@ -1,4 +1,4 @@
-import { getPlan } from '../planData.js';
+import { getPlan, getEffectiveWeek } from '../planData.js';
 import { escapeHtml } from '../utils.js';
 import { navigate } from '../router.js';
 import { computeCurrentWeek } from './home.js';
@@ -60,7 +60,8 @@ function isCardioExercise(ex) {
 // picture are grouped into a range card.
 function cardioSummaryRanges() {
   const plan = getPlan();
-  const summaries = plan.weeks.map((w) => {
+  const summaries = plan.weeks.map((tw) => {
+    const w = getEffectiveWeek(tw.week);
     const inSession = [];
     for (const s of w.sessions) {
       const short = s.label.split('·')[0].trim();

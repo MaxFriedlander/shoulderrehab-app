@@ -1,4 +1,4 @@
-import { getWeek, getExerciseCue, getPlan } from '../planData.js';
+import { getEffectiveWeek, getExerciseCue, getPlan } from '../planData.js';
 import { escapeHtml } from '../utils.js';
 import {
   getSessionLog,
@@ -39,7 +39,7 @@ let focusSessionKey = null;
 export function render(container, params) {
   const week = parseInt(params.week, 10);
   const sessionIndex = parseInt(params.sessionIndex, 10);
-  const weekData = getWeek(week);
+  const weekData = getEffectiveWeek(week);
   const session = weekData && weekData.sessions[sessionIndex];
 
   if (!session) {

@@ -1,6 +1,13 @@
 // Read-only access to the program definition (plan_data.json).
 // This module never writes user data — it is the single source of truth
 // for training content, fetched once and cached in memory + the SW cache.
+//
+// V4: user plan edits live in the planOverrides store layer and are merged
+// over the template at read time via getEffectiveWeek(). The template is
+// never mutated. (Circular import with store.js is safe: both modules only
+// call each other inside function bodies, never during module evaluation.)
+
+import { getPlanOverridesArray } from './store.js';
 
 let plan = null;
 let loadPromise = null;
@@ -45,6 +52,61 @@ export function getPhaseForWeek(weekNumber) {
 export function getExerciseCue(name) {
   const cues = getPlan().exerciseCues || {};
   return cues[name] || null;
+}
+
+// --- V4 override merge layer -------------------------------------------------
+
+// Does an override apply to this week? scope "week" = that week only,
+// "onward" = from target.week to the end, "all" = every week.
+function overrideMatchesWeek(ov, weekNumber) {
+  if (ov.scope === 'all') return true;
+  if (ov.scope === 'onward') return weekNumber >= ov.target.week;
+  return ov.target.week === weekNumber;
+}
+
+// Sessions are matched by label prefix (S1/S2/S3/S4) because labels vary by
+// phase; the sentinel session "cardio" targets the weekly cardio array.
+function sessionPrefix(label) {
+  return String(label).split('·')[0].trim();
+}
+
+function findTargetList(week, ov) {
+  if (ov.target.session === 'cardio') return week.cardio;
+  const session = week.sessions.find((s) => sessionPrefix(s.label) === ov.target.session);
+  return session ? session.exercises : null;
+}
+
+// Pure: applies overrides (in array order — later wins) to an already-cloned
+// week object and returns it. Exported for unit tests.
+export function applyOverridesToWeek(week, overrides) {
+  for (const ov of overrides) {
+    if (!overrideMatchesWeek(ov, week.week)) continue;
+    const list = findTargetList(week, ov);
+    if (!list) continue;
+    const i = ov.target.index;
+    if (ov.op === 'add') {
+      list.splice(Math.min(Math.max(i, 0), list.length), 0, { ...ov.exercise, edited: true });
+    } else if (i < 0 || i >= list.length) {
+      continue; // slot no longer exists in this week — skip safely
+    } else if (ov.op === 'remove') {
+      list.splice(i, 1);
+    } else if (ov.op === 'replace') {
+      list[i] = { ...ov.exercise, edited: true };
+    } else if (ov.op === 'edit') {
+      list[i] = { ...list[i], ...ov.exercise, edited: true };
+    }
+  }
+  return week;
+}
+
+// The one read path for week content: deep-clones the template week (callers
+// can never mutate the template through it) and applies matching overrides.
+export function getEffectiveWeek(weekNumber) {
+  const template = getWeek(weekNumber);
+  if (!template) return null;
+  const clone = JSON.parse(JSON.stringify(template));
+  const overrides = getPlanOverridesArray();
+  return overrides.length ? applyOverridesToWeek(clone, overrides) : clone;
 }
 
 // Every exercise appearance across the whole program, in program order,

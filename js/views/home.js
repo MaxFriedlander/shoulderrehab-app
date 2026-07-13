@@ -1,4 +1,4 @@
-import { getPlan, getWeek, getPhase, getTotalWeeks } from '../planData.js';
+import { getPlan, getEffectiveWeek, getPhase, getTotalWeeks } from '../planData.js';
 import { weekNumberForDate, todayLocal, escapeHtml } from '../utils.js';
 import {
   countSessionsDoneForWeek,
@@ -26,7 +26,7 @@ export function render(container, params) {
   if (!Number.isFinite(week) || week < 1 || week > totalWeeks) week = currentWeek;
   setLastOpenedWeek(week);
 
-  const weekData = getWeek(week);
+  const weekData = getEffectiveWeek(week);
   const phase = getPhase(weekData.phase);
   const doneCount = countSessionsDoneForWeek(week);
   const floor = getPlan().meta.sessionsFloor;
