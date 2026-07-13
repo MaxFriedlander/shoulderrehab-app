@@ -22,7 +22,8 @@
       "Mobility is a strength problem.",
       "Pain rules: sharp joint/abdominal pain = stop; muscle fatigue = fine.",
       "Consistency beats intensity."
-    ]
+    ],
+    "planVersion": 4
   },
   "phases": [
     {
@@ -81,7 +82,8 @@
             {
               "name": "Stairmaster / incline walk",
               "prescription": "20–30 min",
-              "tempo": "Zone 2"
+              "tempo": "Zone 2",
+              "type": "cardio"
             },
             {
               "name": "Knee isometrics (Spanish squat / wall sit)",
@@ -106,7 +108,8 @@
             {
               "name": "Cardio (bike / walk / stairs)",
               "prescription": "25–30 min",
-              "tempo": "Zone 2"
+              "tempo": "Zone 2",
+              "type": "cardio"
             },
             {
               "name": "Glute bridge",
@@ -146,9 +149,26 @@
             {
               "name": "Easy walk",
               "prescription": "20 min",
-              "tempo": "easy"
+              "tempo": "easy",
+              "type": "cardio"
+            },
+            {
+              "name": "Seated cable row (light)",
+              "prescription": "2 × 12",
+              "tempo": "2s"
+            },
+            {
+              "name": "Triceps pushdown (elbow pinned)",
+              "prescription": "2 × 12",
+              "tempo": "2s"
+            },
+            {
+              "name": "Biceps curl (very light)",
+              "prescription": "2 × 12",
+              "tempo": "3s lower"
             }
-          ]
+          ],
+          "note": "Upper primer: seated/supported only. Skip if abdomen is sore. This is groove work, RPE 5, nothing near failure."
         },
         {
           "label": "S4 · (optional 4th) Cardio or Mobility",
@@ -156,7 +176,8 @@
             {
               "name": "Zone-2 cardio OR mobility flow",
               "prescription": "20–30 min",
-              "tempo": "easy"
+              "tempo": "easy",
+              "type": "cardio"
             }
           ]
         }
@@ -177,7 +198,8 @@
             {
               "name": "Stairmaster / incline walk",
               "prescription": "20–30 min",
-              "tempo": "Zone 2"
+              "tempo": "Zone 2",
+              "type": "cardio"
             },
             {
               "name": "Knee isometrics (Spanish squat / wall sit)",
@@ -202,7 +224,8 @@
             {
               "name": "Cardio (bike / walk / stairs)",
               "prescription": "25–30 min",
-              "tempo": "Zone 2"
+              "tempo": "Zone 2",
+              "type": "cardio"
             },
             {
               "name": "Glute bridge",
@@ -242,9 +265,26 @@
             {
               "name": "Easy walk",
               "prescription": "20 min",
-              "tempo": "easy"
+              "tempo": "easy",
+              "type": "cardio"
+            },
+            {
+              "name": "Seated cable row (light)",
+              "prescription": "3 × 12",
+              "tempo": "2s"
+            },
+            {
+              "name": "Triceps pushdown (elbow pinned)",
+              "prescription": "3 × 12",
+              "tempo": "2s"
+            },
+            {
+              "name": "Biceps curl (very light)",
+              "prescription": "3 × 12",
+              "tempo": "3s lower"
             }
-          ]
+          ],
+          "note": "Upper primer: seated/supported only. Skip if abdomen is sore. This is groove work, RPE 5, nothing near failure."
         },
         {
           "label": "S4 · (optional 4th) Cardio or Mobility",
@@ -252,7 +292,8 @@
             {
               "name": "Zone-2 cardio OR mobility flow",
               "prescription": "20–30 min",
-              "tempo": "easy"
+              "tempo": "easy",
+              "type": "cardio"
             }
           ]
         }
@@ -336,9 +377,9 @@
               "tempo": "slow"
             },
             {
-              "name": "Biceps / triceps",
-              "prescription": "2 × 12 @ RPE 8–9",
-              "tempo": "—"
+              "name": "Biceps curl + triceps pushdown (superset)",
+              "prescription": "2 × 12",
+              "tempo": "light, 3s lower on curls"
             }
           ]
         },
@@ -407,12 +448,14 @@
         {
           "name": "Zone 2 (stairs / walk / bike / ruck)",
           "prescription": "25–30 min",
-          "tempo": "easy"
+          "tempo": "easy",
+          "type": "cardio"
         },
         {
           "name": "Zone 2 (+ light intervals W5–6)",
           "prescription": "25–30 min",
-          "tempo": "easy→interval"
+          "tempo": "easy→interval",
+          "type": "cardio"
         }
       ]
     },
@@ -493,9 +536,9 @@
               "tempo": "slow"
             },
             {
-              "name": "Biceps / triceps",
-              "prescription": "2 × 12 @ RPE 8–9",
-              "tempo": "—"
+              "name": "Biceps curl + triceps pushdown (superset)",
+              "prescription": "2 × 12",
+              "tempo": "light, 3s lower on curls"
             }
           ]
         },
@@ -564,12 +607,14 @@
         {
           "name": "Zone 2 (stairs / walk / bike / ruck)",
           "prescription": "25–30 min",
-          "tempo": "easy"
+          "tempo": "easy",
+          "type": "cardio"
         },
         {
           "name": "Zone 2 (+ light intervals W5–6)",
           "prescription": "25–30 min",
-          "tempo": "easy→interval"
+          "tempo": "easy→interval",
+          "type": "cardio"
         }
       ]
     },
@@ -640,7 +685,7 @@
               "tempo": "2s"
             },
             {
-              "name": "Machine chest press / neutral DB press",
+              "name": "Incline DB press (neutral, light) OR machine chest press",
               "prescription": "3 × 10",
               "tempo": "2s · light"
             },
@@ -650,9 +695,9 @@
               "tempo": "slow"
             },
             {
-              "name": "Biceps / triceps",
-              "prescription": "2 × 12 @ RPE 8–9",
-              "tempo": "—"
+              "name": "Biceps curl + triceps pushdown (superset)",
+              "prescription": "2 × 12",
+              "tempo": "light, 3s lower on curls"
             }
           ]
         },
@@ -713,6 +758,11 @@
               "name": "Farmer's carry",
               "prescription": "3 × 30 m",
               "tempo": "heavy-ish"
+            },
+            {
+              "name": "Hammer curl",
+              "prescription": "2 × 12",
+              "tempo": "controlled"
             }
           ]
         }
@@ -721,12 +771,14 @@
         {
           "name": "Zone 2 (stairs / walk / bike / ruck)",
           "prescription": "25–30 min",
-          "tempo": "easy"
+          "tempo": "easy",
+          "type": "cardio"
         },
         {
           "name": "Zone 2 (+ light intervals W5–6)",
           "prescription": "25–30 min",
-          "tempo": "easy→interval"
+          "tempo": "easy→interval",
+          "type": "cardio"
         }
       ]
     },
@@ -797,7 +849,7 @@
               "tempo": "2s"
             },
             {
-              "name": "Machine chest press / neutral DB press",
+              "name": "Incline DB press (neutral, light) OR machine chest press",
               "prescription": "3 × 10",
               "tempo": "2s · light"
             },
@@ -807,9 +859,9 @@
               "tempo": "slow"
             },
             {
-              "name": "Biceps / triceps",
-              "prescription": "2 × 12 @ RPE 8–9",
-              "tempo": "—"
+              "name": "Biceps curl + triceps pushdown (superset)",
+              "prescription": "2 × 12",
+              "tempo": "light, 3s lower on curls"
             }
           ]
         },
@@ -870,6 +922,11 @@
               "name": "Farmer's carry",
               "prescription": "3 × 30 m",
               "tempo": "heavy-ish"
+            },
+            {
+              "name": "Hammer curl",
+              "prescription": "2 × 12",
+              "tempo": "controlled"
             }
           ]
         }
@@ -878,12 +935,14 @@
         {
           "name": "Zone 2 (stairs / walk / bike / ruck)",
           "prescription": "25–30 min",
-          "tempo": "easy"
+          "tempo": "easy",
+          "type": "cardio"
         },
         {
           "name": "Zone 2 (+ light intervals W5–6)",
           "prescription": "25–30 min",
-          "tempo": "easy→interval"
+          "tempo": "easy→interval",
+          "type": "cardio"
         }
       ]
     },
@@ -954,13 +1013,13 @@
               "tempo": "2s"
             },
             {
-              "name": "Landmine press",
-              "prescription": "— (starts W9) @ RPE 7–8",
-              "tempo": "2s · W9+"
+              "name": "Neutral-grip DB shoulder press",
+              "prescription": "starts W9",
+              "tempo": "—"
             },
             {
               "name": "Chest-supported row",
-              "prescription": "4 × 10 @ RPE 7–8",
+              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
@@ -1030,17 +1089,12 @@
           "exercises": [
             {
               "name": "Incline DB press (neutral)",
-              "prescription": "4 × 10 @ RPE 7–8",
+              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Barbell / chest-supported row",
               "prescription": "4 × 8 @ RPE 7–8",
-              "tempo": "2s"
-            },
-            {
-              "name": "Wide-ish lat pulldown",
-              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
@@ -1052,6 +1106,11 @@
               "name": "Farmer's carry",
               "prescription": "3 × 30 m",
               "tempo": "heavy"
+            },
+            {
+              "name": "EZ-bar or hammer curl",
+              "prescription": "2 × 10-12",
+              "tempo": "controlled"
             }
           ]
         }
@@ -1060,12 +1119,14 @@
         {
           "name": "Zone 2",
           "prescription": "30–40 min",
-          "tempo": "easy"
+          "tempo": "easy",
+          "type": "cardio"
         },
         {
           "name": "Intervals (bike/stairmaster)",
           "prescription": "4 × 2 min hard / 2 min easy",
-          "tempo": "RPE 8"
+          "tempo": "RPE 8",
+          "type": "cardio"
         }
       ]
     },
@@ -1136,13 +1197,13 @@
               "tempo": "2s"
             },
             {
-              "name": "Landmine press",
-              "prescription": "— (starts W9) @ RPE 7–8",
-              "tempo": "2s · W9+"
+              "name": "Neutral-grip DB shoulder press",
+              "prescription": "starts W9",
+              "tempo": "—"
             },
             {
               "name": "Chest-supported row",
-              "prescription": "4 × 10 @ RPE 7–8",
+              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
@@ -1212,17 +1273,12 @@
           "exercises": [
             {
               "name": "Incline DB press (neutral)",
-              "prescription": "4 × 10 @ RPE 7–8",
+              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
               "name": "Barbell / chest-supported row",
               "prescription": "4 × 8 @ RPE 7–8",
-              "tempo": "2s"
-            },
-            {
-              "name": "Wide-ish lat pulldown",
-              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
@@ -1234,6 +1290,11 @@
               "name": "Farmer's carry",
               "prescription": "3 × 30 m",
               "tempo": "heavy"
+            },
+            {
+              "name": "EZ-bar or hammer curl",
+              "prescription": "2 × 10-12",
+              "tempo": "controlled"
             }
           ]
         }
@@ -1242,12 +1303,14 @@
         {
           "name": "Zone 2",
           "prescription": "30–40 min",
-          "tempo": "easy"
+          "tempo": "easy",
+          "type": "cardio"
         },
         {
           "name": "Intervals (bike/stairmaster)",
           "prescription": "4 × 2 min hard / 2 min easy",
-          "tempo": "RPE 8"
+          "tempo": "RPE 8",
+          "type": "cardio"
         }
       ]
     },
@@ -1255,7 +1318,7 @@
       "week": 9,
       "dates": "14 Sep – 20 Sep",
       "phase": 2,
-      "focus": "Landmine press comes in. Core loaded now abdomen's healed.",
+      "focus": "Overhead press enters (light, physio gate). Landmine starts in S4. Core loaded now abdomen's healed.",
       "deload": false,
       "christmas": false,
       "sessions": [
@@ -1318,13 +1381,13 @@
               "tempo": "2s"
             },
             {
-              "name": "Landmine press",
-              "prescription": "3 × 10 @ RPE 7–8",
-              "tempo": "2s · W9+"
+              "name": "Neutral-grip DB shoulder press",
+              "prescription": "2 × 10 (light) @ RPE 6-7",
+              "tempo": "2s"
             },
             {
               "name": "Chest-supported row",
-              "prescription": "4 × 10 @ RPE 7–8",
+              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
@@ -1394,7 +1457,7 @@
           "exercises": [
             {
               "name": "Incline DB press (neutral)",
-              "prescription": "4 × 10 @ RPE 7–8",
+              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
@@ -1403,8 +1466,8 @@
               "tempo": "2s"
             },
             {
-              "name": "Wide-ish lat pulldown",
-              "prescription": "3 × 10 @ RPE 7–8",
+              "name": "Landmine press",
+              "prescription": "3 × 10 @ RPE 7-8",
               "tempo": "2s"
             },
             {
@@ -1416,6 +1479,11 @@
               "name": "Farmer's carry",
               "prescription": "3 × 30 m",
               "tempo": "heavy"
+            },
+            {
+              "name": "EZ/hammer curl + overhead triceps extension (superset)",
+              "prescription": "2 × 10-12",
+              "tempo": "2s, extensions light"
             }
           ]
         }
@@ -1424,12 +1492,14 @@
         {
           "name": "Zone 2",
           "prescription": "30–40 min",
-          "tempo": "easy"
+          "tempo": "easy",
+          "type": "cardio"
         },
         {
           "name": "Intervals (bike/stairmaster)",
           "prescription": "4 × 2 min hard / 2 min easy",
-          "tempo": "RPE 8"
+          "tempo": "RPE 8",
+          "type": "cardio"
         }
       ]
     },
@@ -1500,13 +1570,13 @@
               "tempo": "2s"
             },
             {
-              "name": "Landmine press",
-              "prescription": "3 × 10 @ RPE 7–8",
-              "tempo": "2s · W9+"
+              "name": "Neutral-grip DB shoulder press",
+              "prescription": "2 × 10 (light) @ RPE 6-7",
+              "tempo": "2s"
             },
             {
               "name": "Chest-supported row",
-              "prescription": "4 × 10 @ RPE 7–8",
+              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
@@ -1576,7 +1646,7 @@
           "exercises": [
             {
               "name": "Incline DB press (neutral)",
-              "prescription": "4 × 10 @ RPE 7–8",
+              "prescription": "3 × 10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
@@ -1585,8 +1655,8 @@
               "tempo": "2s"
             },
             {
-              "name": "Wide-ish lat pulldown",
-              "prescription": "3 × 10 @ RPE 7–8",
+              "name": "Landmine press",
+              "prescription": "3 × 10 @ RPE 7-8",
               "tempo": "2s"
             },
             {
@@ -1598,6 +1668,11 @@
               "name": "Farmer's carry",
               "prescription": "3 × 30 m",
               "tempo": "heavy"
+            },
+            {
+              "name": "EZ/hammer curl + overhead triceps extension (superset)",
+              "prescription": "2 × 10-12",
+              "tempo": "2s, extensions light"
             }
           ]
         }
@@ -1606,12 +1681,14 @@
         {
           "name": "Zone 2",
           "prescription": "30–40 min",
-          "tempo": "easy"
+          "tempo": "easy",
+          "type": "cardio"
         },
         {
           "name": "Intervals (bike/stairmaster)",
           "prescription": "4 × 2 min hard / 2 min easy",
-          "tempo": "RPE 8"
+          "tempo": "RPE 8",
+          "type": "cardio"
         }
       ]
     },
@@ -1682,13 +1759,13 @@
               "tempo": "controlled"
             },
             {
-              "name": "Landmine press",
-              "prescription": "3 × 8–10 @ RPE 7–8",
-              "tempo": "2s · W9+"
+              "name": "Neutral-grip DB shoulder press",
+              "prescription": "3 × 10 @ RPE 7",
+              "tempo": "2s"
             },
             {
               "name": "Chest-supported row",
-              "prescription": "4 × 8–10 @ RPE 7–8",
+              "prescription": "3 × 8–10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
@@ -1758,7 +1835,7 @@
           "exercises": [
             {
               "name": "Incline DB press (neutral)",
-              "prescription": "4 × 8–10 @ RPE 7–8",
+              "prescription": "3 × 8–10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
@@ -1767,8 +1844,8 @@
               "tempo": "2s"
             },
             {
-              "name": "Wide-ish lat pulldown",
-              "prescription": "3 × 8–10 @ RPE 7–8",
+              "name": "Landmine press",
+              "prescription": "3 × 10 @ RPE 7-8",
               "tempo": "2s"
             },
             {
@@ -1780,6 +1857,11 @@
               "name": "Farmer's carry",
               "prescription": "3 × 30 m",
               "tempo": "heavy"
+            },
+            {
+              "name": "EZ/hammer curl + overhead triceps extension (superset)",
+              "prescription": "2 × 10-12",
+              "tempo": "2s, extensions light"
             }
           ]
         }
@@ -1788,12 +1870,14 @@
         {
           "name": "Zone 2",
           "prescription": "30–40 min",
-          "tempo": "easy"
+          "tempo": "easy",
+          "type": "cardio"
         },
         {
           "name": "Intervals (bike/stairmaster)",
           "prescription": "4 × 2 min hard / 2 min easy",
-          "tempo": "RPE 8"
+          "tempo": "RPE 8",
+          "type": "cardio"
         }
       ]
     },
@@ -1864,13 +1948,13 @@
               "tempo": "controlled"
             },
             {
-              "name": "Landmine press",
-              "prescription": "3 × 8–10 @ RPE 7–8",
-              "tempo": "2s · W9+"
+              "name": "Neutral-grip DB shoulder press",
+              "prescription": "3 × 10 @ RPE 7",
+              "tempo": "2s"
             },
             {
               "name": "Chest-supported row",
-              "prescription": "4 × 8–10 @ RPE 7–8",
+              "prescription": "3 × 8–10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
@@ -1940,7 +2024,7 @@
           "exercises": [
             {
               "name": "Incline DB press (neutral)",
-              "prescription": "4 × 8–10 @ RPE 7–8",
+              "prescription": "3 × 8–10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
@@ -1949,8 +2033,8 @@
               "tempo": "2s"
             },
             {
-              "name": "Wide-ish lat pulldown",
-              "prescription": "3 × 8–10 @ RPE 7–8",
+              "name": "Landmine press",
+              "prescription": "3 × 10 @ RPE 7-8",
               "tempo": "2s"
             },
             {
@@ -1962,6 +2046,16 @@
               "name": "Farmer's carry",
               "prescription": "3 × 30 m",
               "tempo": "heavy"
+            },
+            {
+              "name": "EZ/hammer curl + overhead triceps extension (superset)",
+              "prescription": "2 × 10-12",
+              "tempo": "2s, extensions light"
+            },
+            {
+              "name": "Close-grip push-up (hands inside shoulders)",
+              "prescription": "2 × 8",
+              "tempo": "controlled"
             }
           ]
         }
@@ -1970,12 +2064,14 @@
         {
           "name": "Zone 2",
           "prescription": "30–40 min",
-          "tempo": "easy"
+          "tempo": "easy",
+          "type": "cardio"
         },
         {
           "name": "Intervals (bike/stairmaster)",
           "prescription": "4 × 2 min hard / 2 min easy",
-          "tempo": "RPE 8"
+          "tempo": "RPE 8",
+          "type": "cardio"
         }
       ]
     },
@@ -2046,13 +2142,13 @@
               "tempo": "2s"
             },
             {
-              "name": "Landmine press",
-              "prescription": "3 × 10",
-              "tempo": "2s · W9+"
+              "name": "Neutral-grip DB shoulder press",
+              "prescription": "2 × 10",
+              "tempo": "deload · 2s"
             },
             {
               "name": "Chest-supported row",
-              "prescription": "4 × 10",
+              "prescription": "3 × 10",
               "tempo": "2s"
             },
             {
@@ -2117,7 +2213,7 @@
           "exercises": [
             {
               "name": "Incline DB press (neutral)",
-              "prescription": "4 × 10",
+              "prescription": "3 × 10",
               "tempo": "2s"
             },
             {
@@ -2126,9 +2222,9 @@
               "tempo": "2s"
             },
             {
-              "name": "Wide-ish lat pulldown",
-              "prescription": "3 × 10",
-              "tempo": "2s"
+              "name": "Landmine press",
+              "prescription": "2 × 10",
+              "tempo": "deload · 2s"
             },
             {
               "name": "Rear-delt fly + face pull",
@@ -2139,6 +2235,11 @@
               "name": "Farmer's carry",
               "prescription": "3 × 30 m",
               "tempo": "heavy"
+            },
+            {
+              "name": "EZ-bar or hammer curl",
+              "prescription": "2 × 10",
+              "tempo": "deload"
             }
           ]
         }
@@ -2147,12 +2248,14 @@
         {
           "name": "Zone 2",
           "prescription": "30–40 min",
-          "tempo": "easy"
+          "tempo": "easy",
+          "type": "cardio"
         },
         {
           "name": "Intervals (bike/stairmaster)",
           "prescription": "4 × 2 min hard / 2 min easy",
-          "tempo": "RPE 8"
+          "tempo": "RPE 8",
+          "type": "cardio"
         }
       ]
     },
@@ -2223,13 +2326,13 @@
               "tempo": "controlled"
             },
             {
-              "name": "Landmine press",
-              "prescription": "3 × 8–10 @ RPE 7–8",
-              "tempo": "2s · W9+"
+              "name": "Neutral-grip DB shoulder press",
+              "prescription": "3 × 10 @ RPE 7",
+              "tempo": "2s"
             },
             {
               "name": "Chest-supported row",
-              "prescription": "4 × 8–10 @ RPE 7–8",
+              "prescription": "3 × 8–10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
@@ -2299,7 +2402,7 @@
           "exercises": [
             {
               "name": "Incline DB press (neutral)",
-              "prescription": "4 × 8–10 @ RPE 7–8",
+              "prescription": "3 × 8–10 @ RPE 7–8",
               "tempo": "2s"
             },
             {
@@ -2308,8 +2411,8 @@
               "tempo": "2s"
             },
             {
-              "name": "Wide-ish lat pulldown",
-              "prescription": "3 × 8–10 @ RPE 7–8",
+              "name": "Landmine press",
+              "prescription": "3 × 10 @ RPE 7-8",
               "tempo": "2s"
             },
             {
@@ -2321,6 +2424,16 @@
               "name": "Farmer's carry",
               "prescription": "3 × 30 m",
               "tempo": "heavy"
+            },
+            {
+              "name": "EZ/hammer curl + overhead triceps extension (superset)",
+              "prescription": "2 × 10-12",
+              "tempo": "2s, extensions light"
+            },
+            {
+              "name": "Close-grip push-up (hands inside shoulders)",
+              "prescription": "3 × 8",
+              "tempo": "controlled"
             }
           ]
         }
@@ -2329,12 +2442,14 @@
         {
           "name": "Zone 2",
           "prescription": "30–40 min",
-          "tempo": "easy"
+          "tempo": "easy",
+          "type": "cardio"
         },
         {
           "name": "Intervals (bike/stairmaster)",
           "prescription": "4 × 2 min hard / 2 min easy",
-          "tempo": "RPE 8"
+          "tempo": "RPE 8",
+          "type": "cardio"
         }
       ]
     },
@@ -2406,8 +2521,8 @@
             },
             {
               "name": "Neutral-grip DB shoulder press",
-              "prescription": "— (starts W17) @ RPE 7–8",
-              "tempo": "2s · W17+"
+              "prescription": "3 × 6-8 @ RPE 8",
+              "tempo": "2s"
             },
             {
               "name": "Weighted chin-up OR heavy row",
@@ -2415,24 +2530,14 @@
               "tempo": "2s / 2–3 min"
             },
             {
-              "name": "Single-arm DB row",
-              "prescription": "3 × 8/side @ RPE 7–8",
-              "tempo": "2s"
-            },
-            {
               "name": "Rear delt + arms",
               "prescription": "3 × 12 @ RPE 8–9",
-              "tempo": "—"
+              "tempo": "superset"
             },
             {
               "name": "Dead hang",
               "prescription": "2 × 20–40s",
-              "tempo": "relaxed shoulders"
-            },
-            {
-              "name": "Bottom-up KB carry",
-              "prescription": "3 × 20m/side",
-              "tempo": "light, wrist stacked"
+              "tempo": "during rear-delt/arm rests"
             }
           ]
         },
@@ -2486,12 +2591,12 @@
           "exercises": [
             {
               "name": "Incline press",
-              "prescription": "4 × 6 @ RPE 8",
+              "prescription": "3 × 6 @ RPE 8",
               "tempo": "2s"
             },
             {
               "name": "Pull-up / row",
-              "prescription": "4 × 6 @ RPE 8",
+              "prescription": "3 × 6 @ RPE 8",
               "tempo": "2s"
             },
             {
@@ -2503,6 +2608,16 @@
               "name": "Rear delt + carry",
               "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "—"
+            },
+            {
+              "name": "Close-grip push-up",
+              "prescription": "3 × 8-12",
+              "tempo": "controlled"
+            },
+            {
+              "name": "EZ-bar curl + overhead triceps extension (superset)",
+              "prescription": "3 × 8-10",
+              "tempo": "controlled"
             }
           ]
         }
@@ -2511,12 +2626,14 @@
         {
           "name": "Zone 2",
           "prescription": "40–45 min",
-          "tempo": "easy"
+          "tempo": "easy",
+          "type": "cardio"
         },
         {
           "name": "Intervals",
           "prescription": "5 × 3 min hard / 2 min easy",
-          "tempo": "RPE 8"
+          "tempo": "RPE 8",
+          "type": "cardio"
         }
       ]
     },
@@ -2588,8 +2705,8 @@
             },
             {
               "name": "Neutral-grip DB shoulder press",
-              "prescription": "— (starts W17) @ RPE 7–8",
-              "tempo": "2s · W17+"
+              "prescription": "3 × 6-8 @ RPE 8",
+              "tempo": "2s"
             },
             {
               "name": "Weighted chin-up OR heavy row",
@@ -2597,24 +2714,14 @@
               "tempo": "2s / 2–3 min"
             },
             {
-              "name": "Single-arm DB row",
-              "prescription": "3 × 8/side @ RPE 7–8",
-              "tempo": "2s"
-            },
-            {
               "name": "Rear delt + arms",
               "prescription": "3 × 12 @ RPE 8–9",
-              "tempo": "—"
+              "tempo": "superset"
             },
             {
               "name": "Dead hang",
               "prescription": "2 × 20–40s",
-              "tempo": "relaxed shoulders"
-            },
-            {
-              "name": "Bottom-up KB carry",
-              "prescription": "3 × 20m/side",
-              "tempo": "light, wrist stacked"
+              "tempo": "during rear-delt/arm rests"
             }
           ]
         },
@@ -2668,12 +2775,12 @@
           "exercises": [
             {
               "name": "Incline press",
-              "prescription": "4 × 6 @ RPE 8",
+              "prescription": "3 × 6 @ RPE 8",
               "tempo": "2s"
             },
             {
               "name": "Pull-up / row",
-              "prescription": "4 × 6 @ RPE 8",
+              "prescription": "3 × 6 @ RPE 8",
               "tempo": "2s"
             },
             {
@@ -2685,6 +2792,16 @@
               "name": "Rear delt + carry",
               "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "—"
+            },
+            {
+              "name": "Close-grip push-up",
+              "prescription": "3 × 8-12",
+              "tempo": "controlled"
+            },
+            {
+              "name": "EZ-bar curl + overhead triceps extension (superset)",
+              "prescription": "3 × 8-10",
+              "tempo": "controlled"
             }
           ]
         }
@@ -2693,12 +2810,14 @@
         {
           "name": "Zone 2",
           "prescription": "40–45 min",
-          "tempo": "easy"
+          "tempo": "easy",
+          "type": "cardio"
         },
         {
           "name": "Intervals",
           "prescription": "5 × 3 min hard / 2 min easy",
-          "tempo": "RPE 8"
+          "tempo": "RPE 8",
+          "type": "cardio"
         }
       ]
     },
@@ -2706,7 +2825,7 @@
       "week": 17,
       "dates": "09 Nov – 15 Nov",
       "phase": 3,
-      "focus": "Overhead (neutral DB) comes in IF shoulder signed off.",
+      "focus": "OHP now a main lift (built since W9). Push top sets if the shoulder is quiet.",
       "deload": false,
       "christmas": false,
       "sessions": [
@@ -2770,8 +2889,8 @@
             },
             {
               "name": "Neutral-grip DB shoulder press",
-              "prescription": "3 × 8 @ RPE 7–8",
-              "tempo": "2s · W17+"
+              "prescription": "3 × 6-8 @ RPE 8",
+              "tempo": "2s"
             },
             {
               "name": "Weighted chin-up OR heavy row",
@@ -2779,24 +2898,14 @@
               "tempo": "2s / 2–3 min"
             },
             {
-              "name": "Single-arm DB row",
-              "prescription": "3 × 8/side @ RPE 7–8",
-              "tempo": "2s"
-            },
-            {
               "name": "Rear delt + arms",
               "prescription": "3 × 12 @ RPE 8–9",
-              "tempo": "—"
+              "tempo": "superset"
             },
             {
               "name": "Dead hang",
               "prescription": "2 × 20–40s",
-              "tempo": "relaxed shoulders"
-            },
-            {
-              "name": "Bottom-up KB carry",
-              "prescription": "3 × 20m/side",
-              "tempo": "light, wrist stacked"
+              "tempo": "during rear-delt/arm rests"
             }
           ]
         },
@@ -2850,12 +2959,12 @@
           "exercises": [
             {
               "name": "Incline press",
-              "prescription": "4 × 6 @ RPE 8",
+              "prescription": "3 × 6 @ RPE 8",
               "tempo": "2s"
             },
             {
               "name": "Pull-up / row",
-              "prescription": "4 × 6 @ RPE 8",
+              "prescription": "3 × 6 @ RPE 8",
               "tempo": "2s"
             },
             {
@@ -2867,6 +2976,16 @@
               "name": "Rear delt + carry",
               "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "—"
+            },
+            {
+              "name": "Close-grip bench press",
+              "prescription": "3 × 8 @ RPE 8",
+              "tempo": "2s, elbows tucked"
+            },
+            {
+              "name": "EZ-bar curl + overhead triceps extension (superset)",
+              "prescription": "3 × 8-10",
+              "tempo": "controlled"
             }
           ]
         }
@@ -2875,12 +2994,14 @@
         {
           "name": "Zone 2",
           "prescription": "40–45 min",
-          "tempo": "easy"
+          "tempo": "easy",
+          "type": "cardio"
         },
         {
           "name": "Intervals",
           "prescription": "5 × 3 min hard / 2 min easy",
-          "tempo": "RPE 8"
+          "tempo": "RPE 8",
+          "type": "cardio"
         }
       ]
     },
@@ -2952,8 +3073,8 @@
             },
             {
               "name": "Neutral-grip DB shoulder press",
-              "prescription": "3 × 8 @ RPE 7–8",
-              "tempo": "2s · W17+"
+              "prescription": "3 × 6-8 @ RPE 8",
+              "tempo": "2s"
             },
             {
               "name": "Weighted chin-up OR heavy row",
@@ -2961,24 +3082,14 @@
               "tempo": "2s / 2–3 min"
             },
             {
-              "name": "Single-arm DB row",
-              "prescription": "3 × 8/side @ RPE 7–8",
-              "tempo": "2s"
-            },
-            {
               "name": "Rear delt + arms",
               "prescription": "3 × 12 @ RPE 8–9",
-              "tempo": "—"
+              "tempo": "superset"
             },
             {
               "name": "Dead hang",
               "prescription": "2 × 20–40s",
-              "tempo": "relaxed shoulders"
-            },
-            {
-              "name": "Bottom-up KB carry",
-              "prescription": "3 × 20m/side",
-              "tempo": "light, wrist stacked"
+              "tempo": "during rear-delt/arm rests"
             }
           ]
         },
@@ -3032,12 +3143,12 @@
           "exercises": [
             {
               "name": "Incline press",
-              "prescription": "4 × 6 @ RPE 8",
+              "prescription": "3 × 6 @ RPE 8",
               "tempo": "2s"
             },
             {
               "name": "Pull-up / row",
-              "prescription": "4 × 6 @ RPE 8",
+              "prescription": "3 × 6 @ RPE 8",
               "tempo": "2s"
             },
             {
@@ -3049,6 +3160,16 @@
               "name": "Rear delt + carry",
               "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "—"
+            },
+            {
+              "name": "Close-grip bench press",
+              "prescription": "3 × 8 @ RPE 8",
+              "tempo": "2s, elbows tucked"
+            },
+            {
+              "name": "EZ-bar curl + overhead triceps extension (superset)",
+              "prescription": "3 × 8-10",
+              "tempo": "controlled"
             }
           ]
         }
@@ -3057,12 +3178,14 @@
         {
           "name": "Zone 2",
           "prescription": "40–45 min",
-          "tempo": "easy"
+          "tempo": "easy",
+          "type": "cardio"
         },
         {
           "name": "Intervals",
           "prescription": "5 × 3 min hard / 2 min easy",
-          "tempo": "RPE 8"
+          "tempo": "RPE 8",
+          "type": "cardio"
         }
       ]
     },
@@ -3134,8 +3257,8 @@
             },
             {
               "name": "Neutral-grip DB shoulder press",
-              "prescription": "3 × 8 @ RPE 7–8",
-              "tempo": "2s · W17+"
+              "prescription": "3 × 6-8 @ RPE 8",
+              "tempo": "2s"
             },
             {
               "name": "Weighted chin-up OR heavy row",
@@ -3143,24 +3266,14 @@
               "tempo": "2s / 2–3 min"
             },
             {
-              "name": "Single-arm DB row",
-              "prescription": "3 × 8/side @ RPE 7–8",
-              "tempo": "2s"
-            },
-            {
               "name": "Rear delt + arms",
               "prescription": "3 × 12 @ RPE 8–9",
-              "tempo": "—"
+              "tempo": "superset"
             },
             {
               "name": "Dead hang",
               "prescription": "2 × 20–40s",
-              "tempo": "relaxed shoulders"
-            },
-            {
-              "name": "Bottom-up KB carry",
-              "prescription": "3 × 20m/side",
-              "tempo": "light, wrist stacked"
+              "tempo": "during rear-delt/arm rests"
             }
           ]
         },
@@ -3214,12 +3327,12 @@
           "exercises": [
             {
               "name": "Incline press",
-              "prescription": "4 × 6 @ RPE 8",
+              "prescription": "3 × 6 @ RPE 8",
               "tempo": "2s"
             },
             {
               "name": "Pull-up / row",
-              "prescription": "4 × 6 @ RPE 8",
+              "prescription": "3 × 6 @ RPE 8",
               "tempo": "2s"
             },
             {
@@ -3231,6 +3344,16 @@
               "name": "Rear delt + carry",
               "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "—"
+            },
+            {
+              "name": "Close-grip bench press",
+              "prescription": "3 × 8 @ RPE 8",
+              "tempo": "2s, elbows tucked"
+            },
+            {
+              "name": "EZ-bar curl + overhead triceps extension (superset)",
+              "prescription": "3 × 8-10",
+              "tempo": "controlled"
             }
           ]
         }
@@ -3239,12 +3362,14 @@
         {
           "name": "Zone 2",
           "prescription": "40–45 min",
-          "tempo": "easy"
+          "tempo": "easy",
+          "type": "cardio"
         },
         {
           "name": "Intervals",
           "prescription": "5 × 3 min hard / 2 min easy",
-          "tempo": "RPE 8"
+          "tempo": "RPE 8",
+          "type": "cardio"
         }
       ]
     },
@@ -3316,8 +3441,8 @@
             },
             {
               "name": "Neutral-grip DB shoulder press",
-              "prescription": "3 × 8 @ RPE 7–8",
-              "tempo": "2s · W17+"
+              "prescription": "3 × 6-8 @ RPE 8",
+              "tempo": "2s"
             },
             {
               "name": "Weighted chin-up OR heavy row",
@@ -3325,24 +3450,14 @@
               "tempo": "2s / 2–3 min"
             },
             {
-              "name": "Single-arm DB row",
-              "prescription": "3 × 8/side @ RPE 7–8",
-              "tempo": "2s"
-            },
-            {
               "name": "Rear delt + arms",
               "prescription": "3 × 12 @ RPE 8–9",
-              "tempo": "—"
+              "tempo": "superset"
             },
             {
               "name": "Dead hang",
               "prescription": "2 × 20–40s",
-              "tempo": "relaxed shoulders"
-            },
-            {
-              "name": "Bottom-up KB carry",
-              "prescription": "3 × 20m/side",
-              "tempo": "light, wrist stacked"
+              "tempo": "during rear-delt/arm rests"
             }
           ]
         },
@@ -3396,12 +3511,12 @@
           "exercises": [
             {
               "name": "Incline press",
-              "prescription": "4 × 6 @ RPE 8",
+              "prescription": "3 × 6 @ RPE 8",
               "tempo": "2s"
             },
             {
               "name": "Pull-up / row",
-              "prescription": "4 × 6 @ RPE 8",
+              "prescription": "3 × 6 @ RPE 8",
               "tempo": "2s"
             },
             {
@@ -3413,6 +3528,16 @@
               "name": "Rear delt + carry",
               "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "—"
+            },
+            {
+              "name": "Close-grip bench press",
+              "prescription": "3 × 8 @ RPE 8",
+              "tempo": "2s, elbows tucked"
+            },
+            {
+              "name": "EZ-bar curl + overhead triceps extension (superset)",
+              "prescription": "3 × 8-10",
+              "tempo": "controlled"
             }
           ]
         }
@@ -3421,12 +3546,14 @@
         {
           "name": "Zone 2",
           "prescription": "40–45 min",
-          "tempo": "easy"
+          "tempo": "easy",
+          "type": "cardio"
         },
         {
           "name": "Intervals",
           "prescription": "5 × 3 min hard / 2 min easy",
-          "tempo": "RPE 8"
+          "tempo": "RPE 8",
+          "type": "cardio"
         }
       ]
     },
@@ -3498,8 +3625,8 @@
             },
             {
               "name": "Neutral-grip DB shoulder press",
-              "prescription": "3 × 8 @ RPE 7–8",
-              "tempo": "2s · W17+"
+              "prescription": "3 × 6-8 @ RPE 8",
+              "tempo": "2s"
             },
             {
               "name": "Weighted chin-up OR heavy row",
@@ -3507,24 +3634,14 @@
               "tempo": "2s / 2–3 min"
             },
             {
-              "name": "Single-arm DB row",
-              "prescription": "3 × 8/side @ RPE 7–8",
-              "tempo": "2s"
-            },
-            {
               "name": "Rear delt + arms",
               "prescription": "3 × 12 @ RPE 8–9",
-              "tempo": "—"
+              "tempo": "superset"
             },
             {
               "name": "Dead hang",
               "prescription": "2 × 20–40s",
-              "tempo": "relaxed shoulders"
-            },
-            {
-              "name": "Bottom-up KB carry",
-              "prescription": "3 × 20m/side",
-              "tempo": "light, wrist stacked"
+              "tempo": "during rear-delt/arm rests"
             }
           ]
         },
@@ -3578,12 +3695,12 @@
           "exercises": [
             {
               "name": "Incline press",
-              "prescription": "4 × 6 @ RPE 8",
+              "prescription": "3 × 6 @ RPE 8",
               "tempo": "2s"
             },
             {
               "name": "Pull-up / row",
-              "prescription": "4 × 6 @ RPE 8",
+              "prescription": "3 × 6 @ RPE 8",
               "tempo": "2s"
             },
             {
@@ -3595,6 +3712,16 @@
               "name": "Rear delt + carry",
               "prescription": "3 × 12 @ RPE 8–9",
               "tempo": "—"
+            },
+            {
+              "name": "Close-grip bench press",
+              "prescription": "3 × 8 @ RPE 8",
+              "tempo": "2s, elbows tucked"
+            },
+            {
+              "name": "EZ-bar curl + overhead triceps extension (superset)",
+              "prescription": "3 × 8-10",
+              "tempo": "controlled"
             }
           ]
         }
@@ -3603,12 +3730,14 @@
         {
           "name": "Zone 2",
           "prescription": "40–45 min",
-          "tempo": "easy"
+          "tempo": "easy",
+          "type": "cardio"
         },
         {
           "name": "Intervals",
           "prescription": "5 × 3 min hard / 2 min easy",
-          "tempo": "RPE 8"
+          "tempo": "RPE 8",
+          "type": "cardio"
         }
       ]
     },
@@ -3680,18 +3809,13 @@
             },
             {
               "name": "Neutral-grip DB shoulder press",
-              "prescription": "3 × 8",
-              "tempo": "2s · W17+"
+              "prescription": "3 × 6-8",
+              "tempo": "deload · 2s"
             },
             {
               "name": "Weighted chin-up OR heavy row",
               "prescription": "4 × 6",
               "tempo": "2s / 2–3 min"
-            },
-            {
-              "name": "Single-arm DB row",
-              "prescription": "3 × 8/side",
-              "tempo": "2s"
             },
             {
               "name": "Rear delt + arms",
@@ -3745,12 +3869,12 @@
           "exercises": [
             {
               "name": "Incline press",
-              "prescription": "4 × 6",
+              "prescription": "3 × 6",
               "tempo": "2s"
             },
             {
               "name": "Pull-up / row",
-              "prescription": "4 × 6",
+              "prescription": "3 × 6",
               "tempo": "2s"
             },
             {
@@ -3762,6 +3886,11 @@
               "name": "Rear delt + carry",
               "prescription": "3 × 12",
               "tempo": "—"
+            },
+            {
+              "name": "EZ-bar curl + triceps pushdown (superset)",
+              "prescription": "2 × 10",
+              "tempo": "deload"
             }
           ]
         }
@@ -3770,12 +3899,14 @@
         {
           "name": "Zone 2",
           "prescription": "40–45 min",
-          "tempo": "easy"
+          "tempo": "easy",
+          "type": "cardio"
         },
         {
           "name": "Intervals",
           "prescription": "5 × 3 min hard / 2 min easy",
-          "tempo": "RPE 8"
+          "tempo": "RPE 8",
+          "type": "cardio"
         }
       ]
     },
@@ -3823,7 +3954,8 @@
             {
               "name": "Zone-2 cardio",
               "prescription": "30–40 min",
-              "tempo": "easy"
+              "tempo": "easy",
+              "type": "cardio"
             },
             {
               "name": "Full mobility flow",
@@ -3838,7 +3970,8 @@
             {
               "name": "Walk or hike",
               "prescription": "45–60 min",
-              "tempo": "easy"
+              "tempo": "easy",
+              "type": "cardio"
             },
             {
               "name": "Shoulder rehab + knee isometrics",
@@ -3902,7 +4035,7 @@
               "tempo": "explosive · W25+"
             },
             {
-              "name": "Bench / incline press (maintain)",
+              "name": "Bench OR neutral-grip OHP (alternate weekly)",
               "prescription": "3 × 6 @ RPE 7",
               "tempo": "moderate"
             },
@@ -3920,6 +4053,11 @@
               "name": "Dead hang",
               "prescription": "2 × 20–30s",
               "tempo": "relaxed shoulders"
+            },
+            {
+              "name": "Hammer curl + triceps pushdown (superset)",
+              "prescription": "2 × 10",
+              "tempo": "crisp"
             }
           ]
         },
@@ -3944,12 +4082,14 @@
             {
               "name": "Skipping",
               "prescription": "4 × 2 min",
-              "tempo": "light"
+              "tempo": "light",
+              "type": "cardio"
             },
             {
               "name": "Tempo runs",
               "prescription": "6 × 30s stride / 90s walk",
-              "tempo": "~80% effort, smooth"
+              "tempo": "~80% effort, smooth",
+              "type": "cardio"
             }
           ]
         },
@@ -3959,7 +4099,8 @@
             {
               "name": "Easy bike / walk / ruck / stairs",
               "prescription": "30–40 min",
-              "tempo": "Zone 2"
+              "tempo": "Zone 2",
+              "type": "cardio"
             }
           ]
         }
@@ -4018,7 +4159,7 @@
               "tempo": "explosive"
             },
             {
-              "name": "Bench / incline press (maintain)",
+              "name": "Bench OR neutral-grip OHP (alternate weekly)",
               "prescription": "3 × 6 @ RPE 7",
               "tempo": "moderate"
             },
@@ -4036,6 +4177,11 @@
               "name": "Dead hang",
               "prescription": "2 × 20–30s",
               "tempo": "relaxed shoulders"
+            },
+            {
+              "name": "Hammer curl + triceps pushdown (superset)",
+              "prescription": "2 × 10",
+              "tempo": "crisp"
             }
           ]
         },
@@ -4060,12 +4206,14 @@
             {
               "name": "Skipping",
               "prescription": "4 × 2 min",
-              "tempo": "light"
+              "tempo": "light",
+              "type": "cardio"
             },
             {
               "name": "Tempo runs",
               "prescription": "6 × 30s stride / 90s walk",
-              "tempo": "~80% effort, smooth"
+              "tempo": "~80% effort, smooth",
+              "type": "cardio"
             }
           ]
         },
@@ -4075,7 +4223,8 @@
             {
               "name": "Easy bike / walk / ruck / stairs",
               "prescription": "30–40 min",
-              "tempo": "Zone 2"
+              "tempo": "Zone 2",
+              "type": "cardio"
             }
           ]
         }
@@ -4134,7 +4283,7 @@
               "tempo": "explosive"
             },
             {
-              "name": "Bench / incline press (maintain)",
+              "name": "Bench OR neutral-grip OHP (alternate weekly)",
               "prescription": "3 × 6 @ RPE 7",
               "tempo": "moderate"
             },
@@ -4152,6 +4301,11 @@
               "name": "Dead hang",
               "prescription": "2 × 20–30s",
               "tempo": "relaxed shoulders"
+            },
+            {
+              "name": "Hammer curl + triceps pushdown (superset)",
+              "prescription": "2 × 10",
+              "tempo": "crisp"
             }
           ]
         },
@@ -4176,12 +4330,14 @@
             {
               "name": "Skipping",
               "prescription": "4 × 2 min",
-              "tempo": "light"
+              "tempo": "light",
+              "type": "cardio"
             },
             {
               "name": "Tempo runs",
               "prescription": "8 × 30s stride / 90s walk",
-              "tempo": "~80% effort, smooth"
+              "tempo": "~80% effort, smooth",
+              "type": "cardio"
             }
           ]
         },
@@ -4191,7 +4347,8 @@
             {
               "name": "Easy bike / walk / ruck / stairs",
               "prescription": "30–40 min",
-              "tempo": "Zone 2"
+              "tempo": "Zone 2",
+              "type": "cardio"
             }
           ]
         }
@@ -4255,7 +4412,7 @@
               "tempo": "explosive"
             },
             {
-              "name": "Bench / incline press (maintain)",
+              "name": "Bench OR neutral-grip OHP (alternate weekly)",
               "prescription": "3 × 6 @ RPE 7",
               "tempo": "moderate"
             },
@@ -4273,6 +4430,11 @@
               "name": "Dead hang",
               "prescription": "2 × 20–30s",
               "tempo": "relaxed shoulders"
+            },
+            {
+              "name": "Hammer curl + triceps pushdown (superset)",
+              "prescription": "2 × 10",
+              "tempo": "crisp"
             }
           ]
         },
@@ -4297,12 +4459,14 @@
             {
               "name": "Skipping",
               "prescription": "4 × 2 min",
-              "tempo": "light"
+              "tempo": "light",
+              "type": "cardio"
             },
             {
               "name": "Intervals",
               "prescription": "5 × 3 min hard / 2 min easy",
-              "tempo": "RPE 8"
+              "tempo": "RPE 8",
+              "type": "cardio"
             }
           ]
         },
@@ -4312,7 +4476,8 @@
             {
               "name": "Easy bike / walk / ruck / stairs",
               "prescription": "30–40 min",
-              "tempo": "Zone 2"
+              "tempo": "Zone 2",
+              "type": "cardio"
             }
           ]
         }
@@ -4393,12 +4558,14 @@
             {
               "name": "Skipping",
               "prescription": "3 × 2 min",
-              "tempo": "light"
+              "tempo": "light",
+              "type": "cardio"
             },
             {
               "name": "Easy bike / walk / ruck",
               "prescription": "20–30 min",
-              "tempo": "Zone 2"
+              "tempo": "Zone 2",
+              "type": "cardio"
             }
           ]
         },
@@ -4413,7 +4580,8 @@
             {
               "name": "Easy walk",
               "prescription": "20–30 min",
-              "tempo": "easy"
+              "tempo": "easy",
+              "type": "cardio"
             }
           ]
         },
@@ -4538,7 +4706,7 @@
   "shoulderProtocol": {
     "rules": [
       "Surgeon/physio restrictions always override this.",
-      "Early on avoid: heavy/behind-neck overhead press, wide-grip bench, deep dips, upright rows, heavy end-range ER, ballistic work.",
+      "Early on avoid: heavy/behind-neck overhead press, wide-grip bench, upright rows, heavy end-range ER, ballistic work.",
       "Progress the pattern before the load: range → light band → light DB → moderate.",
       "Do the circuit as your upper-body warm-up every training day.",
       "Good = cuff/upper-back fatigue. Bad = sharp, pinchy, clicking-with-pain, or pain next day."
@@ -4704,7 +4872,8 @@
           "15",
           "Glute switch-on — your posture engine."
         ]
-      ]
+      ],
+      "weeklyTarget": 5
     },
     {
       "section": "B · Pre-Session Primer",
@@ -4750,7 +4919,8 @@
           "1 round",
           "Cuff + scap prep."
         ]
-      ]
+      ],
+      "weeklyTarget": 3
     },
     {
       "section": "C · Posture (anti-desk)",
@@ -4776,7 +4946,8 @@
           "30s",
           "Opens tight chest pulling shoulders forward."
         ]
-      ]
+      ],
+      "weeklyTarget": 5
     },
     {
       "section": "D · Targeted Tightness (the strength fix)",
@@ -4802,7 +4973,8 @@
           "knee-to-wall, full-range calf raise, tib raise",
           "Mobility + calf strength; improves squat, offloads knee."
         ]
-      ]
+      ],
+      "weeklyTarget": 2
     }
   ],
   "exerciseCues": {
@@ -5019,7 +5191,7 @@
         2.2
       ],
       "proteinDeficit": [
-        2.0,
+        2,
         2.4
       ],
       "lossRatePerWeek": [
@@ -5100,6 +5272,148 @@
       "Hard days hard, easy days easy — don't turn Zone 2 into a grey-zone grind.",
       "Cardio never overrides the knee: pain >3/10 during, or worse next morning, means switch modes (bike beats stairs beats running) and regress.",
       "Fasted or fed doesn't matter — consistency does."
+    ]
+  },
+  "upperBodyReference": {
+    "timeRules": [
+      "Every core session is built to land near 60 min. Worst case with slow rests is ~75; nothing is programmed past 80.",
+      "Running long? Cut in this order: the arm superset first, then one set off each accessory, then one set off the final compound. Never cut the shoulder rehab circuit, face pulls, or the first compound. Those are the priorities; arms are the luxury.",
+      "Cardio is a priority, not a leftover. The two standalone Zone 2 / interval blocks each week are non-negotiable. If a standalone cardio day gets squeezed, bolt 15-20 min of Zone 2 onto the end of S1 or S3 instead of skipping it (that session then runs ~80-85 min, inside your hard cap)."
+    ],
+    "groups": [
+      {
+        "name": "Back",
+        "rows": [
+          [
+            "W1-2",
+            "Seated cable row, very light (optional primer)"
+          ],
+          [
+            "W3-6",
+            "Chest-supported row + neutral lat pulldown, 10-12 reps, machines and supported positions only"
+          ],
+          [
+            "W7-14",
+            "Row volume to 4 sets, pulldown → assisted chin-up progression, wide-grip pulldowns in S4"
+          ],
+          [
+            "W15-22",
+            "Weighted chin-ups or heavy rows 4 × 6, single-arm DB rows, dead hangs for capacity"
+          ],
+          [
+            "W23-28",
+            "Maintain: rows/pull-ups 4 × 6 @ RPE 7"
+          ]
+        ]
+      },
+      {
+        "name": "Chest",
+        "rows": [
+          [
+            "W3-4",
+            "Machine chest press or neutral DB press, 3 × 10 light"
+          ],
+          [
+            "W5-6",
+            "Option: incline DB press (neutral grip), light"
+          ],
+          [
+            "W7-10",
+            "DB bench (neutral → flat) 4 × 8-10"
+          ],
+          [
+            "W11-14",
+            "Barbell bench press 4 × 8"
+          ],
+          [
+            "W15-22",
+            "Flat DB/barbell bench 4 × 5 @ RPE 8, incline 4 × 6 in S4"
+          ],
+          [
+            "W23-28",
+            "Maintain, alternating with OHP; med-ball throws W25+"
+          ]
+        ]
+      },
+      {
+        "name": "Shoulders / delts",
+        "rows": [
+          [
+            "W1-8",
+            "No direct overhead. Face pulls, rear-delt work, lateral raises (light) from W7"
+          ],
+          [
+            "W9-10",
+            "Neutral-grip DB OHP enters, 2 × 10 light @ RPE 6-7 · PHYSIO GATE"
+          ],
+          [
+            "W11-14",
+            "OHP 3 × 10 @ RPE 7, landmine press in S4"
+          ],
+          [
+            "W15-22",
+            "OHP main lift 3 × 6-8 @ RPE 8"
+          ],
+          [
+            "W23-28",
+            "Alternate OHP/bench weekly; explosive throws W25+"
+          ]
+        ]
+      },
+      {
+        "name": "Biceps",
+        "rows": [
+          [
+            "W1-2",
+            "Very light curls, 3s lower (optional primer)"
+          ],
+          [
+            "W3-6",
+            "Curls 3 × 12, light, slow eccentric. Slowest progression on purpose: long head anchors into the labral repair"
+          ],
+          [
+            "W7-10",
+            "Hammer curls 3 × 10"
+          ],
+          [
+            "W11-14",
+            "EZ-bar curls, full loading, 3 × 10 @ RPE 8"
+          ],
+          [
+            "W15-22",
+            "EZ curls 4 × 8 + chin-up volume counts here too"
+          ],
+          [
+            "W23-28",
+            "Maintenance superset 2 × 10"
+          ]
+        ]
+      },
+      {
+        "name": "Triceps",
+        "rows": [
+          [
+            "W1-6",
+            "Pushdowns only, elbow pinned to side, 3 × 12"
+          ],
+          [
+            "W9-14",
+            "Add overhead rope extensions 2 × 12 light (first overhead-adjacent load)"
+          ],
+          [
+            "W12-16",
+            "Close-grip push-ups 2-3 × 8-12"
+          ],
+          [
+            "W17-22",
+            "Close-grip bench press 3 × 8, elbows tucked"
+          ],
+          [
+            "W23-28",
+            "Maintenance superset (hammer curl + pushdown)"
+          ]
+        ]
+      }
     ]
   }
 }
