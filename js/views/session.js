@@ -22,6 +22,8 @@ import {
   setSessionViewMode,
   getEquipmentMode,
   setEquipmentMode,
+  setCardioExerciseLog,
+  getCardioHistory,
 } from '../store.js';
 import { navigate } from '../router.js';
 import { startRestTimer } from '../timer.js';
@@ -316,6 +318,7 @@ function listBody(week, sessionIndex, exs, scan) {
 }
 
 function exerciseBlock(week, sessionIndex, e, exIndex, scan) {
+  if (e.def.type === 'cardio') return cardioBlock(week, sessionIndex, e, exIndex);
   const cue = getExerciseCue(e.name) || getExerciseCue(e.def.name);
   const { history, prev, baseline } = scan.get(e.name);
   const log = getSessionLog(week, sessionIndex);
@@ -468,10 +471,100 @@ function setRow(set, isPR) {
   `;
 }
 
+// --- V4 §4: cardio logging card — duration + optional distance/level, a
+// done action, and nothing else. No kg, no reps, no RPE.
+function cardioBlock(week, sessionIndex, e, exIndex) {
+  const cue = getExerciseCue(e.name) || getExerciseCue(e.def.name);
+  const log = getSessionLog(week, sessionIndex);
+  const exLog = (log && log.exercises[e.name]) || {};
+  const history = getCardioHistory(e.name).filter((h) => !(h.week === week && h.sessionIndex === sessionIndex));
+  const last = history[history.length - 1] || null;
+
+  return `
+    <div class="exercise-block cardio-ex-block ${exLog.done ? 'ex-done' : ''}" data-ex-index="${exIndex}" data-cardio-block data-ex-name="${escapeHtml(e.name)}">
+      <div class="exercise-head">
+        <button class="exercise-name-btn" data-detail-toggle>
+          ${escapeHtml(e.name)} <span class="badge badge-cardio">Cardio</span> <span class="info-dot">ⓘ</span>
+        </button>
+        <label class="ex-done-check">
+          <input type="checkbox" data-ex-done="${exIndex}" ${exLog.done ? 'checked' : ''} aria-label="Done" />
+        </label>
+      </div>
+      <div class="exercise-prescription">${escapeHtml(e.def.prescription)} <span class="muted">· ${escapeHtml(e.def.tempo)}</span></div>
+
+      <div class="exercise-detail hidden" data-detail-body>
+        ${cueHtml(cue)}
+        ${cardioHistoryHtml(history)}
+      </div>
+
+      ${last ? `<div class="prev-log">
+        <span class="prev-log-label">Last time (W${last.week}):</span>
+        <span class="prev-log-sets">${escapeHtml(String(last.duration))} min${last.distanceOrLevel ? ` · ${escapeHtml(last.distanceOrLevel)}` : ''}</span>
+      </div>` : ''}
+
+      <div class="cardio-log-row">
+        <label class="cardio-log-field">
+          <span>Duration</span>
+          <div class="cardio-input-wrap">
+            <input type="number" inputmode="decimal" step="any" class="set-input" data-cardio-duration value="${escapeHtml(exLog.duration ?? '')}" placeholder="min" />
+            <span class="cardio-unit">min</span>
+          </div>
+        </label>
+        <label class="cardio-log-field">
+          <span>Distance / level <span class="muted">(optional)</span></span>
+          <input type="text" class="set-input cardio-distance" data-cardio-distance value="${escapeHtml(exLog.distanceOrLevel ?? '')}" placeholder="km · level · notes" />
+        </label>
+      </div>
+    </div>
+  `;
+}
+
+function cardioHistoryHtml(history) {
+  if (!history.length) return `<p class="muted ex-history-empty">No cardio logged yet.</p>`;
+  const durations = history.map((h) => parseFloat(h.duration)).filter((d) => !Number.isNaN(d));
+  const spark = durations.length >= 2 ? sparklineSVG(durations, { color: '#3b82f6' }) : '';
+  const items = [...history].reverse().slice(0, 10).map((h) =>
+    `<li><strong>W${h.week}</strong> — ${escapeHtml(String(h.duration))} min${h.distanceOrLevel ? ` · ${escapeHtml(h.distanceOrLevel)}` : ''}</li>`
+  ).join('');
+  return `
+    <div class="ex-history">
+      <div class="ex-history-title">History ${spark}</div>
+      <ul class="ex-history-list">${items}</ul>
+    </div>
+  `;
+}
+
+function wireCardioBlock(block, week, sessionIndex, session, exs, container) {
+  const exIndex = Number(block.getAttribute('data-ex-index'));
+  const e = exs[exIndex];
+
+  block.querySelector('[data-detail-toggle]').addEventListener('click', () => {
+    block.querySelector('[data-detail-body]').classList.toggle('hidden');
+  });
+
+  const doneCb = block.querySelector('[data-ex-done]');
+  doneCb.addEventListener('change', () => {
+    setExerciseDone(week, sessionIndex, session.label, e.name, doneCb.checked);
+    block.classList.toggle('ex-done', doneCb.checked);
+    updateProgressBar(container, week, sessionIndex, exs);
+  });
+
+  block.querySelector('[data-cardio-duration]').addEventListener('input', (ev) => {
+    setCardioExerciseLog(week, sessionIndex, session.label, e.name, { duration: ev.target.value });
+  });
+  block.querySelector('[data-cardio-distance]').addEventListener('input', (ev) => {
+    setCardioExerciseLog(week, sessionIndex, session.label, e.name, { distanceOrLevel: ev.target.value });
+  });
+}
+
 // Each exercise block is wired independently and re-wired in isolation
 // after an add/remove-set re-render, so listeners never stack up on
 // sibling exercises.
 function wireExerciseBlock(block, week, sessionIndex, session, exs, scan, container) {
+  if (block.hasAttribute('data-cardio-block')) {
+    wireCardioBlock(block, week, sessionIndex, session, exs, container);
+    return;
+  }
   const exIndex = Number(block.getAttribute('data-ex-index'));
   const e = exs[exIndex];
 
@@ -616,6 +709,15 @@ function refreshExercise(block, week, sessionIndex, session, exs, scan, exIndex,
 function focusBody(week, sessionIndex, session, exs, scan) {
   focusIndex = Math.min(Math.max(focusIndex, 0), exs.length - 1);
   const e = exs[focusIndex];
+  if (e.def.type === 'cardio') {
+    return `
+    <div class="focus-wrap" id="focus-wrap">
+      ${focusDots(week, sessionIndex, exs)}
+      ${cardioBlock(week, sessionIndex, e, focusIndex).replace('class="exercise-block cardio-ex-block', 'class="exercise-block focus-card cardio-ex-block')}
+      ${focusNav(exs)}
+    </div>
+  `;
+  }
   const cue = getExerciseCue(e.name) || getExerciseCue(e.def.name);
   const { prev, baseline } = scan.get(e.name);
   const log = getSessionLog(week, sessionIndex);
@@ -623,12 +725,7 @@ function focusBody(week, sessionIndex, session, exs, scan) {
 
   return `
     <div class="focus-wrap" id="focus-wrap">
-      <div class="focus-dots" aria-label="Exercises">
-        ${exs.map((x, i) => {
-          const xDone = log && log.exercises[x.name] && log.exercises[x.name].done;
-          return `<button class="focus-dot ${xDone ? 'dot-filled' : ''} ${i === focusIndex ? 'dot-current' : ''}" data-focus-jump="${i}" aria-label="Exercise ${i + 1}"></button>`;
-        }).join('')}
-      </div>
+      ${focusDots(week, sessionIndex, exs)}
 
       <div class="exercise-block focus-card ${exLog.done ? 'ex-done' : ''}" data-ex-index="${focusIndex}">
         <div class="exercise-head">
@@ -652,18 +749,36 @@ function focusBody(week, sessionIndex, session, exs, scan) {
         <input type="text" class="ex-notes" data-focus-notes placeholder="Notes (optional)" value="${escapeHtml(exLog.notes)}" />
       </div>
 
-      <div class="focus-nav">
-        <button class="focus-nav-btn" data-focus-prev ${focusIndex === 0 ? 'disabled' : ''}>‹ Prev</button>
-        <span class="focus-count muted">${focusIndex + 1} / ${exs.length}</span>
-        <button class="focus-nav-btn" data-focus-next ${focusIndex === exs.length - 1 ? 'disabled' : ''}>Next ›</button>
-      </div>
+      ${focusNav(exs)}
     </div>
   `;
+}
+
+function focusDots(week, sessionIndex, exs) {
+  const log = getSessionLog(week, sessionIndex);
+  return `<div class="focus-dots" aria-label="Exercises">
+    ${exs.map((x, i) => {
+      const xDone = log && log.exercises[x.name] && log.exercises[x.name].done;
+      return `<button class="focus-dot ${xDone ? 'dot-filled' : ''} ${i === focusIndex ? 'dot-current' : ''}" data-focus-jump="${i}" aria-label="Exercise ${i + 1}"></button>`;
+    }).join('')}
+  </div>`;
+}
+
+function focusNav(exs) {
+  return `<div class="focus-nav">
+    <button class="focus-nav-btn" data-focus-prev ${focusIndex === 0 ? 'disabled' : ''}>‹ Prev</button>
+    <span class="focus-count muted">${focusIndex + 1} / ${exs.length}</span>
+    <button class="focus-nav-btn" data-focus-next ${focusIndex === exs.length - 1 ? 'disabled' : ''}>Next ›</button>
+  </div>`;
 }
 
 function wireFocus(container, week, sessionIndex, session, exs, scan) {
   const rerender = () => renderSession(container, week, sessionIndex, session);
   const e = exs[focusIndex];
+
+  if (e.def.type === 'cardio') {
+    wireCardioBlock(container.querySelector('[data-cardio-block]'), week, sessionIndex, session, exs, container);
+  }
 
   container.querySelectorAll('[data-focus-jump]').forEach((dot) => {
     dot.addEventListener('click', () => {
@@ -678,7 +793,7 @@ function wireFocus(container, week, sessionIndex, session, exs, scan) {
   if (nextBtn) nextBtn.addEventListener('click', () => { focusIndex += 1; rerender(); });
 
   const doneCb = container.querySelector('[data-focus-ex-done]');
-  doneCb.addEventListener('change', () => {
+  if (doneCb) doneCb.addEventListener('change', () => {
     setExerciseDone(week, sessionIndex, session.label, e.name, doneCb.checked);
     updateProgressBar(container, week, sessionIndex, exs);
     container.querySelector('.focus-card').classList.toggle('ex-done', doneCb.checked);
@@ -686,19 +801,22 @@ function wireFocus(container, week, sessionIndex, session, exs, scan) {
     if (dot) dot.classList.toggle('dot-filled', doneCb.checked);
   });
 
-  container.querySelector('[data-focus-notes]').addEventListener('input', (ev) => {
+  const focusNotes = container.querySelector('[data-focus-notes]');
+  if (focusNotes) focusNotes.addEventListener('input', (ev) => {
     setExerciseNotes(week, sessionIndex, session.label, e.name, ev.target.value);
   });
 
-  container.querySelector('[data-focus-add-set]').addEventListener('click', () => {
+  const focusAdd = container.querySelector('[data-focus-add-set]');
+  if (focusAdd) focusAdd.addEventListener('click', () => {
     addSet(week, sessionIndex, session.label, e.name, computePrefill(week, sessionIndex, e.name, scan));
     rerender();
   });
 
-  wireDetailControls(container.querySelector('.focus-card'), e.name);
+  if (e.def.type !== 'cardio') wireDetailControls(container.querySelector('.focus-card'), e.name);
 
   // Auto-advance to the next incomplete exercise 400ms after the last set
   // of this exercise is marked done.
+  if (e.def.type === 'cardio') return;
   wireSetRows(container.querySelector('.focus-card'), week, sessionIndex, session, exs, scan, focusIndex, container, () => {
     setTimeout(() => {
       const log = getSessionLog(week, sessionIndex);

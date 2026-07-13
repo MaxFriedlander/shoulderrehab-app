@@ -5,6 +5,8 @@ import {
   getSessionLog,
   getCardioTicks,
   setCardioDone,
+  cardioTickDone,
+  updateWeeklyCardioLog,
   getMobilityTicks,
   setMobilityTick,
   setLastOpenedWeek,
@@ -95,13 +97,25 @@ export function render(container, params) {
     el.addEventListener('click', () => navigate(`/home/${el.getAttribute('data-glance-week')}`));
   });
 
-  // Cardio cards toggle in place — no full re-render needed.
+  // Cardio cards toggle + log in place — no full re-render needed.
   container.querySelectorAll('[data-cardio-idx]').forEach((el) => {
     el.addEventListener('click', () => {
-      const nowDone = !el.classList.contains('session-done');
+      const card = el.closest('.cardio-card');
+      const nowDone = !card.classList.contains('session-done');
       setCardioDone(week, Number(el.getAttribute('data-cardio-idx')), nowDone);
-      el.classList.toggle('session-done', nowDone);
+      card.classList.toggle('session-done', nowDone);
       el.querySelector('.session-card-check').textContent = nowDone ? '✅' : '⬜️';
+      el.setAttribute('aria-pressed', nowDone ? 'true' : 'false');
+    });
+  });
+  container.querySelectorAll('[data-cardio-duration]').forEach((el) => {
+    el.addEventListener('input', () => {
+      updateWeeklyCardioLog(week, Number(el.getAttribute('data-cardio-duration')), { duration: el.value });
+    });
+  });
+  container.querySelectorAll('[data-cardio-distance]').forEach((el) => {
+    el.addEventListener('input', () => {
+      updateWeeklyCardioLog(week, Number(el.getAttribute('data-cardio-distance')), { distanceOrLevel: el.value });
     });
   });
 
@@ -215,29 +229,42 @@ function sessionCard(week, session, sessionIndex) {
   `;
 }
 
-// Weekly cardio lives inside the Sessions list, styled like the session
-// cards, so the whole week's work is one list. In weeks with an empty
-// cardio[] (1–2 and 23–28) cardio is already written into the sessions
-// themselves, so nothing extra renders. Ticks reuse the same store keys
-// as the old separate section — no data migration needed.
+// Weekly cardio lives inside the Sessions list. V4 (§4): each card logs
+// duration + optional distance/level — no kg, no reps, no RPE — alongside
+// the tick. Tick state and log fields share one store entry per slot.
 function cardioCards(week, cardio) {
   if (!cardio.length) return '';
   const ticks = getCardioTicks(week);
   return `
-    <div class="cardio-divider">Cardio · ${cardio.length}× this week <span class="muted">any day, on top of the lifts — tap to tick off</span></div>
+    <div class="cardio-divider">Cardio · ${cardio.length}× this week <span class="muted">any day, on top of the lifts</span></div>
     ${cardio
       .map((c, i) => {
-        const done = !!ticks[i];
+        const tick = ticks[i];
+        const done = cardioTickDone(tick);
+        const logged = tick && typeof tick === 'object' ? tick : {};
         return `
-        <button class="session-card cardio-card ${done ? 'session-done' : ''}" data-cardio-idx="${i}" aria-pressed="${done ? 'true' : 'false'}">
-          <div class="session-card-main">
+        <div class="session-card cardio-card ${done ? 'session-done' : ''}" data-cardio-card="${i}">
+          <button class="cardio-card-head" data-cardio-idx="${i}" aria-pressed="${done ? 'true' : 'false'}">
             <div class="session-card-check">${done ? '✅' : '⬜️'}</div>
             <div>
               <div class="session-card-label">${escapeHtml(c.name)} <span class="badge badge-cardio">Cardio</span></div>
               <div class="session-card-sub">${escapeHtml(c.prescription)} · ${escapeHtml(c.tempo)}</div>
             </div>
+          </button>
+          <div class="cardio-log-row">
+            <label class="cardio-log-field">
+              <span>Duration</span>
+              <div class="cardio-input-wrap">
+                <input type="number" inputmode="decimal" step="any" class="set-input" data-cardio-duration="${i}" value="${escapeHtml(logged.duration ?? '')}" placeholder="min" />
+                <span class="cardio-unit">min</span>
+              </div>
+            </label>
+            <label class="cardio-log-field">
+              <span>Distance / level <span class="muted">(optional)</span></span>
+              <input type="text" class="set-input cardio-distance" data-cardio-distance="${i}" value="${escapeHtml(logged.distanceOrLevel ?? '')}" placeholder="km · level · notes" />
+            </label>
           </div>
-        </button>`;
+        </div>`;
       })
       .join('')}
   `;

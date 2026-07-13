@@ -245,18 +245,70 @@ export function setSessionDone(week, sessionIndex, sessionLabel, done) {
 
 // v3: ticks store {done:true, date} so the daily heatmap can place them.
 // Legacy boolean `true` values are left untouched and read as done (the
-// heatmap just can't date them). Unticking writes plain `false`.
+// heatmap just can't date them). V4: the tick object also carries the
+// cardio log fields ({duration, distanceOrLevel}), so toggling done must
+// MERGE, never overwrite.
 export function setCardioDone(week, cardioIndex, done) {
   const key = String(week);
   if (!data.sessionLogs[`cardio_${key}`]) {
     data.sessionLogs[`cardio_${key}`] = { week, cardio: {} };
   }
-  data.sessionLogs[`cardio_${key}`].cardio[cardioIndex] = done ? { done: true, date: todayISO() } : false;
+  const cur = data.sessionLogs[`cardio_${key}`].cardio[cardioIndex];
+  const base = cur && typeof cur === 'object' ? cur : {};
+  data.sessionLogs[`cardio_${key}`].cardio[cardioIndex] = {
+    ...base,
+    done: !!done,
+    date: done ? (base.date || todayISO()) : base.date,
+  };
   touch();
 }
 
 export function getCardioTicks(week) {
   return (data.sessionLogs[`cardio_${week}`] || {}).cardio || {};
+}
+
+// True for legacy boolean ticks and V4 tick objects alike.
+export function cardioTickDone(tick) {
+  return tick === true || !!(tick && typeof tick === 'object' && tick.done);
+}
+
+// V4 §4: duration/distance logging on a weekly cardio slot.
+export function updateWeeklyCardioLog(week, cardioIndex, patch) {
+  const key = String(week);
+  if (!data.sessionLogs[`cardio_${key}`]) {
+    data.sessionLogs[`cardio_${key}`] = { week, cardio: {} };
+  }
+  const cur = data.sessionLogs[`cardio_${key}`].cardio[cardioIndex];
+  const base = cur === true ? { done: true } : (cur && typeof cur === 'object' ? cur : {});
+  data.sessionLogs[`cardio_${key}`].cardio[cardioIndex] = { ...base, ...patch, date: base.date || todayISO() };
+  touch();
+}
+
+// V4 §4: duration/distance logging on an in-session cardio exercise —
+// stored on the same name-keyed exercise entry as strength logs (old
+// strength-style sets on these items are left untouched; cardio history
+// simply reads the new fields).
+export function setCardioExerciseLog(week, sessionIndex, sessionLabel, exerciseName, patch) {
+  return updateExerciseLog(week, sessionIndex, sessionLabel, exerciseName, (ex) => ({
+    ...ex,
+    ...patch,
+    date: ex.date || todayISO(),
+  }));
+}
+
+// All previous duration logs for a cardio exercise name, session + weekly
+// slots alike, oldest first: [{week, duration, distanceOrLevel, date}].
+export function getCardioHistory(exerciseName) {
+  const out = [];
+  for (const log of Object.values(data.sessionLogs)) {
+    if (!log || log.week == null || log.sessionIndex == null || !log.exercises) continue;
+    const ex = log.exercises[exerciseName];
+    if (ex && ex.duration != null && ex.duration !== '') {
+      out.push({ week: log.week, sessionIndex: log.sessionIndex, duration: ex.duration, distanceOrLevel: ex.distanceOrLevel || '', date: ex.date || null });
+    }
+  }
+  out.sort((a, b) => (a.week - b.week) || (a.sessionIndex - b.sessionIndex));
+  return out;
 }
 
 // Bound derived from the plan so weeks with a 5th session count correctly.
@@ -601,7 +653,9 @@ export function getDailyActivityMap() {
     mark(log.completedDate);
     mark(log.startedAt);
     for (const tick of Object.values(log.cardio || {})) {
-      if (tick && typeof tick === 'object') mark(tick.date);
+      // V4 tick objects persist after unticking (they carry log fields) —
+      // only count the day when actually done.
+      if (tick && typeof tick === 'object' && tick.done) mark(tick.date);
     }
   }
   for (const weekTicks of Object.values(data.weekMobility)) {
