@@ -9,6 +9,7 @@ const TABS = [
   { key: 'principles', label: 'Principles' },
   { key: 'knee', label: 'Knee & Tendon' },
   { key: 'shoulder', label: 'Shoulder' },
+  { key: 'upper', label: 'Upper Body' },
   { key: 'mobility', label: 'Mobility' },
 ];
 
@@ -38,8 +39,38 @@ function renderTab(tab) {
   if (tab === 'principles') return renderPrinciples();
   if (tab === 'knee') return renderProtocol(getPlan().kneeProtocol, 'Knee & Tendon Protocol');
   if (tab === 'shoulder') return renderProtocol(getPlan().shoulderProtocol, 'Shoulder Rehab Protocol');
+  if (tab === 'upper') return renderUpperBody();
   if (tab === 'mobility') return renderMobility();
   return '';
+}
+
+// V4 §1.2 — per-muscle-group progression + time rules from
+// plan_data.upperBodyReference (content authored in the program review).
+function renderUpperBody() {
+  const ref = getPlan().upperBodyReference;
+  if (!ref) return '<p class="empty-state">No upper-body reference in this plan.</p>';
+  return `
+    <section class="card">
+      <h2 class="section-title">Time rules</h2>
+      <ul class="principle-list">
+        ${ref.timeRules.map((r) => `<li>${escapeHtml(r)}</li>`).join('')}
+      </ul>
+    </section>
+    ${ref.groups
+      .map(
+        (g) => `
+      <section class="card">
+        <h2 class="section-title">${escapeHtml(g.name)}</h2>
+        <table class="proto-table">
+          <thead><tr><th>Weeks</th><th>Progression</th></tr></thead>
+          <tbody>
+            ${g.rows.map((row) => `<tr><td class="upper-weeks">${escapeHtml(row[0])}</td><td>${escapeHtml(row[1])}</td></tr>`).join('')}
+          </tbody>
+        </table>
+      </section>`
+      )
+      .join('')}
+  `;
 }
 
 // ---- Cardio summary (derived entirely from plan_data, nothing invented) ----

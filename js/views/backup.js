@@ -1,6 +1,7 @@
 import { exportData, importData, resetAllData, recordExport, getLastExportDate, hasLoggedData, exportPlanOverrides, importPlanOverrides, exportMobilityTargets, importMobilityTargets } from '../store.js';
 import { formatDateISO, parseISODate, todayLocal } from '../utils.js';
 import { APP_VERSION, CACHE_LABEL } from '../version.js';
+import { getPlan } from '../planData.js';
 import { showToast } from '../toast.js';
 
 export function render(container) {
@@ -32,7 +33,7 @@ export function render(container) {
       <button class="danger-btn" id="reset-btn">Reset all data…</button>
     </section>
 
-    <p class="version-footer muted">v${APP_VERSION} · ${CACHE_LABEL}<span id="storage-usage"></span></p>
+    <p class="version-footer muted">v${APP_VERSION} · plan v${getPlan().meta.planVersion || 3} · ${CACHE_LABEL}<span id="storage-usage"></span></p>
   `;
 
   fillStorageUsage(container);

@@ -1691,6 +1691,9 @@ button, input {
 .cardio-edit { position: absolute; top: 10px; right: 8px; }
 .cardio-card-head { padding-right: 48px; }
 
+/* ---------- V4 upper-body reference ---------- */
+.upper-weeks { white-space: nowrap; font-weight: 700; font-variant-numeric: tabular-nums; }
+
 /* ---------- Motion (§6) ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
