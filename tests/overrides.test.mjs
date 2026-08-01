@@ -54,26 +54,31 @@ describe('applyOverridesToWeek (pure)', () => {
     expect(w21.sessions[0].exercises[2].prescription).toBe('5 × 5 @ RPE 8');
   });
 
-  it('onward override crosses deloads (W22) and Christmas (W23) without breaking them', () => {
-    // W22 S2 slot 1 = Flat DB / barbell bench; W23 S2 is "Cardio + mobility"
+  it('onward override crosses the rest week (W22), the deload (W23) and the post-holiday week (W24) without breaking them', () => {
+    // W23 S2 slot 1 = Flat DB / barbell bench; W24 S2 is "Cardio + mobility"
     // whose slot 1 is Full mobility flow — the label-prefix match still finds
     // S2 and the index applies to whatever lives there, per spec.
     const o = [ov(20, 'S2', 1, 'onward', 'edit', { tempo: 'paused' })];
     const w22 = planData.applyOverridesToWeek(clone(planData.getWeek(22)), o);
-    expect(w22.sessions[1].exercises[1].tempo).toBe('paused');
-    expect(w22.sessions[1].label).toContain('DELOAD');
+    expect(w22.rest).toBe(true);
+    expect(w22.sessions).toEqual([]); // zero-session week: override has nothing to apply to, no crash
     const w23 = planData.applyOverridesToWeek(clone(planData.getWeek(23)), o);
-    expect(w23.sessions[1].exercises[1].edited).toBe(true);
+    expect(w23.sessions[1].exercises[1].tempo).toBe('paused');
+    expect(w23.sessions[1].label).toContain('DELOAD');
+    const w24 = planData.applyOverridesToWeek(clone(planData.getWeek(24)), o);
+    expect(w24.sessions[1].exercises[1].edited).toBe(true);
     const w13 = planData.applyOverridesToWeek(clone(planData.getWeek(13)), o);
     expect(JSON.stringify(w13)).not.toContain('paused'); // before target week
   });
 
   it('remove/all and add/all apply everywhere the slot exists', () => {
     const rm = [ov(1, 'S1', 0, 'all', 'remove')];
+    const originalLen = planData.getWeek(24).sessions[0].exercises.length;
     const w1 = planData.applyOverridesToWeek(clone(planData.getWeek(1)), rm);
     expect(w1.sessions[0].exercises[0].name).not.toBe('Stairmaster / incline walk');
     const w24 = planData.applyOverridesToWeek(clone(planData.getWeek(24)), rm);
-    expect(w24.sessions[0].exercises[0].name).not.toBe('Pre-session primer');
+    expect(w24.sessions[0].exercises.length).toBe(originalLen - 1);
+    expect(w24.sessions[0].exercises[0].name).not.toBe('Goblet squat');
 
     const add = [ov(1, 'S1', 1, 'all', 'add', ex('Band pull-apart'))];
     const w7 = planData.applyOverridesToWeek(clone(planData.getWeek(7)), add);

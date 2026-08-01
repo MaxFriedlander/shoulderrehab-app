@@ -11,22 +11,33 @@ let failed = false;
 const fail = (msg) => { failed = true; console.error(`FAIL  ${msg}`); };
 const warn = (msg) => console.warn(`warn  ${msg}`);
 
-// Every week has ≥3 sessions
+// Every week has ≥3 sessions, EXCEPT a week explicitly flagged `rest`
+// (a deliberate no-structured-sessions holiday week), which must instead
+// have zero sessions and zero cardio — anything in between is a bug.
 for (const w of plan.weeks) {
+  if (w.rest) {
+    if (w.sessions.length !== 0 || w.cardio.length !== 0) {
+      fail(`week ${w.week} is flagged rest but has ${w.sessions.length} sessions / ${w.cardio.length} cardio entries (expected 0/0)`);
+    }
+    continue;
+  }
   const real = w.sessions.filter((s) => (s.exercises || []).length > 0);
   if (real.length < 3) fail(`week ${w.week} has ${real.length} non-empty sessions (<3)`);
 }
 
-// Phases cover weeks 1–28
+// Phases cover every week 1..N with no gaps (N = plan.weeks.length, not a
+// hardcoded count — the program length itself is expected to change).
 const covered = new Set(plan.weeks.map((w) => w.phase));
 for (const p of plan.phases) {
   if (!covered.has(p.id)) fail(`phase ${p.id} (${p.name}) has no weeks`);
 }
-for (let n = 1; n <= 28; n += 1) {
+const totalWeeks = plan.weeks.length;
+for (let n = 1; n <= totalWeeks; n += 1) {
   const w = plan.weeks.find((x) => x.week === n);
   if (!w) { fail(`week ${n} missing`); continue; }
   if (!plan.phases.some((p) => p.id === w.phase)) fail(`week ${n} references unknown phase ${w.phase}`);
 }
+if (plan.weeks.some((w) => w.week > totalWeeks)) fail(`a week number exceeds the plan's own length (${totalWeeks})`);
 
 // Cue coverage warnings: session exercises that aren't cardio/mobility/rehab
 // and have neither an exerciseCues entry nor homeSwaps coverage.

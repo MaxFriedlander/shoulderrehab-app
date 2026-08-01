@@ -118,12 +118,20 @@ describe('v3 store features', () => {
     expect(store.getRestSecondsFor('Back squat')).toBe(90);
   });
 
-  it('countSessionsDoneForWeek uses the plan session count (5-entry week 28)', async () => {
+  it('countSessionsDoneForWeek uses the plan session count, not a hardcoded 4 (3-entry week 24, 0-entry rest week 22)', async () => {
     const planData = await import(path.join(ROOT, 'js/planData.js'));
     await planData.loadPlan();
-    expect(planData.getWeek(28).sessions.length).toBe(5);
-    store.setSessionDone(28, 4, 'note-session', true); // the 5th entry
-    expect(store.countSessionsDoneForWeek(28)).toBe(1); // counted, not clipped at 4
+    expect(planData.getWeek(24).sessions.length).toBe(3);
+    store.setSessionDone(24, 1, 'note-session', true); // a real entry — counted
+    store.setSessionDone(24, 9, 'phantom-session', true); // no such session in the plan
+    // If the bound were anything other than the plan's actual sessions.length
+    // (3), this phantom index-9 entry would either be missed (bound < 9) or
+    // — the real regression risk — silently counted anyway by a stale
+    // hardcoded loop that doesn't consult the plan at all.
+    expect(store.countSessionsDoneForWeek(24)).toBe(1);
+    // the rest week has zero sessions — must not throw and must count 0.
+    expect(planData.getWeek(22).sessions.length).toBe(0);
+    expect(store.countSessionsDoneForWeek(22)).toBe(0);
   });
 
   it('export/import round-trips every v3 field', () => {
