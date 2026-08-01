@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": "Comeback Plan",
-    "subtitle": "Jul 2026 → Feb 2027",
-    "startDate": "2026-07-20",
+    "subtitle": "Aug 2026 → Feb 2027",
+    "startDate": "2026-08-03",
     "sessionsFloor": 3,
     "sessionsTarget": 4,
     "focusAreas": [
@@ -23,14 +23,14 @@
       "Pain rules: sharp joint/abdominal pain = stop; muscle fatigue = fine.",
       "Consistency beats intensity."
     ],
-    "planVersion": 4
+    "planVersion": 5
   },
   "phases": [
     {
       "id": 0,
       "name": "Reconstruct & Base",
       "weeks": "1–2",
-      "dates": "Jul 20 – Aug 2",
+      "dates": "Aug 3 – Aug 16",
       "color": "#22d3ee",
       "summary": "Cardio base, knee isometrics, shoulder rehab, mobility, core reconnect. No heavy lifting / no deficit."
     },
@@ -38,7 +38,7 @@
       "id": 1,
       "name": "Rehab → Strength Bridge",
       "weeks": "3–6",
-      "dates": "Aug 3 – Aug 30",
+      "dates": "Aug 17 – Sep 13",
       "color": "#34d399",
       "summary": "Resistance begins (machines/light). Knee → heavy-slow-resistance. Abdomen clears ~10 Aug. Eat to recover."
     },
@@ -46,31 +46,31 @@
       "id": 2,
       "name": "Foundation Strength & Hypertrophy",
       "weeks": "7–14",
-      "dates": "Aug 31 – Oct 25",
+      "dates": "Sep 14 – Nov 8",
       "color": "#fbbf24",
       "summary": "Main muscle-building block. Progressive overload. Moderate fat-loss deficit begins. Overhead introduced carefully."
     },
     {
       "id": 3,
       "name": "Strength Development",
-      "weeks": "15–22",
-      "dates": "Oct 26 – Dec 20",
+      "weeks": "15–23",
+      "dates": "Nov 9 – Jan 10",
       "color": "#fb923c",
       "summary": "Heavier compounds (5–8 reps). Knee energy-storage intro. Deficit continues; diet break over Christmas."
     },
     {
       "id": 4,
       "name": "Power & Peak",
-      "weeks": "23–28",
-      "dates": "Dec 21 – Jan 31",
+      "weeks": "24–27",
+      "dates": "Jan 11 – Feb 7",
       "color": "#a78bfa",
-      "summary": "Power and plyometrics — gated by the tendon 24h rule. Ski-legs eccentric endurance, lateral power, tempo running. Taper into the trip fit, leaner, pain-free."
+      "summary": "Power and plyometrics — gated by the tendon 24h rule. Ski-legs eccentric endurance, lateral power, tempo running. Finishes at peak intensity, leaner, pain-free."
     }
   ],
   "weeks": [
     {
       "week": 1,
-      "dates": "20 Jul – 26 Jul",
+      "dates": "03 Aug – 09 Aug",
       "phase": 0,
       "focus": "Turn up. Cardio + knee isometrics + rehab + mobility. No lifting, no deficit.",
       "deload": false,
@@ -186,7 +186,7 @@
     },
     {
       "week": 2,
-      "dates": "27 Jul – 02 Aug",
+      "dates": "10 Aug – 16 Aug",
       "phase": 0,
       "focus": "Build cardio duration. Daily mobility. Groove isometrics + rehab.",
       "deload": false,
@@ -302,7 +302,7 @@
     },
     {
       "week": 3,
-      "dates": "03 Aug – 09 Aug",
+      "dates": "17 Aug – 23 Aug",
       "phase": 1,
       "focus": "Resistance begins — machines/light + tempo. Knee → heavy-slow-resistance.",
       "deload": false,
@@ -461,7 +461,7 @@
     },
     {
       "week": 4,
-      "dates": "10 Aug – 16 Aug",
+      "dates": "24 Aug – 30 Aug",
       "phase": 1,
       "focus": "★ Abdomen cleared (~10 Aug). Add loaded hinge/squat + real core.",
       "deload": false,
@@ -620,7 +620,7 @@
     },
     {
       "week": 5,
-      "dates": "17 Aug – 23 Aug",
+      "dates": "31 Aug – 06 Sep",
       "phase": 1,
       "focus": "Consolidate Upper/Lower. Add light cardio intervals. Glute/ham focus.",
       "deload": false,
@@ -784,7 +784,7 @@
     },
     {
       "week": 6,
-      "dates": "24 Aug – 30 Aug",
+      "dates": "07 Sep – 13 Sep",
       "phase": 1,
       "focus": "Last bridge week. Own the patterns before loading up.",
       "deload": false,
@@ -948,7 +948,7 @@
     },
     {
       "week": 7,
-      "dates": "31 Aug – 06 Sep",
+      "dates": "14 Sep – 20 Sep",
       "phase": 2,
       "focus": "Foundation starts + MODERATE deficit begins. Progressive overload; protein HIGH.",
       "deload": false,
@@ -1132,7 +1132,7 @@
     },
     {
       "week": 8,
-      "dates": "07 Sep – 13 Sep",
+      "dates": "21 Sep – 27 Sep",
       "phase": 2,
       "focus": "Add small load/rep vs last week where it felt strong.",
       "deload": false,
@@ -1316,7 +1316,7 @@
     },
     {
       "week": 9,
-      "dates": "14 Sep – 20 Sep",
+      "dates": "28 Sep – 04 Oct",
       "phase": 2,
       "focus": "Overhead press enters (light, physio gate). Landmine starts in S4. Core loaded now abdomen's healed.",
       "deload": false,
@@ -1505,7 +1505,7 @@
     },
     {
       "week": 10,
-      "dates": "21 Sep – 27 Sep",
+      "dates": "05 Oct – 11 Oct",
       "phase": 2,
       "focus": "Chin-up progression. Log lifts + bodyweight + waist this week.",
       "deload": false,
@@ -1694,7 +1694,7 @@
     },
     {
       "week": 11,
-      "dates": "28 Sep – 04 Oct",
+      "dates": "12 Oct – 18 Oct",
       "phase": 2,
       "focus": "New stimulus: barbell bench + reverse lunges in, reps drop to 8–10. Same movements, heavier intent.",
       "deload": false,
@@ -1883,7 +1883,7 @@
     },
     {
       "week": 12,
-      "dates": "05 Oct – 11 Oct",
+      "dates": "19 Oct – 25 Oct",
       "phase": 2,
       "focus": "Strong week — push compounds. Check fat-loss trend, adjust food.",
       "deload": false,
@@ -2077,7 +2077,7 @@
     },
     {
       "week": 13,
-      "dates": "12 Oct – 18 Oct",
+      "dates": "26 Oct – 01 Nov",
       "phase": 2,
       "focus": "DELOAD + brief diet break (eat at maintenance). ~60% volume, move easy.",
       "deload": true,
@@ -2261,7 +2261,7 @@
     },
     {
       "week": 14,
-      "dates": "19 Oct – 25 Oct",
+      "dates": "02 Nov – 08 Nov",
       "phase": 2,
       "focus": "Rebuild to new top loads. Reassess shoulder for pressing.",
       "deload": false,
@@ -2455,7 +2455,7 @@
     },
     {
       "week": 15,
-      "dates": "26 Oct – 01 Nov",
+      "dates": "09 Nov – 15 Nov",
       "phase": 3,
       "focus": "Strength block. Compounds 5–8 reps. Knee → energy-storage (step-downs).",
       "deload": false,
@@ -2639,7 +2639,7 @@
     },
     {
       "week": 16,
-      "dates": "02 Nov – 08 Nov",
+      "dates": "16 Nov – 22 Nov",
       "phase": 3,
       "focus": "Add load squat/hinge. Face-pulls + glute work every session.",
       "deload": false,
@@ -2823,7 +2823,7 @@
     },
     {
       "week": 17,
-      "dates": "09 Nov – 15 Nov",
+      "dates": "23 Nov – 29 Nov",
       "phase": 3,
       "focus": "OHP now a main lift (built since W9). Push top sets if the shoulder is quiet.",
       "deload": false,
@@ -3007,7 +3007,7 @@
     },
     {
       "week": 18,
-      "dates": "16 Nov – 22 Nov",
+      "dates": "30 Nov – 06 Dec",
       "phase": 3,
       "focus": "Weighted chins/rows. Hops for tendon spring (24h rule).",
       "deload": false,
@@ -3191,7 +3191,7 @@
     },
     {
       "week": 19,
-      "dates": "23 Nov – 29 Nov",
+      "dates": "07 Dec – 13 Dec",
       "phase": 3,
       "focus": "Push top sets. Sleep + protein are the multiplier in a deficit.",
       "deload": false,
@@ -3375,7 +3375,7 @@
     },
     {
       "week": 20,
-      "dates": "30 Nov – 06 Dec",
+      "dates": "14 Dec – 20 Dec",
       "phase": 3,
       "focus": "Strong. Log lifts vs Week 10 + bodyweight trend.",
       "deload": false,
@@ -3559,7 +3559,7 @@
     },
     {
       "week": 21,
-      "dates": "07 Dec – 13 Dec",
+      "dates": "21 Dec – 27 Dec",
       "phase": 3,
       "focus": "Final heavy week before the break.",
       "deload": false,
@@ -3743,9 +3743,20 @@
     },
     {
       "week": 22,
-      "dates": "14 Dec – 20 Dec",
+      "dates": "28 Dec – 03 Jan",
       "phase": 3,
-      "focus": "DELOAD pre-Christmas. ~60% volume, movement quality.",
+      "focus": "Holiday break — no structured sessions.",
+      "deload": false,
+      "christmas": false,
+      "rest": true,
+      "sessions": [],
+      "cardio": []
+    },
+    {
+      "week": 23,
+      "dates": "04 Jan – 10 Jan",
+      "phase": 3,
+      "focus": "DELOAD after the break. ~60% volume, movement quality.",
       "deload": true,
       "christmas": false,
       "sessions": [
@@ -3911,12 +3922,12 @@
       ]
     },
     {
-      "week": 23,
-      "dates": "21 Dec – 27 Dec",
+      "week": 24,
+      "dates": "11 Jan – 17 Jan",
       "phase": 4,
-      "focus": "Christmas — flexible + DIET BREAK (maintenance). Just keep moving.",
+      "focus": "Flexible + DIET BREAK (maintenance). Just keep moving.",
       "deload": false,
-      "christmas": true,
+      "christmas": false,
       "sessions": [
         {
           "label": "S1 · Easy full body (keep moving)",
@@ -3984,8 +3995,8 @@
       "cardio": []
     },
     {
-      "week": 24,
-      "dates": "28 Dec – 03 Jan",
+      "week": 25,
+      "dates": "18 Jan – 24 Jan",
       "phase": 4,
       "focus": "Power intro: hops + swings + ski legs. Box jumps ONLY if the tendon is happy (24h rule).",
       "deload": false,
@@ -4031,8 +4042,8 @@
           "exercises": [
             {
               "name": "Med-ball chest/rotational throw",
-              "prescription": "— (starts W25)",
-              "tempo": "explosive · W25+"
+              "prescription": "— (starts W26)",
+              "tempo": "explosive · W26+"
             },
             {
               "name": "Bench OR neutral-grip OHP (alternate weekly)",
@@ -4108,8 +4119,8 @@
       "cardio": []
     },
     {
-      "week": 25,
-      "dates": "04 Jan – 10 Jan",
+      "week": 26,
+      "dates": "25 Jan – 31 Jan",
       "phase": 4,
       "focus": "Med-ball throws start IF the shoulder's signed off. Progress jumps by the 24h rule.",
       "deload": false,
@@ -4232,132 +4243,8 @@
       "cardio": []
     },
     {
-      "week": 26,
-      "dates": "11 Jan – 17 Jan",
-      "phase": 4,
-      "focus": "Build the bounce: bigger laterals, longer holds. Sharp landings, quiet knees.",
-      "deload": false,
-      "christmas": false,
-      "sessions": [
-        {
-          "label": "S1 · Power + Lower (tendon-gated)",
-          "exercises": [
-            {
-              "name": "Pre-session primer",
-              "prescription": "6–8 min",
-              "tempo": "Mobility tab"
-            },
-            {
-              "name": "Ankle hops / pogos",
-              "prescription": "3 × 15",
-              "tempo": "short contact"
-            },
-            {
-              "name": "Box jump (IF tendon happy)",
-              "prescription": "5 × 3",
-              "tempo": "land soft, step down"
-            },
-            {
-              "name": "Kettlebell swing",
-              "prescription": "4 × 10 @ RPE 7",
-              "tempo": "explosive hip"
-            },
-            {
-              "name": "Back squat (maintain)",
-              "prescription": "3 × 5 @ RPE 7",
-              "tempo": "moderate"
-            },
-            {
-              "name": "RDL + calf",
-              "prescription": "3 × 8 @ RPE 7",
-              "tempo": "—"
-            }
-          ]
-        },
-        {
-          "label": "S2 · Upper (maintain) + Throws",
-          "exercises": [
-            {
-              "name": "Med-ball chest/rotational throw",
-              "prescription": "4 × 5",
-              "tempo": "explosive"
-            },
-            {
-              "name": "Bench OR neutral-grip OHP (alternate weekly)",
-              "prescription": "3 × 6 @ RPE 7",
-              "tempo": "moderate"
-            },
-            {
-              "name": "Row / pull-up (maintain)",
-              "prescription": "4 × 6 @ RPE 7–8",
-              "tempo": "—"
-            },
-            {
-              "name": "Face pull + external rotation",
-              "prescription": "3 × 15",
-              "tempo": "—"
-            },
-            {
-              "name": "Dead hang",
-              "prescription": "2 × 20–30s",
-              "tempo": "relaxed shoulders"
-            },
-            {
-              "name": "Hammer curl + triceps pushdown (superset)",
-              "prescription": "2 × 10",
-              "tempo": "crisp"
-            }
-          ]
-        },
-        {
-          "label": "S3 · Ski Legs + Conditioning",
-          "exercises": [
-            {
-              "name": "Wall-sit intervals",
-              "prescription": "4 × 60s",
-              "tempo": "quad burn OK, knee pain ≤3/10"
-            },
-            {
-              "name": "Step-down (eccentric)",
-              "prescription": "3 × 8/leg",
-              "tempo": "3s lower"
-            },
-            {
-              "name": "Lateral bound (stick 2s)",
-              "prescription": "3 × 5/side",
-              "tempo": "quiet landings"
-            },
-            {
-              "name": "Skipping",
-              "prescription": "4 × 2 min",
-              "tempo": "light",
-              "type": "cardio"
-            },
-            {
-              "name": "Tempo runs",
-              "prescription": "8 × 30s stride / 90s walk",
-              "tempo": "~80% effort, smooth",
-              "type": "cardio"
-            }
-          ]
-        },
-        {
-          "label": "S4 · (optional 4th) Zone-2 cardio",
-          "exercises": [
-            {
-              "name": "Easy bike / walk / ruck / stairs",
-              "prescription": "30–40 min",
-              "tempo": "Zone 2",
-              "type": "cardio"
-            }
-          ]
-        }
-      ],
-      "cardio": []
-    },
-    {
       "week": 27,
-      "dates": "18 Jan – 24 Jan",
+      "dates": "01 Feb – 07 Feb",
       "phase": 4,
       "focus": "Peak week. Strength + power + engine together. Sharp, not fried.",
       "deload": false,
@@ -4480,114 +4367,6 @@
               "type": "cardio"
             }
           ]
-        }
-      ],
-      "cardio": []
-    },
-    {
-      "week": 28,
-      "dates": "25 Jan – 31 Jan",
-      "phase": 4,
-      "focus": "Taper. Roughly −40% volume, same crispness. Arrive at the trip fit, leaner, pain-free.",
-      "deload": false,
-      "christmas": false,
-      "sessions": [
-        {
-          "label": "S1 · Power + Lower (taper)",
-          "exercises": [
-            {
-              "name": "Pre-session primer",
-              "prescription": "6–8 min",
-              "tempo": "Mobility tab"
-            },
-            {
-              "name": "Ankle hops / pogos",
-              "prescription": "2 × 10",
-              "tempo": "short contact"
-            },
-            {
-              "name": "Box jump (IF tendon happy)",
-              "prescription": "3 × 3",
-              "tempo": "land soft, step down"
-            },
-            {
-              "name": "Kettlebell swing",
-              "prescription": "3 × 8 @ RPE 6–7",
-              "tempo": "crisp"
-            },
-            {
-              "name": "Back squat",
-              "prescription": "2 × 5 @ RPE 6–7",
-              "tempo": "smooth"
-            }
-          ]
-        },
-        {
-          "label": "S2 · Upper (taper)",
-          "exercises": [
-            {
-              "name": "Med-ball chest/rotational throw",
-              "prescription": "3 × 4",
-              "tempo": "explosive"
-            },
-            {
-              "name": "Bench / incline press",
-              "prescription": "2 × 6 @ RPE 6–7",
-              "tempo": "smooth"
-            },
-            {
-              "name": "Row / pull-up",
-              "prescription": "3 × 6",
-              "tempo": "—"
-            },
-            {
-              "name": "Face pull + external rotation",
-              "prescription": "2 × 15",
-              "tempo": "—"
-            }
-          ]
-        },
-        {
-          "label": "S3 · Ski Legs (light) + Easy Engine",
-          "exercises": [
-            {
-              "name": "Wall-sit intervals",
-              "prescription": "2 × 45s",
-              "tempo": "easy"
-            },
-            {
-              "name": "Skipping",
-              "prescription": "3 × 2 min",
-              "tempo": "light",
-              "type": "cardio"
-            },
-            {
-              "name": "Easy bike / walk / ruck",
-              "prescription": "20–30 min",
-              "tempo": "Zone 2",
-              "type": "cardio"
-            }
-          ]
-        },
-        {
-          "label": "S4 · (optional 4th) Full mobility flow + walk",
-          "exercises": [
-            {
-              "name": "Full mobility flow",
-              "prescription": "12–15 min",
-              "tempo": "—"
-            },
-            {
-              "name": "Easy walk",
-              "prescription": "20–30 min",
-              "tempo": "easy",
-              "type": "cardio"
-            }
-          ]
-        },
-        {
-          "label": "End of program → holiday. Re-cut with me post-holiday for the next block.",
-          "exercises": []
         }
       ],
       "cardio": []
@@ -4826,7 +4605,7 @@
           [
             "Med-ball throws",
             "4 × 5",
-            "explosive (W25+)"
+            "explosive (W26+)"
           ],
           [
             "Maintain cuff + face pulls",
@@ -5207,7 +4986,7 @@
       "Phase 0–1: eat at maintenance, protein high. No deficit while healing.",
       "Phase 2 onward: moderate deficit (~15–20%). Training + high protein = recomp.",
       "Aim ~0.5–0.75% bodyweight/week.",
-      "Christmas (W23): diet break at maintenance ~1–2 weeks.",
+      "Holiday rest week (W22, w/c 28 Dec): diet break at maintenance.",
       "Phase 4: resume moderate deficit if you want to arrive leaner."
     ],
     "guidance": [
@@ -5297,11 +5076,11 @@
             "Row volume to 4 sets, pulldown → assisted chin-up progression, wide-grip pulldowns in S4"
           ],
           [
-            "W15-22",
+            "W15-23",
             "Weighted chin-ups or heavy rows 4 × 6, single-arm DB rows, dead hangs for capacity"
           ],
           [
-            "W23-28",
+            "W24-27",
             "Maintain: rows/pull-ups 4 × 6 @ RPE 7"
           ]
         ]
@@ -5326,12 +5105,12 @@
             "Barbell bench press 4 × 8"
           ],
           [
-            "W15-22",
+            "W15-23",
             "Flat DB/barbell bench 4 × 5 @ RPE 8, incline 4 × 6 in S4"
           ],
           [
-            "W23-28",
-            "Maintain, alternating with OHP; med-ball throws W25+"
+            "W24-27",
+            "Maintain, alternating with OHP; med-ball throws W26+"
           ]
         ]
       },
@@ -5351,12 +5130,12 @@
             "OHP 3 × 10 @ RPE 7, landmine press in S4"
           ],
           [
-            "W15-22",
+            "W15-23",
             "OHP main lift 3 × 6-8 @ RPE 8"
           ],
           [
-            "W23-28",
-            "Alternate OHP/bench weekly; explosive throws W25+"
+            "W24-27",
+            "Alternate OHP/bench weekly; explosive throws W26+"
           ]
         ]
       },
@@ -5380,11 +5159,11 @@
             "EZ-bar curls, full loading, 3 × 10 @ RPE 8"
           ],
           [
-            "W15-22",
+            "W15-23",
             "EZ curls 4 × 8 + chin-up volume counts here too"
           ],
           [
-            "W23-28",
+            "W24-27",
             "Maintenance superset 2 × 10"
           ]
         ]
@@ -5405,11 +5184,11 @@
             "Close-grip push-ups 2-3 × 8-12"
           ],
           [
-            "W17-22",
+            "W17-23",
             "Close-grip bench press 3 × 8, elbows tucked"
           ],
           [
-            "W23-28",
+            "W24-27",
             "Maintenance superset (hammer curl + pushdown)"
           ]
         ]
