@@ -54,19 +54,22 @@ export function render(container, params) {
       <button class="phase-chip" id="phase-chip-btn" title="About this phase">${escapeHtml(phase.name)} ›</button>
       <p class="week-focus">${escapeHtml(weekData.focus)}</p>
       <div class="badge-row">
+        ${weekData.rest ? '<span class="badge badge-rest"><svg class="badge-icon"><use href="#icon-moon"/></svg> Rest week</span>' : ''}
         ${weekData.deload ? '<span class="badge badge-deload">Deload</span>' : ''}
         ${weekData.christmas ? '<span class="badge badge-xmas">Christmas break</span>' : ''}
       </div>
-      ${completionRing(doneCount, target, floor, floorHit, phase.color)}
+      ${weekData.rest ? restCard() : completionRing(doneCount, target, floor, floorHit, phase.color)}
     </div>
 
     <div id="week-jump-list" class="week-jump-list hidden"></div>
 
+    ${weekData.rest ? '' : `
     <section class="session-list">
       <h2 class="section-title">Sessions</h2>
       ${weekData.sessions.map((session, i) => sessionCard(week, session, i)).join('')}
       ${cardioCards(week, weekData.cardio || [])}
     </section>
+    `}
 
     ${mobilitySection(week)}
 
@@ -196,6 +199,16 @@ export function render(container, params) {
 
 // §1.1 — surfaces the next incomplete session of the current week.
 function heroCard(week, weekData, phase) {
+  if (weekData.rest) {
+    return `
+      <section class="hero-card hero-rest" style="--phase-color:${phase.color}">
+        <div class="hero-eyebrow">Today · Week ${week}</div>
+        <div class="hero-title">Resting this week 🌙</div>
+        <p class="hero-sub">${escapeHtml(weekData.focus)} Back to it next week.</p>
+      </section>
+    `;
+  }
+
   let nextIndex = -1;
   for (let i = 0; i < weekData.sessions.length; i += 1) {
     const log = getSessionLog(week, i);
@@ -242,6 +255,21 @@ function completionRing(done, target, floor, floorHit, color) {
       </div>
       <div class="completion-label">
         sessions done ${floorHit ? '<span class="floor-check">Floor hit ✅</span>' : `<span class="floor-need">${Math.max(floor - done, 0)} more to hit floor (${floor})</span>`}
+      </div>
+    </div>
+  `;
+}
+
+// Rest weeks (no structured sessions) get this instead of the completion
+// ring — showing "0/4 sessions done" during a deliberate week off would
+// just be nagging.
+function restCard() {
+  return `
+    <div class="rest-card">
+      <svg class="rest-card-icon"><use href="#icon-moon"/></svg>
+      <div class="rest-card-text">
+        <strong>No sessions this week — by design.</strong>
+        <span class="muted">Mobility and cardio are still here if you want them.</span>
       </div>
     </div>
   `;
@@ -461,6 +489,10 @@ function glanceSection(activeWeek, currentWeek) {
     cells += `<div class="glance-phase" style="--phase-color:${phase.color}">
       ${weeksInPhase
         .map((w) => {
+          if (w.rest) {
+            const current = w.week === currentWeek ? 'is-current' : '';
+            return `<button class="glance-cell status-rest ${current}" data-glance-week="${w.week}" title="Week ${w.week}: rest week" aria-label="Week ${w.week}, rest week">${w.week}</button>`;
+          }
           const done = countSessionsDoneForWeek(w.week);
           const status = done >= floor ? 'status-done' : done > 0 ? 'status-partial' : 'status-none';
           const current = w.week === currentWeek ? 'is-current' : '';
@@ -488,9 +520,12 @@ function renderWeekJumpList(activeWeek, totalWeeks, currentWeek) {
     for (const w of weeksInPhase) {
       const doneCount = countSessionsDoneForWeek(w.week);
       const floorHit = doneCount >= plan.meta.sessionsFloor;
+      const dot = w.rest
+        ? '<span class="dot dot-rest"></span>'
+        : floorHit ? '<span class="dot dot-done"></span>' : doneCount > 0 ? '<span class="dot dot-partial"></span>' : '';
       html += `<button class="jump-week-btn ${w.week === activeWeek ? 'active' : ''} ${w.week === currentWeek ? 'is-today' : ''}" data-week="${w.week}">
         <span>${w.week}</span>
-        ${floorHit ? '<span class="dot dot-done"></span>' : doneCount > 0 ? '<span class="dot dot-partial"></span>' : ''}
+        ${dot}
       </button>`;
     }
     html += `</div></div>`;

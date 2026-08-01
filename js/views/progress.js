@@ -123,7 +123,11 @@ function statsHeader() {
 
   const logs = getAllSessionLogs();
   const totalDone = logs.filter((l) => l.done).length;
-  const elapsedFloor = currentWeek * floor;
+  // Rest weeks (no structured sessions) don't carry a floor expectation —
+  // exclude them so "sessions vs floor" doesn't perpetually read as behind
+  // once a rest week has passed.
+  const elapsedTrainingWeeks = getPlan().weeks.filter((w) => w.week <= currentWeek && !w.rest).length;
+  const elapsedFloor = elapsedTrainingWeeks * floor;
 
   let weekVolume = 0;
   for (const log of logs) {

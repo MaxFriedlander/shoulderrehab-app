@@ -214,6 +214,32 @@ button, input {
 
 .badge-deload { background: #fde68a; color: #713f12; }
 .badge-xmas { background: #bbf7d0; color: #14532d; }
+.badge-rest { background: #c7d2fe; color: #312e81; display: inline-flex; align-items: center; gap: 4px; }
+.badge-icon { width: 12px; height: 12px; }
+
+/* ---------- Rest week (reschedule v5) ---------- */
+.rest-card {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.rest-card-icon { width: 28px; height: 28px; color: #a5b4fc; flex-shrink: 0; }
+.rest-card-text { display: flex; flex-direction: column; gap: 3px; font-size: 0.85rem; }
+
+.hero-rest .hero-title { color: #c7d2fe; }
+
+.glance-cell.status-rest {
+  background: none;
+  border: 1px dashed #a5b4fc;
+  color: #a5b4fc;
+}
+
+.dot-rest { background: #a5b4fc; }
 
 /* Completion ring (§1.2) — replaces the v1 numeric completion card. */
 .completion-ring-card {
