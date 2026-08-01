@@ -1,7 +1,7 @@
 {
   "name": "comeback-plan-tracker",
   "private": true,
-  "version": "4.0.0",
+  "version": "5.0.0",
   "description": "Offline-first PWA training tracker for the Comeback Plan. No build step \u2014 static files only.",
   "type": "module",
   "scripts": {

@@ -4,6 +4,21 @@ import { escapeHtml } from '../utils.js';
 // Static, hand-written changelog. Newest release first.
 const RELEASES = [
   {
+    version: '5.0.0',
+    date: '13 Jul 2026',
+    groups: [
+      {
+        title: 'Changed',
+        items: [
+          'Program start moved to Mon 3 Aug 2026 — Weeks 1–6 unchanged, just re-dated',
+          'A genuine Week 22 rest week now covers the Christmas/New Year break — no structured sessions',
+          'The program finishes at peak intensity (old Week 27 content) instead of tapering — no more Week 28 taper',
+          '27 weeks total, finishing w/c 1 Feb 2027',
+        ],
+      },
+    ],
+  },
+  {
     version: '4.0.0',
     date: '13 Jul 2026',
     groups: [
